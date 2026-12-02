@@ -53,20 +53,20 @@ namespace VisionPro.VMS.ServerSetup
 
             var exceptions = new List<Exception>();
 
-            var serviceName_AS = "VII AppServer";
-            var serviceName_RAS = "VII RAS";
-            var serviceName_NVR = "VII NVR";
+            var serviceName_AS = "ABS AppServer";
+            var serviceName_RAS = "ABS RAS";
+            var serviceName_NVR = "ABS NVR";
 
-            var taskSchedularName_AS = "Valerus Application Server's Systray";
-            var taskSchedularName_NVR = "Valerus NVR's Systray";
+            var taskSchedularName_AS = "VisionPro Application Server's Systray";
+            var taskSchedularName_NVR = "VisionPro NVR's Systray";
 
-            var systrayName_AS = "VII.AppServer.Systray";
-            var systrayName_NVR = "VII.NVR.Systray";
+            var systrayName_AS = "ABS.AppServer.Systray";
+            var systrayName_NVR = "ABS.NVR.Systray";
 
-            var systrayFilePath_AS = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"Vicon\AppServer\SysTrayApp\VII.AppServer.Systray.exe");
-            var systrayFilePath_NVR = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"Vicon\NVR\SysTrayApp\VII.NVR.Systray.exe");
+            var systrayFilePath_AS = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"ABSln\AppServer\SysTrayApp\ABS.AppServer.Systray.exe");
+            var systrayFilePath_NVR = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"ABSln\NVR\SysTrayApp\ABS.NVR.Systray.exe");
 
-            var redundancyFilePath_NVR = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"Vicon\NVR\Data\redundancy.xml");
+            var redundancyFilePath_NVR = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"ABSln\NVR\Data\redundancy.xml");
 
             try
             {
@@ -289,9 +289,8 @@ namespace VisionPro.VMS.ServerSetup
                 {
                     // Remove both the current and the legacy (pre-rename) autostart value names.
                     key.DeleteValue("VisionPro Server Setup", false);
-                    key.DeleteValue("VisionPro Server Setup", false);
                     key.DeleteValue("Valerus VMS Launcher", false);
-                    key.DeleteValue("Valerus VMS Launcher", false);
+                    key.DeleteValue("Vicon VMS Launcher", false);
                     key.Close();
                 }
 

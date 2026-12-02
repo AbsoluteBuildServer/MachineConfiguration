@@ -35,7 +35,7 @@ namespace VisionPro.VMS.ServerSetup
 
 
             //
-            // Try to locate the installation record of the "Valerus VMS" in windows registry.
+            // Try to locate the installation record of the "VisionPro VMS" in windows registry.
             // If we cannot find it the VMS version will remain null to indicate that the system isn't installed.
             //
             try
@@ -62,7 +62,7 @@ namespace VisionPro.VMS.ServerSetup
                             try
                             {
                                 var subkey = key.OpenSubKey(keyName);
-                                if ((string)subkey.GetValue("DisplayName") == "Valerus VMS")
+                                if ((string)subkey.GetValue("DisplayName") == "VisionPro VMS")
                                 {
                                     var version = subkey.GetValue("DisplayVersion") as string;
                                     Version temp;

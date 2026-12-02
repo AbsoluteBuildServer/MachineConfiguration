@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+﻿<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <DOCUMENT Type="Advanced Installer" CreateVersion="12.8" version="14.6" Modules="enterprise" RootPath="." Language="en" Id="{2BAD1C05-B396-4504-958C-DEACB9E0538B}">
   <COMPONENT cid="caphyon.advinst.msicomp.ProjectOptionsComponent">
     <ROW Name="HiddenItems" Value="SccmComponent;ActSyncAppComponent;AppXAppDetailsComponent;AppXCapabilitiesComponent;AppXDependenciesComponent;AppXProductDetailsComponent;AppXVisualAssetsComponent;AppXAppDeclarationsComponent;AppXUriRulesComponent"/>
@@ -6,24 +6,32 @@
   <COMPONENT cid="caphyon.advinst.msicomp.MsiPropsComponent">
     <ROW Property="AI_BITMAP_DISPLAY_MODE" Value="0"/>
     <ROW Property="AI_FINDEXE_TITLE" Value="Select the installation package for [|ProductName]" ValueLocId="AI.Property.FindExeTitle"/>
-    <ROW Property="AI_PRODUCTNAME_ARP" Value="[|ProductName]"/>
+    <ROW Property="AI_PREDEF_LCONDS_PROPS" Value="AI_DETECTED_MINOR_UPGRADE"/>
+    <ROW Property="AI_PRODUCTNAME_ARP" Value="VisionPro VMS"/>
     <ROW Property="AI_ThemeStyle" Value="default" MultiBuildValue="Build:style3blue" MsiKey="AI_ThemeStyle"/>
     <ROW Property="AI_UNINSTALLER" Value="msiexec.exe"/>
     <ROW Property="ALLUSERS" Value="1"/>
     <ROW Property="ARPCOMMENTS" Value="[|ProductName] Installer." ValueLocId="*"/>
     <ROW Property="ARPNOREPAIR" MultiBuildValue="Build:1"/>
-    <ROW Property="ARPPRODUCTICON" Value="ViconLogo.exe" Type="8"/>
+    <ROW Property="ARPPRODUCTICON" Value="ABSlnLogo.exe" Type="8"/>
     <ROW Property="ARPSYSTEMCOMPONENT" Value="1"/>
     <ROW Property="BannerBitmap" Value="banner" MultiBuildValue="Build:InstallBanner.jpg_1" Type="1" MsiKey="BannerBitmap"/>
+    <ROW Property="CHK_AS_INSTALL" Value="checked" Type="4"/>
+    <ROW Property="CHK_IG_INSTALL" Value="checked" Type="4"/>
+    <ROW Property="CHK_NVR_INSTALL" Value="checked" Type="4"/>
     <ROW Property="DialogBitmap" Value="dialog" MultiBuildValue="Build:InstallDialog.jpg_1" Type="1" MsiKey="DialogBitmap"/>
-    <ROW Property="Manufacturer" Value="Vicon"/>
-    <ROW Property="ProductCode" Value="1033:{367A25BE-745A-4394-9356-7915284C24E3} " Type="16"/>
+    <ROW Property="EXPORT_DATABASE" Value="no"/>
+    <ROW Property="EXPORT_DIRECTORY" Value="empty"/>
+    <ROW Property="IIS_ALREADY_INSTALLED" Value="AI_DETECTED_IIS_SERVICE"/>
+    <ROW Property="INSTALL_SILENT" Value="no"/>
+    <ROW Property="Manufacturer" Value="ABSln"/>
+    <ROW Property="ProductCode" Value="1033:{9D8BFE14-DE7E-4AAF-80B0-8CACAD04687F} " Type="16"/>
     <ROW Property="ProductLanguage" Value="1033"/>
-    <ROW Property="ProductName" Value="Valerus ViconNet Gateway"/>
-    <ROW Property="ProductVersion" Value="18.200.39.18633" Type="32" TargetFile="VII.NVR.Host.exe"/>
+    <ROW Property="ProductName" Value="VisionPro VMS"/>
+    <ROW Property="ProductVersion" Value="1.0.0.0" Type="32" TargetFile="VisionProVMSLauncher.exe"/>
     <ROW Property="REBOOT" MultiBuildValue="Build:ReallySuppress"/>
     <ROW Property="SecureCustomProperties" Value="OLDPRODUCTS;AI_NEWERPRODUCTFOUND;AI_SETUPEXEPATH;SETUPEXEDIR"/>
-    <ROW Property="UpgradeCode" Value="{747C2BAD-B853-4297-A8A2-9A636A8C4CE7}"/>
+    <ROW Property="UpgradeCode" Value="{D3C99DA9-E0EF-445D-B4B1-8B7BABDFD690}"/>
     <ROW Property="VERSION_TEXT_LONG" Value=" 10 R1, Update 1"/>
     <ROW Property="VERSION_TEXT_SHORT" Value=" 10 R1"/>
     <ROW Property="WindowsType9X" MultiBuildValue="Build:Windows 9x/ME" ValueLocId="-"/>
@@ -41,36 +49,65 @@
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiDirsComponent">
     <ROW Directory="APPDIR" Directory_Parent="TARGETDIR" DefaultDir="APPDIR:." IsPseudoRoot="1"/>
+    <ROW Directory="Launcher_Dir" Directory_Parent="APPDIR" DefaultDir="Launcher"/>
+    <ROW Directory="ProgramMenuFolder" Directory_Parent="TARGETDIR" DefaultDir="PROGRA~1|ProgramMenuFolder" IsPseudoRoot="1"/>
     <ROW Directory="TARGETDIR" DefaultDir="SourceDir"/>
-    <ROW Directory="ViconNetGateway_Dir" Directory_Parent="APPDIR" DefaultDir="VICONN~1|ViconNetGateway"/>
+    <ROW Directory="ABS.HTMLDocs_Dir" Directory_Parent="WindowsVolume" DefaultDir="ABS~1.HTM|ABS.HTMLDocs"/>
+    <ROW Directory="VisionProVMSLauncher_Dir" Directory_Parent="ProgramMenuFolder" DefaultDir="VALERU~1|VisionPro VMS Launcher"/>
+    <ROW Directory="WebClient_Dir" Directory_Parent="APPDIR" DefaultDir="WEBCLI~1|WebClient"/>
+    <ROW Directory="WindowsVolume" Directory_Parent="TARGETDIR" DefaultDir="WINDOW~1|WindowsVolume" IsPseudoRoot="1"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiCompsComponent">
-    <ROW Component="AI_CustomARPName" ComponentId="{011B43C1-AB11-48D6-B063-4E0EDB233E89}" Directory_="APPDIR" Attributes="260" KeyPath="DisplayName" Options="1"/>
-    <ROW Component="AI_ExePath" ComponentId="{13D77626-DE04-4342-B918-CDFAB6AD010C}" Directory_="APPDIR" Attributes="260" KeyPath="AI_ExePath"/>
+    <ROW Component="AI_CustomARPName" ComponentId="{A37167E0-F464-4C89-8572-F6EFADD50A28}" Directory_="APPDIR" Attributes="260" KeyPath="DisplayName" Options="1"/>
+    <ROW Component="AI_ExePath" ComponentId="{D54BB54A-6A7C-4839-8154-EB970B7F104A}" Directory_="APPDIR" Attributes="260" KeyPath="AI_ExePath"/>
     <ROW Component="MeinbergNTP" ComponentId="{69A9B363-86C6-4069-8736-F6855F7F4AC0}" Directory_="APPDIR" Attributes="4" KeyPath="MeinbergNTP" Options="2"/>
-    <ROW Component="VII.NVR.Host.exe" ComponentId="{2D41E4C9-A9A1-4949-A32C-3232E38CBDC6}" Directory_="ViconNetGateway_Dir" Attributes="0" KeyPath="VII.NVR.Host.exe"/>
+    <ROW Component="Microsoft.Web.Administration.dll" ComponentId="{07C28505-A999-4747-AB0E-091F67EC1526}" Directory_="Launcher_Dir" Attributes="0" KeyPath="Microsoft.Web.Administration.dll"/>
+    <ROW Component="New_Key" ComponentId="{B5DAB3D7-ABD1-46DD-822D-67E03FE7E3CC}" Directory_="APPDIR" Attributes="260" KeyPath="New_Key"/>
+    <ROW Component="New_Key_1" ComponentId="{231638C1-685D-44B4-AF96-5D36B4CC36AB}" Directory_="APPDIR" Attributes="260" KeyPath="New_Key_1"/>
+    <ROW Component="New_Key_2" ComponentId="{E324FBFA-03F4-4C04-9555-AB16D0812820}" Directory_="APPDIR" Attributes="260" KeyPath="New_Key_2"/>
+    <ROW Component="Path" ComponentId="{1A60746B-38DA-42F5-9858-86C8CAC435B9}" Directory_="APPDIR" Attributes="260" KeyPath="Path"/>
+    <ROW Component="ABS.HTMLDocs" ComponentId="{8B96D199-77D7-4AEC-AF40-60396BBAF596}" Directory_="ABS.HTMLDocs_Dir" Attributes="0"/>
+    <ROW Component="VisionProVMSLauncher" ComponentId="{97B0E395-DBEF-44AA-8BE0-C25646965B15}" Directory_="VisionProVMSLauncher_Dir" Attributes="0"/>
+    <ROW Component="VisionProVMSLauncher.exe" ComponentId="{181FB798-D2F1-4956-8D76-931A43FADC5A}" Directory_="Launcher_Dir" Attributes="0" KeyPath="VisionProVMSLauncher.exe"/>
+    <ROW Component="VisionProVMSLauncher_1" ComponentId="{8F155C1E-C771-4AB3-9083-8ED21EEE7AF2}" Directory_="APPDIR" Attributes="260" Condition="(Not UPGRADINGPRODUCTCODE)" KeyPath="VisionProVMSLauncher"/>
+    <ROW Component="Version" ComponentId="{8A584D06-40CB-4F49-B590-95BCDE7A49FA}" Directory_="APPDIR" Attributes="260" KeyPath="Version"/>
+    <ROW Component="ABSlnLogo.ico" ComponentId="{F405150A-3B08-4924-AEBA-F3BF5FC0E6AC}" Directory_="Launcher_Dir" Attributes="0" KeyPath="ABSlnLogo.ico" Type="0"/>
+    <ROW Component="WebClient" ComponentId="{3873035A-1F8E-4D64-9E24-B18B7A2CD815}" Directory_="WebClient_Dir" Attributes="0"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiFeatsComponent">
-    <ROW Feature="FeatureLauncher" Title="FeatureLauncher" Description="Description" Display="17" Level="1" Directory_="APPDIR" Attributes="0" Components="AI_CustomARPName AI_ExePath VII.NVR.Host.exe"/>
+    <ROW Feature="FeatureAS" Title="FeatureAS" Display="9" Level="1" Directory_="APPDIR" Attributes="0" Components="AI_CustomARPName"/>
+    <ROW Feature="FeatureLauncher" Title="FeatureLauncher" Description="Description" Display="17" Level="1" Directory_="APPDIR" Attributes="0" Components="AI_CustomARPName AI_ExePath Microsoft.Web.Administration.dll New_Key New_Key_1 New_Key_2 Path ABS.HTMLDocs VisionProVMSLauncher VisionProVMSLauncher.exe VisionProVMSLauncher_1 Version ABSlnLogo.ico"/>
+    <ROW Feature="FeatureMain" Title="FeatureMain" Display="3" Level="1" Directory_="APPDIR" Attributes="0" Components="AI_CustomARPName WebClient"/>
+    <ROW Feature="FeatureNVR" Title="FeatureNVR" Display="13" Level="1" Directory_="APPDIR" Attributes="0" Components="AI_CustomARPName"/>
     <ROW Feature="FeatureSNMP" Title="FeatureSNMP" Display="7" Level="1" Directory_="APPDIR" Attributes="0" Components="AI_CustomARPName"/>
+    <ROW Feature="FeatureWEB" Title="FeatureWEB" Display="15" Level="1" Directory_="APPDIR" Attributes="0" Components="AI_CustomARPName"/>
     <ROW Feature="MeinbergNTP" Title="FeatureNTP" Display="5" Level="1" Attributes="0" Components="AI_CustomARPName MeinbergNTP"/>
     <ATTRIBUTE name="CurrentFeature" value="FeatureLauncher"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiFilesComponent">
-    <ROW File="VII.NVR.Host.exe" Component_="VII.NVR.Host.exe" FileName="VIINVR~1.EXE|VII.NVR.Host.exe" Attributes="0" SourcePath="\\10.10.20.2\TFSDrop\Installation\Vicon_VMS\Src\ViconNetGateway\VII.NVR.Host.exe" SelfReg="false" DigSign="true"/>
+    <ROW File="Microsoft.Web.Administration.dll" Component_="Microsoft.Web.Administration.dll" FileName="MICROS~1.DLL|Microsoft.Web.Administration.dll" Attributes="0" SourcePath="VisionPro.VMS.Launcher\bin\Debug\Microsoft.Web.Administration.dll" SelfReg="false" NextFile="ABSlnLogo.ico"/>
+    <ROW File="VisionProVMSLauncher.exe" Component_="VisionProVMSLauncher.exe" FileName="VALERU~1.EXE|VisionPro VMS Launcher.exe" Attributes="0" SourcePath="VisionPro.VMS.Launcher\bin\Debug\VisionPro VMS Launcher.exe" SelfReg="false" NextFile="Microsoft.Web.Administration.dll" DigSign="true"/>
+    <ROW File="ABSlnLogo.ico" Component_="ABSlnLogo.ico" FileName="ABSLNL~1.ICO|ABSlnLogo.ico" Attributes="0" SourcePath="VisionPro.VMS.Launcher\bin\Debug\ABSlnLogo.ico" SelfReg="false"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.AppPoolComponent">
+    <ROW AppPoolId="0" Name="VisionPro AppPool" Condition="Not Installed" Flags="69733" ManagedRuntimeVersion="v4.0"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.BootstrapperUISequenceComponent">
+    <ROW Action="AI_DetectSoftware" Sequence="101"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.BuildComponent">
-    <ROW BuildKey="Build" BuildName="ExeBuild" BuildOrder="1" BuildType="1" PackageFolder="output-exe" PackageFileName="Valerus_ViconNetGateway_[|ProductVersion]" Languages="en" InstallationType="4" CabsLocation="1" PackageType="1" FilesInsideExe="true" ExeIconPath="Install files\ViconLogo.ico" ExtractionFolder="[AppDataFolder][|Manufacturer]\[|ProductName] [|ProductVersion]\install" MsiCmdLine="/L*V+ [WindowsFolder]\Temp\valerus_viconnet_gateway_[|ProductVersion].install.log" ExtUI="true" UseLargeSchema="true" ExeName="Valerus_ViconNetGateway_[|ProductVersion]" MsiPackageType="AI_ALL" UACExecutionLevel="2"/>
+    <ROW BuildKey="Build" BuildName="ExeBuild" BuildOrder="1" BuildType="1" PackageFolder="output-exe" PackageFileName="VisionPro_VMS_[|ProductVersion]" Languages="en" InstallationType="4" CabsLocation="1" PackageType="1" FilesInsideExe="true" ExeIconPath="Install files\ABSlnLogo.ico" ExtractionFolder="[AppDataFolder][|Manufacturer]\[|ProductName] [|ProductVersion]\install" MsiCmdLine="/L*V+ [WindowsFolder]\Temp\visionpro_vms_[|ProductVersion].install.log" ExtUI="true" UseLargeSchema="true" ExeName="VisionPro_VMS_[|ProductVersion]" MsiPackageType="AI_ALL" UACExecutionLevel="2"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.DictionaryComponent">
     <ROW Path="&lt;AI_DICTS&gt;ui.ail"/>
     <ROW Path="&lt;AI_DICTS&gt;ui_en.ail"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.DigCertStoreComponent">
-    <ROW DigitalCertificate="CerFile\pfxfile\ViconVMS.pfx" TimeStampUrl="http://timestamp.digicert.com" SignerDescription="[|ProductName]" SignOptions="7" SignTool="0" UseSha256="1" Password="4E99B2A4D793DD034680FE53EF42F6118DFB287A"/>
+    <ROW DigitalCertificate="CerFile\pfxfile\ABSlnVMS.pfx" TimeStampUrl="http://timestamp.digicert.com" SignerDescription="[|ProductName]" SignOptions="7" SignTool="0" UseSha256="1" Password="4E99B2A4D793DD034680FE53EF42F6118DFB287A"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.FragmentComponent">
     <ROW Fragment="CommonUI.aip" Path="&lt;AI_FRAGS&gt;CommonUI.aip"/>
+    <ROW Fragment="InstallTypeDlg.aip" Path="&lt;AI_THEMES&gt;classic\fragments\InstallTypeDlg.aip"/>
     <ROW Fragment="LicenseAgreementDlg.aip" Path="&lt;AI_THEMES&gt;classic\fragments\LicenseAgreementDlg.aip"/>
     <ROW Fragment="MaintenanceTypeDlg.aip" Path="&lt;AI_THEMES&gt;classic\fragments\MaintenanceTypeDlg.aip"/>
     <ROW Fragment="MaintenanceWelcomeDlg.aip" Path="&lt;AI_THEMES&gt;classic\fragments\MaintenanceWelcomeDlg.aip"/>
@@ -95,6 +132,11 @@
     <ROW Action="AI_ExtractFiles" Description="Extracting files from archive" DescriptionLocId="ActionText.Description.AI_ExtractLzma" TemplateLocId="-"/>
     <ROW Action="AI_ExtractLzma" Description="Extracting files from archive" DescriptionLocId="ActionText.Description.AI_ExtractLzma" TemplateLocId="-"/>
     <ROW Action="AI_ExtractPrereq" Description="Extracting prerequisite software" DescriptionLocId="ActionText.Description.AI_ExtractPrereq" Template="Extracting [1]{[2] completed}" TemplateLocId="ActionText.Template.AI_ExtractPrereq"/>
+    <ROW Action="AI_IIsConfig" Description="Configuring Internet Information Services" DescriptionLocId="ActionText.Description.AI_IIsConfig" Template="Installing &quot;[1]&quot;" TemplateLocId="ActionText.Template.AI_IIsConfig"/>
+    <ROW Action="AI_IIsInstall" Description="Generating actions to configure Internet Information Services" DescriptionLocId="ActionText.Description.AI_IIsInstall"/>
+    <ROW Action="AI_IIsRemove" Description="Configuring Internet Information Services" DescriptionLocId="ActionText.Description.AI_IIsRemove" Template="Removing &quot;[1]&quot;" TemplateLocId="ActionText.Template.AI_IIsRemove"/>
+    <ROW Action="AI_IIsRollback" Description="Rolling back IIS configuration" DescriptionLocId="ActionText.Description.AI_IIsRollback" Template="Restoring metabase configuration." TemplateLocId="ActionText.Template.AI_IIsRollback"/>
+    <ROW Action="AI_IIsUninstall" Description="Generating actions to configure Internet Information Services" DescriptionLocId="ActionText.Description.AI_IIsUninstall"/>
     <ROW Action="AI_InstallPostPrerequisite" Description="Installing prerequisite software" DescriptionLocId="ActionText.Description.AI_InstallPrerequisite" Template="Installing [1]{[2] completed}" TemplateLocId="ActionText.Template.AI_InstallPrerequisite"/>
     <ROW Action="AI_InstallPrerequisite" Description="Installing prerequisite software" DescriptionLocId="ActionText.Description.AI_InstallPrerequisite" Template="Installing [1]{[2] completed}" TemplateLocId="ActionText.Template.AI_InstallPrerequisite"/>
     <ROW Action="AI_VerifyPrereq" Description="Verifying prerequisites" DescriptionLocId="ActionText.Description.AI_VerifyPrereq" Template="[1] was not installed correctly." TemplateLocId="ActionText.Template.AI_VerifyPrereq"/>
@@ -113,10 +155,17 @@
     <ROW Name="InstallBanner.jpg_1" SourcePath="Install files\InstallBanner.jpg"/>
     <ROW Name="InstallDialog.jpg_1" SourcePath="Install files\InstallDialog.jpg"/>
     <ROW Name="Prereq.dll" SourcePath="&lt;AI_CUSTACTS&gt;Prereq.dll"/>
+    <ROW Name="SoftwareDetector.dll" SourcePath="&lt;AI_CUSTACTS&gt;SoftwareDetector.dll"/>
     <ROW Name="WinOptionalFeatures.dll" SourcePath="&lt;AI_CUSTACTS&gt;WinOptionalFeatures.dll"/>
     <ROW Name="aicustact.dll" SourcePath="&lt;AI_CUSTACTS&gt;aicustact.dll"/>
     <ROW Name="aipackagechainer.exe" SourcePath="&lt;AI_CUSTACTS&gt;aipackagechainer.exe"/>
+    <ROW Name="iis.dll" SourcePath="&lt;AI_CUSTACTS&gt;iis.dll"/>
     <ROW Name="lzmaextractor.dll" SourcePath="&lt;AI_CUSTACTS&gt;lzmaextractor.dll"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiCheckBoxComponent">
+    <ROW Property="CHK_AS_INSTALL" Value="checked"/>
+    <ROW Property="CHK_IG_INSTALL" Value="checked"/>
+    <ROW Property="CHK_NVR_INSTALL" Value="checked"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiControlComponent">
     <ROW Dialog_="AdminBrowseDlg" Control="OK" Type="PushButton" X="304" Y="243" Width="56" Height="17" Attributes="3" Text="[ButtonText_OK]" Order="300" TextLocId="-" MsiKey="AdminBrowseDlg#OK"/>
@@ -138,6 +187,7 @@
     <ROW Dialog_="AdminInstallPointDlg" Control="Title" Type="Text" X="15" Y="6" Width="200" Height="15" Attributes="196611" Text="Network Location" TextStyle="[DlgTitleFont]" Order="900" TextLocId="Control.Text.AdminInstallPointDlg#Title" MsiKey="AdminInstallPointDlg#Title"/>
     <ROW Dialog_="AdminInstallPointDlg" Control="Description" Type="Text" X="25" Y="20" Width="280" Height="20" Attributes="196611" Text="Please specify a network location for the server image of [ProductName] product" Order="1000" TextLocId="Control.Text.AdminInstallPointDlg#Description" MsiKey="AdminInstallPointDlg#Description"/>
     <ROW Dialog_="AdminInstallPointDlg" Control="BannerLine" Type="Line" X="0" Y="44" Width="372" Height="0" Attributes="1" Order="1100" MsiKey="AdminInstallPointDlg#BannerLine"/>
+    <ROW Dialog_="AdminWelcomeDlg" Control="Title" Type="Text" X="135" Y="20" Width="220" Height="60" Attributes="196611" Text="Welcome to the [ProductName][VERSION_TEXT_LONG] [Wizard]" TextStyle="VerdanaBold13" Order="500" TextLocId="Control.Text.AdminWelcomeDlg#Title" MsiKey="AdminWelcomeDlg#Title"/>
     <ROW Dialog_="AdminWelcomeDlg" Control="Text_1" Type="Text" X="135" Y="203" Width="224" Height="11" Attributes="65539" Property="TEXT_1_PROP_3_5" Text="Version: [ProductVersion]" Order="800"/>
     <ROW Dialog_="BrowseDlg" Control="OK" Type="PushButton" X="304" Y="243" Width="56" Height="17" Attributes="3" Text="[ButtonText_OK]" Order="300" TextLocId="-" MsiKey="BrowseDlg#OK"/>
     <ROW Dialog_="BrowseDlg" Control="Cancel" Type="PushButton" X="240" Y="243" Width="56" Height="17" Attributes="3" Text="[ButtonText_Cancel]" Order="400" TextLocId="-" MsiKey="BrowseDlg#Cancel"/>
@@ -170,15 +220,34 @@
     <ROW Dialog_="DiskCostDlg" Control="Description" Type="Text" X="20" Y="20" Width="280" Height="20" Attributes="196611" Text="The disk space required for the installation of the selected features." Order="700" TextLocId="Control.Text.DiskCostDlg#Description" MsiKey="DiskCostDlg#Description"/>
     <ROW Dialog_="DiskCostDlg" Control="BannerLine" Type="Line" X="0" Y="44" Width="372" Height="0" Attributes="1" Order="800" MsiKey="DiskCostDlg#BannerLine"/>
     <ROW Dialog_="ExitDialog" Control="ViewReadmeText" Type="Text" X="148" Y="140" Width="220" Height="20" Attributes="196610" Text="View readme file" Order="500" TextLocId="Control.Text.ExitDialog#ViewReadmeText" MsiKey="ExitDialog#ViewReadmeText"/>
+    <ROW Dialog_="ExitDialog" Control="Title" Type="Text" X="135" Y="20" Width="220" Height="60" Attributes="196611" Text="Completing the [ProductName][VERSION_TEXT_LONG] [Wizard]" TextStyle="VerdanaBold13" Order="700" TextLocId="Control.Text.ExitDialog#Title" MsiKey="ExitDialog#Title"/>
     <ROW Dialog_="ExitDialog" Control="LaunchProdText" Type="Text" X="148" Y="170" Width="220" Height="20" Attributes="196610" Text="Launch [ProductName]" Order="800" TextLocId="Control.Text.ExitDialog#LaunchProdText" MsiKey="ExitDialog#LaunchProdText"/>
     <ROW Dialog_="ExitDialog" Control="Text_1" Type="Text" X="135" Y="203" Width="224" Height="11" Attributes="65539" Property="TEXT_1_PROP_3_6" Text="Version: [ProductVersion]" Order="1200"/>
     <ROW Dialog_="FatalError" Control="Description1" Type="Text" X="135" Y="86" Width="220" Height="40" Attributes="196611" Text="[ProductName] setup was interrupted. Your system has been somewhat modified. To see what has been installed please go to Windows Control Panel -&gt; Programs and Features." Order="600" TextLocId="Control.Text.FatalError#Description1" MsiKey="FatalError#Description1"/>
+    <ROW Dialog_="FatalError" Control="Title" Type="Text" X="135" Y="20" Width="220" Height="60" Attributes="196611" Text="The [ProductName][VERSION_TEXT_LONG] [Wizard] ended prematurely" TextStyle="VerdanaBold13" Order="800" TextLocId="Control.Text.FatalError#Title" MsiKey="FatalError#Title"/>
     <ROW Dialog_="FatalError" Control="Text_1" Type="Text" X="135" Y="203" Width="224" Height="11" Attributes="65539" Property="TEXT_1_PROP_3_6_1" Text="Version: [ProductVersion]" Order="1100"/>
     <ROW Dialog_="FilesInUse" Control="Title" Type="Text" X="15" Y="6" Width="200" Height="15" Attributes="196611" Text="Files in Use" TextStyle="[DlgTitleFont]" Order="600" TextLocId="Control.Text.FilesInUse#Title" MsiKey="FilesInUse#Title"/>
     <ROW Dialog_="FilesInUse" Control="Text" Type="Text" X="20" Y="55" Width="330" Height="30" Attributes="3" Text="The following applications are using files that need to be updated by this setup. You can either close the applications and then click &quot;Retry&quot;, or click &quot;Ignore&quot; so that the installer continues the installation and replaces these files when your system restarts." Order="700" TextLocId="Control.Text.FilesInUse#Text" MsiKey="FilesInUse#Text"/>
     <ROW Dialog_="FilesInUse" Control="List" Type="ListBox" X="20" Y="87" Width="330" Height="130" Attributes="7" Property="FileInUseProcess" Order="800" MsiKey="FilesInUse#List"/>
     <ROW Dialog_="FilesInUse" Control="Description" Type="Text" X="20" Y="23" Width="280" Height="20" Attributes="196611" Text="Some files that need to be updated are currently in use." Order="900" TextLocId="Control.Text.FilesInUse#Description" MsiKey="FilesInUse#Description"/>
     <ROW Dialog_="FilesInUse" Control="BannerLine" Type="Line" X="0" Y="44" Width="372" Height="0" Attributes="1" Order="1000" MsiKey="FilesInUse#BannerLine"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Attributes="3" Text="[ButtonText_Next]" Order="100" TextLocId="-" Options="1"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Attributes="3" Text="[ButtonText_Cancel]" Order="200" TextLocId="-" Options="1"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Attributes="3" Text="[ButtonText_Back]" Order="300" TextLocId="-" Options="1"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control="BannerBitmap" Type="Bitmap" X="0" Y="0" Width="370" Height="44" Attributes="1048577" Text="[BannerBitmap]" Order="400"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control="BannerLine" Type="Line" X="0" Y="44" Width="372" Height="0" Attributes="1" Order="500"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control="BottomLine" Type="Line" X="5" Y="234" Width="368" Height="0" Attributes="1" Order="600"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control="Description" Type="Text" X="25" Y="23" Width="280" Height="15" Attributes="196611" Text="Choose features to install." Order="700"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control="Title" Type="Text" X="15" Y="6" Width="200" Height="15" Attributes="196611" Text="Install Features" TextStyle="[DlgTitleFont]" Order="800"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control="Text" Type="Text" X="25" Y="60" Width="320" Height="40" Attributes="196611" Text="Select the features to install and click &quot;[Text_Next]&quot; to continue." Order="900" TextLocId="Control.Text.VerifyReadyDlg#Text"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control="CheckBox_1" Type="CheckBox" X="36" Y="87" Width="98" Height="13" Attributes="3" Property="CHK_AS_INSTALL" Text="Application Server" TextStyle="DlgFontBold8" Order="1000"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control="CheckBox_2" Type="CheckBox" X="36" Y="112" Width="98" Height="13" Attributes="3" Property="CHK_IG_INSTALL" Text="Internet Gateway" TextStyle="DlgFontBold8" Order="1100"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control="CheckBox_3" Type="CheckBox" X="36" Y="137" Width="98" Height="13" Attributes="3" Property="CHK_NVR_INSTALL" Text="NVR" TextStyle="DlgFontBold8" Order="1200"/>
+    <ROW Dialog_="InstallTypeDlg" Control="Title" Type="Text" X="15" Y="6" Width="200" Height="15" Attributes="196611" Text="Installation Type" TextStyle="[DlgTitleFont]" Order="800" TextLocId="Control.Text.InstallTypeDlg#Title" MsiKey="InstallTypeDlg#Title"/>
+    <ROW Dialog_="InstallTypeDlg" Control="Text" Type="Text" X="25" Y="60" Width="320" Height="40" Attributes="196611" Text="Select the installation type and click &quot;[Text_Next]&quot; to continue." Order="900" TextLocId="Control.Text.VerifyReadyDlg#Text"/>
+    <ROW Dialog_="InstallTypeDlg" Control="Text_1" Type="Text" X="54" Y="99" Width="259" Height="20" Attributes="65539" Property="TEXT_1_PROP" Text="Select this option if your system has a dedicated machine acting as the Application Server only." Order="1000"/>
+    <ROW Dialog_="InstallTypeDlg" Control="Text_2" Type="Text" X="54" Y="147" Width="259" Height="20" Attributes="65539" Property="TEXT_1_PROP_1" Text="Select this option if your system is installed on a single machine (may have multiple remote clients)." Order="1100"/>
+    <ROW Dialog_="InstallTypeDlg" Control="Text_3" Type="Text" X="54" Y="194" Width="259" Height="20" Attributes="65539" Property="TEXT_1_PROP_2" Text="Select this option to install a proxy for Internet access or to manually choose system components to install." Order="1200"/>
     <ROW Dialog_="LicenseAgreementDlg" Control="AgreementText" Type="ScrollableText" X="20" Y="60" Width="330" Height="120" Attributes="7" Text="Install files\EULA.rtf" Order="400" TextLocId="Control.Text.LicenseAgreementDlg#AgreementText" MsiKey="LicenseAgreementDlg#AgreementText"/>
     <ROW Dialog_="LicenseAgreementDlg" Control="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Attributes="3" Text="[ButtonText_Back]" Order="700" TextLocId="-" MsiKey="LicenseAgreementDlg#Back" Options="1"/>
     <ROW Dialog_="LicenseAgreementDlg" Control="Description" Type="Text" X="25" Y="23" Width="304" Height="15" Attributes="196611" Text="Please read the following license agreement carefully" Order="800" TextLocId="Control.Text.LicenseAgreementDlg#Description" MsiKey="LicenseAgreementDlg#Description"/>
@@ -199,6 +268,7 @@
     <ROW Dialog_="MaintenanceTypeDlg" Control="Title" Type="Text" X="15" Y="6" Width="240" Height="15" Attributes="196611" Text="Modify, Repair or Remove installation" TextStyle="[DlgTitleFont]" Order="1300" TextLocId="Control.Text.MaintenanceTypeDlg#Title" MsiKey="MaintenanceTypeDlg#Title"/>
     <ROW Dialog_="MaintenanceTypeDlg" Control="RepairText" Type="Text" X="105" Y="127" Width="230" Height="30" Attributes="3" Text="Repairs errors in the most recent installation state - fixes missing or corrupt files, shortcuts and registry entries." Order="1400" TextLocId="Control.Text.MaintenanceTypeDlg#RepairText" MsiKey="MaintenanceTypeDlg#RepairText"/>
     <ROW Dialog_="MaintenanceTypeDlg" Control="RemoveText" Type="Text" X="105" Y="176" Width="230" Height="20" Attributes="3" Text="Removes [ProductName] from your computer." Order="1500" TextLocId="Control.Text.MaintenanceTypeDlg#RemoveText" MsiKey="MaintenanceTypeDlg#RemoveText"/>
+    <ROW Dialog_="MaintenanceWelcomeDlg" Control="Title" Type="Text" X="135" Y="20" Width="220" Height="60" Attributes="196611" Text="Welcome to the [ProductName][VERSION_TEXT_LONG] [Wizard]" TextStyle="VerdanaBold13" Order="500" TextLocId="Control.Text.MaintenanceWelcomeDlg#Title" MsiKey="MaintenanceWelcomeDlg#Title"/>
     <ROW Dialog_="MaintenanceWelcomeDlg" Control="Text_1" Type="Text" X="135" Y="203" Width="224" Height="11" Attributes="65539" Property="TEXT_1_PROP_3_2" Text="Version: [ProductVersion]" Order="800"/>
     <ROW Dialog_="OutOfDiskDlg" Control="VolumeList" Type="VolumeCostList" X="20" Y="100" Width="330" Height="120" Attributes="393223" Text="{120}{70}{70}{70}{70}" Order="400" TextLocId="Control.Text.OutOfDiskDlg#VolumeList" MsiKey="OutOfDiskDlg#VolumeList"/>
     <ROW Dialog_="OutOfDiskDlg" Control="Title" Type="Text" X="15" Y="6" Width="200" Height="15" Attributes="196611" Text="Out of Disk Space" TextStyle="[DlgTitleFont]" Order="500" TextLocId="Control.Text.OutOfDiskDlg#Title" MsiKey="OutOfDiskDlg#Title"/>
@@ -211,9 +281,11 @@
     <ROW Dialog_="OutOfRbDiskDlg" Control="BannerLine" Type="Line" X="0" Y="44" Width="372" Height="0" Attributes="1" Order="800" MsiKey="OutOfRbDiskDlg#BannerLine"/>
     <ROW Dialog_="OutOfRbDiskDlg" Control="VolumeList" Type="VolumeCostList" X="20" Y="140" Width="330" Height="80" Attributes="4587527" Text="{120}{70}{70}{70}{70}" Order="900" TextLocId="Control.Text.OutOfRbDiskDlg#VolumeList" MsiKey="OutOfRbDiskDlg#VolumeList"/>
     <ROW Dialog_="OutOfRbDiskDlg" Control="Title" Type="Text" X="15" Y="6" Width="200" Height="15" Attributes="196611" Text="Out of Disk Space" TextStyle="[DlgTitleFont]" Order="1000" TextLocId="Control.Text.OutOfRbDiskDlg#Title" MsiKey="OutOfRbDiskDlg#Title"/>
+    <ROW Dialog_="PatchWelcomeDlg" Control="Title" Type="Text" X="135" Y="20" Width="220" Height="60" Attributes="196611" Text="Welcome to the [ProductName][VERSION_TEXT_LONG] Patch [Wizard]" TextStyle="VerdanaBold13" Order="500" TextLocId="Control.Text.PatchWelcomeDlg#Title" MsiKey="PatchWelcomeDlg#Title"/>
     <ROW Dialog_="PatchWelcomeDlg" Control="Text_1" Type="Text" X="135" Y="203" Width="224" Height="11" Attributes="65539" Property="TEXT_1_PROP_3_3" Text="Version: [ProductVersion]" Order="800"/>
+    <ROW Dialog_="PrepareDlg" Control="Title" Type="Text" X="135" Y="20" Width="220" Height="60" Attributes="196611" Text="Welcome to the [ProductName][VERSION_TEXT_LONG] [Wizard]" TextStyle="VerdanaBold13" Order="300" TextLocId="Control.Text.PrepareDlg#Title" MsiKey="PrepareDlg#Title"/>
     <ROW Dialog_="PrepareDlg" Control="ActionData" Type="Text" X="135" Y="142" Width="220" Height="30" Attributes="196610" Order="900" MsiKey="PrepareDlg#ActionData"/>
-    <ROW Dialog_="PrepareDlg" Control="Text_1" Type="Text" X="135" Y="203" Width="224" Height="11" Attributes="65539" Property="TEXT_1_PROP_3_1" Text="Version: [ProductVersion]" Order="1000"/>
+    <ROW Dialog_="PrepareDlg" Control="Text_1" Type="Text" X="135" Y="203" Width="224" Height="11" Attributes="65539" Property="TEXT_1_PROP_3" Text="Version: [ProductVersion]" Order="1000"/>
     <ROW Dialog_="ProgressDlg" Control="Cancel" Type="PushButton" X="304" Y="243" Width="56" Height="17" Attributes="1" Text="[ButtonText_Cancel]" Order="100" TextLocId="-" MsiKey="ProgressDlg#Cancel" Options="1"/>
     <ROW Dialog_="ProgressDlg" Control="Back" Type="PushButton" X="180" Y="243" Width="56" Height="17" Attributes="1" Text="[ButtonText_Back]" Order="400" TextLocId="-" MsiKey="ProgressDlg#Back" Options="1"/>
     <ROW Dialog_="ProgressDlg" Control="Next" Type="PushButton" X="236" Y="243" Width="56" Height="17" Attributes="1" Text="[ButtonText_Next]" Order="500" TextLocId="-" MsiKey="ProgressDlg#Next" Options="1"/>
@@ -223,7 +295,9 @@
     <ROW Dialog_="ProgressDlg" Control="Text" Type="Text" X="35" Y="65" Width="300" Height="30" Attributes="196611" Text="Please wait while the [Wizard] [Progress2] [ProductName].  This may take several minutes." Order="900" TextLocId="Control.Text.ProgressDlg#Text" MsiKey="ProgressDlg#Text"/>
     <ROW Dialog_="ProgressDlg" Control="StatusLabel" Type="Text" X="35" Y="100" Width="45" Height="10" Attributes="3" Text="Status:" Order="1000" TextLocId="Control.Text.ProgressDlg#StatusLabel" MsiKey="ProgressDlg#StatusLabel"/>
     <ROW Dialog_="ProgressDlg" Control="ProgressBar" Type="ProgressBar" X="35" Y="115" Width="300" Height="10" Attributes="65537" Text="Progress done" Order="1100" TextLocId="Control.Text.ProgressDlg#ProgressBar" MsiKey="ProgressDlg#ProgressBar"/>
+    <ROW Dialog_="ResumeDlg" Control="Title" Type="Text" X="135" Y="20" Width="220" Height="60" Attributes="196611" Text="Resuming the [ProductName][VERSION_TEXT_LONG] [Wizard]" TextStyle="VerdanaBold13" Order="500" TextLocId="Control.Text.ResumeDlg#Title" MsiKey="ResumeDlg#Title"/>
     <ROW Dialog_="ResumeDlg" Control="Text_1" Type="Text" X="135" Y="203" Width="224" Height="11" Attributes="65539" Property="TEXT_1_PROP_3_4" Text="Version: [ProductVersion]" Order="800"/>
+    <ROW Dialog_="UserExit" Control="Title" Type="Text" X="135" Y="20" Width="220" Height="60" Attributes="196611" Text="The [ProductName][VERSION_TEXT_LONG] [Wizard] was interrupted" TextStyle="VerdanaBold13" Order="500" TextLocId="Control.Text.UserExit#Title" MsiKey="UserExit#Title"/>
     <ROW Dialog_="UserExit" Control="BottomLine" Type="Line" X="0" Y="234" Width="372" Height="0" Attributes="1" Order="700" MsiKey="UserExit#BottomLine"/>
     <ROW Dialog_="UserExit" Control="Text_1" Type="Text" X="135" Y="86" Width="220" Height="42" Attributes="65539" Property="TEXT_1_PROP_4" Text="[ProductName] setup was interrupted. Your system has been somewhat modified. To see what has been installed please go to Windows Control Panel -&gt; Programs and Features." Order="800"/>
     <ROW Dialog_="UserExit" Control="Text_2" Type="Text" X="135" Y="203" Width="224" Height="11" Attributes="65539" Property="TEXT_1_PROP_3_6_2" Text="Version: [ProductVersion]" Order="900"/>
@@ -241,21 +315,24 @@
     <ROW Dialog_="VerifyRepairDlg" Control="Text" Type="Text" X="25" Y="70" Width="320" Height="60" Attributes="3" Text="Click &quot;Repair&quot; to repair the installation of [ProductName].  If you want to review or change any of your installation settings, click &quot;Back&quot;.  Click &quot;Cancel&quot; to exit the wizard." Order="700" TextLocId="Control.Text.VerifyRepairDlg#Text" MsiKey="VerifyRepairDlg#Text"/>
     <ROW Dialog_="VerifyRepairDlg" Control="Description" Type="Text" X="25" Y="23" Width="280" Height="15" Attributes="196611" Text="The [Wizard] is ready to begin the repair of [ProductName]." Order="800" TextLocId="Control.Text.VerifyRepairDlg#Description" MsiKey="VerifyRepairDlg#Description"/>
     <ROW Dialog_="VerifyRepairDlg" Control="BannerLine" Type="Line" X="0" Y="44" Width="372" Height="0" Attributes="1" Order="900" MsiKey="VerifyRepairDlg#BannerLine"/>
-    <ROW Dialog_="WelcomeDlg" Control="Text_1" Type="Text" X="135" Y="203" Width="224" Height="11" Attributes="65539" Property="TEXT_1_PROP_3" Text="Version: [ProductVersion]" Order="800"/>
-    <ATTRIBUTE name="DeletedRows" value="AdminBrowseDlg#Logo@AdminInstallPointDlg#Logo@BrowseDlg#Logo@CustomizeDlg#Logo@DiskCostDlg#Logo@FilesInUse#Logo@LicenseAgreementDlg#Logo@MaintenanceTypeDlg#ChangeLabel@MaintenanceTypeDlg#ChangeText@MaintenanceTypeDlg#Logo@MsiRMFilesInUse#Logo@OutOfDiskDlg#Logo@OutOfRbDiskDlg#Logo@ProgressDlg#Logo@UserExit#Description1@VerifyReadyDlg#Logo@VerifyRemoveDlg#Logo@VerifyRepairDlg#Logo"/>
+    <ROW Dialog_="WelcomeDlg" Control="Title" Type="Text" X="135" Y="20" Width="220" Height="60" Attributes="196611" Text="Welcome to the [ProductName][VERSION_TEXT_LONG] [Wizard]" TextStyle="VerdanaBold13" Order="500" TextLocId="Control.Text.WelcomeDlg#Title" MsiKey="WelcomeDlg#Title"/>
+    <ROW Dialog_="WelcomeDlg" Control="Text_1" Type="Text" X="135" Y="203" Width="224" Height="11" Attributes="65539" Property="TEXT_1_PROP_3_1" Text="Version: [ProductVersion]" Order="800"/>
+    <ATTRIBUTE name="DeletedRows" value="AdminBrowseDlg#Logo@AdminInstallPointDlg#Logo@BrowseDlg#Logo@CustomizeDlg#Logo@DiskCostDlg#Logo@FilesInUse#Logo@InstallTypeDlg#InstallTypeRadioButtonGroup@InstallTypeDlg#InstallTypeText@InstallTypeDlg#Logo@LicenseAgreementDlg#Logo@MaintenanceTypeDlg#ChangeLabel@MaintenanceTypeDlg#ChangeText@MaintenanceTypeDlg#Logo@MsiRMFilesInUse#Logo@OutOfDiskDlg#Logo@OutOfRbDiskDlg#Logo@ProgressDlg#Logo@UserExit#Description1@VerifyReadyDlg#Logo@VerifyRemoveDlg#Logo@VerifyRepairDlg#Logo"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiControlConditionComponent">
     <ROW Dialog_="MaintenanceTypeDlg" Control_="Next" Action="Enable" Condition="MaintenanceTypeOption = &quot;Remove&quot; or MaintenanceTypeOption = &quot;Repair&quot;"/>
+    <ROW Dialog_="VerifyReadyDlg" Control_="Description" Action="Show" Condition="not NVR_INSTALLED"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiControlEventComponent">
     <ROW Dialog_="WelcomeDlg" Control_="Next" Event="NewDialog" Argument="LicenseAgreementDlg" Condition="AI_INSTALL" Ordering="1"/>
     <ROW Dialog_="VerifyReadyDlg" Control_="Install" Event="EndDialog" Argument="Return" Condition="AI_INSTALL" Ordering="197"/>
+    <ROW Dialog_="InstallTypeDlg" Control_="Next" Event="NewDialog" Argument="InstallFeaturesDlg" Condition="AI_INSTALL AND ( INSTALL_TYPE_RADIO = &quot;RADIO_CUSTOM&quot; )" Ordering="102"/>
     <ROW Dialog_="MaintenanceWelcomeDlg" Control_="Next" Event="NewDialog" Argument="MaintenanceTypeDlg" Condition="AI_MAINT" Ordering="99"/>
     <ROW Dialog_="VerifyReadyDlg" Control_="Install" Event="EndDialog" Argument="Return" Condition="AI_MAINT" Ordering="198"/>
     <ROW Dialog_="VerifyReadyDlg" Control_="Back" Event="NewDialog" Argument="MaintenanceTypeDlg" Condition="AI_MAINT" Ordering="203"/>
     <ROW Dialog_="MaintenanceTypeDlg" Control_="ChangeButton" Event="NewDialog" Argument="VerifyReadyDlg" Condition="AI_MAINT" Ordering="501"/>
     <ROW Dialog_="MaintenanceTypeDlg" Control_="Back" Event="NewDialog" Argument="MaintenanceWelcomeDlg" Condition="AI_MAINT" Ordering="1"/>
-    <ROW Dialog_="MaintenanceTypeDlg" Control_="RemoveButton" Event="NewDialog" Argument="VerifyRemoveDlg" Condition="AI_MAINT AND InstallMode=&quot;Remove&quot; AND ( (Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; )) )" Ordering="601"/>
+    <ROW Dialog_="MaintenanceTypeDlg" Control_="RemoveButton" Event="NewDialog" Argument="VerifyRemoveDlg" Condition="AI_MAINT AND InstallMode=&quot;Remove&quot;" Ordering="601"/>
     <ROW Dialog_="VerifyRemoveDlg" Control_="Back" Event="NewDialog" Argument="MaintenanceTypeDlg" Condition="AI_MAINT AND InstallMode=&quot;Remove&quot;" Ordering="1"/>
     <ROW Dialog_="MaintenanceTypeDlg" Control_="RepairButton" Event="NewDialog" Argument="VerifyRepairDlg" Condition="AI_MAINT AND InstallMode=&quot;Repair&quot;" Ordering="601"/>
     <ROW Dialog_="VerifyRepairDlg" Control_="Back" Event="NewDialog" Argument="MaintenanceTypeDlg" Condition="AI_MAINT AND InstallMode=&quot;Repair&quot;" Ordering="1"/>
@@ -269,14 +346,34 @@
     <ROW Dialog_="FatalError" Control_="Finish" Event="DoAction" Argument="AI_CleanPrereq" Condition="1" Ordering="102"/>
     <ROW Dialog_="UserExit" Control_="Finish" Event="DoAction" Argument="AI_CleanPrereq" Condition="1" Ordering="101"/>
     <ROW Dialog_="ExitDialog" Control_="Finish" Event="[REBOOT]" Argument="Force" Condition="Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; )" Ordering="302"/>
+    <ROW Dialog_="InstallTypeDlg" Control_="Next" Event="[INSTALL_NVR]" Argument="1" Condition="INSTALL_TYPE_RADIO = &quot;RADIO_ALL&quot; OR INSTALL_TYPE_RADIO = &quot;RADIO_CUSTOM&quot;" Ordering="103"/>
+    <ROW Dialog_="InstallTypeDlg" Control_="Next" Event="[INSTALL_NVR]" Argument="0" Condition="INSTALL_TYPE_RADIO = &quot;RADIO_SERVERS&quot;" Ordering="104"/>
+    <ROW Dialog_="InstallTypeDlg" Control_="Next" Event="[INSTALL_AS]" Argument="1" Condition="INSTALL_TYPE_RADIO = &quot;RADIO_ALL&quot; OR INSTALL_TYPE_RADIO = &quot;RADIO_SERVERS&quot;" Ordering="105"/>
+    <ROW Dialog_="InstallTypeDlg" Control_="Next" Event="[INSTALL_AS]" Argument="1" Condition="INSTALL_TYPE_RADIO = &quot;RADIO_CUSTOM&quot;" Ordering="106"/>
+    <ROW Dialog_="InstallTypeDlg" Control_="Next" Event="[INSTALL_IG]" Argument="1" Condition="INSTALL_TYPE_RADIO = &quot;RADIO_ALL&quot; OR INSTALL_TYPE_RADIO = &quot;RADIO_CUSTOM&quot;" Ordering="107"/>
+    <ROW Dialog_="InstallTypeDlg" Control_="Next" Event="[INSTALL_IG]" Argument="0" Condition="INSTALL_TYPE_RADIO = &quot;RADIO_SERVERS&quot;" Ordering="108"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control_="Cancel" Event="SpawnDialog" Argument="CancelDlg" Condition="1" Ordering="100"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control_="Next" Event="NewDialog" Argument="VerifyReadyDlg" Condition="AI_INSTALL" Ordering="1"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control_="Back" Event="NewDialog" Argument="InstallTypeDlg" Condition="AI_INSTALL" Ordering="1"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control_="CheckBox_1" Event="[INSTALL_AS]" Argument="1" Condition="CHK_AS_INSTALL = &quot;checked&quot;" Ordering="0"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control_="CheckBox_1" Event="[INSTALL_AS]" Argument="0" Condition="CHK_AS_INSTALL &lt;&gt; &quot;checked&quot;" Ordering="1"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control_="CheckBox_2" Event="[INSTALL_IG]" Argument="1" Condition="CHK_IG_INSTALL = &quot;checked&quot;" Ordering="0"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control_="CheckBox_2" Event="[INSTALL_IG]" Argument="0" Condition="CHK_IG_INSTALL &lt;&gt; &quot;checked&quot;" Ordering="1"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control_="CheckBox_3" Event="[INSTALL_NVR]" Argument="1" Condition="CHK_NVR_INSTALL = &quot;checked&quot;" Ordering="0"/>
+    <ROW Dialog_="InstallFeaturesDlg" Control_="CheckBox_3" Event="[INSTALL_NVR]" Argument="0" Condition="CHK_NVR_INSTALL &lt;&gt; &quot;checked&quot;" Ordering="1"/>
     <ROW Dialog_="LicenseAgreementDlg" Control_="Next" Event="NewDialog" Argument="VerifyReadyDlg" Condition="AI_INSTALL" Ordering="1"/>
     <ROW Dialog_="LicenseAgreementDlg" Control_="Back" Event="NewDialog" Argument="WelcomeDlg" Condition="AI_INSTALL" Ordering="1"/>
     <ROW Dialog_="WelcomePrereqDlg" Control_="Next" Event="NewDialog" Argument="PrerequisitesDlg" Condition="AI_BOOTSTRAPPER" Ordering="1"/>
     <ROW Dialog_="PrerequisitesDlg" Control_="Next" Event="EndDialog" Argument="Return" Condition="AI_BOOTSTRAPPER" Ordering="1"/>
     <ROW Dialog_="PrerequisitesDlg" Control_="Back" Event="NewDialog" Argument="WelcomePrereqDlg" Condition="AI_BOOTSTRAPPER" Ordering="1"/>
-    <ROW Dialog_="VerifyReadyDlg" Control_="Back" Event="NewDialog" Argument="LicenseAgreementDlg" Condition="AI_INSTALL" Ordering="205"/>
+    <ROW Dialog_="InstallTypeDlg" Control_="Next" Event="DoAction" Argument="AI_AuthorSinglePackage" Condition="AI_INSTALL" Ordering="100" MsiKey="InstallTypeDlg#Next#DoAction#AI_AuthorSinglePackage#AI_INSTALL"/>
     <ROW Dialog_="CustomizeDlg" Control_="Next" Event="DoAction" Argument="AI_InstallModeCheck" Condition="AI_MAINT" Ordering="100" MsiKey="CustomizeDlg#Next#DoAction#AI_InstallModeCheck#AI_MAINT"/>
     <ROW Dialog_="FatalError" Control_="Finish" Event="DoAction" Argument="AI_SHOW_LOG" Condition="(MsiLogFileLocation AND AI_LOG_CHECKBOX)" Ordering="101" MsiKey="FatalError#Finish#DoAction#AI_SHOW_LOG#(MsiLogFileLocation AND AI_LOG_CHECKBOX)"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiCreateFolderComponent">
+    <ROW Directory_="WebClient_Dir" Component_="WebClient" ManualDelete="false"/>
+    <ROW Directory_="VisionProVMSLauncher_Dir" Component_="VisionProVMSLauncher" ManualDelete="false"/>
+    <ROW Directory_="ABS.HTMLDocs_Dir" Component_="ABS.HTMLDocs" ManualDelete="false"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiCustActComponent">
     <ROW Action="AI_AppSearchEx" Type="1" Source="Prereq.dll" Target="DoAppSearchEx"/>
@@ -285,6 +382,16 @@
     <ROW Action="AI_CleanPrereq" Type="65" Source="Prereq.dll" Target="CleanPrereq" WithoutSeq="true"/>
     <ROW Action="AI_ConfigureChainer" Type="1" Source="Prereq.dll" Target="ConfigurePrereqLauncher"/>
     <ROW Action="AI_DATA_SETTER" Type="51" Source="AI_ExtractFiles" Target="[AI_SETUPEXEPATH]"/>
+    <ROW Action="AI_DATA_SETTER_10" Type="51" Source="CustomActionData" Target="webSiteName=VisionPro WebClient"/>
+    <ROW Action="AI_DATA_SETTER_11" Type="51" Source="CustomActionData" Target="iisAlreadyInstalled=[IIS_ALREADY_INSTALLED];webSiteName=VisionPro WebClient"/>
+    <ROW Action="AI_DATA_SETTER_12" Type="51" Source="CustomActionData" Target="path=[APPDIR]AppServer\Database\user-sessions.xml"/>
+    <ROW Action="AI_DATA_SETTER_13" Type="51" Source="CustomActionData" Target="exportDatabase=xml;exportDirectory=[APPDIR]AppServer\SetupFiles;skipInstall=false"/>
+    <ROW Action="AI_DATA_SETTER_2" Type="51" Source="CustomActionData" Target="path=[APPDIR]Launcher;recursive=true"/>
+    <ROW Action="AI_DATA_SETTER_3" Type="51" Source="CustomActionData" Target="path=[APPDIR]AppServer\SetupFiles"/>
+    <ROW Action="AI_DATA_SETTER_4" Type="51" Source="CustomActionData" Target="path=[APPDIR];onlyIfEmpty=true"/>
+    <ROW Action="AI_DATA_SETTER_5" Type="51" Source="CustomActionData" Target="path=[APPDIR];onlyIfEmpty=true"/>
+    <ROW Action="AI_DATA_SETTER_6" Type="51" Source="CustomActionData" Target="webSiteName=VisionPro WebClient"/>
+    <ROW Action="AI_DATA_SETTER_7" Type="51" Source="CustomActionData" Target="exportDatabase=[EXPORT_DATABASE];exportDirectory=[EXPORT_DIRECTORY];skipInstall=true"/>
     <ROW Action="AI_DATA_SETTER_8" Type="51" Source="CustomActionData" Target="port=443"/>
     <ROW Action="AI_DATA_SETTER_9" Type="51" Source="CustomActionData" Target="port=443"/>
     <ROW Action="AI_DOWNGRADE" Type="19" Target="4010"/>
@@ -292,6 +399,7 @@
     <ROW Action="AI_DeleteLzma" Type="1025" Source="lzmaextractor.dll" Target="DeleteLZMAFiles"/>
     <ROW Action="AI_DeleteRCadLzma" Type="51" Source="AI_DeleteRLzma" Target="[AI_SETUPEXEPATH]"/>
     <ROW Action="AI_DeleteRLzma" Type="1281" Source="lzmaextractor.dll" Target="DeleteLZMAFiles"/>
+    <ROW Action="AI_DetectSoftware" Type="257" Source="SoftwareDetector.dll" Target="OnDetectSoftware"/>
     <ROW Action="AI_DownloadPrereq" Type="1" Source="Prereq.dll" Target="DownloadPrereq"/>
     <ROW Action="AI_DpiContentScale" Type="1" Source="aicustact.dll" Target="DpiContentScale"/>
     <ROW Action="AI_EnableDebugLog" Type="321" Source="aicustact.dll" Target="EnableDebugLog"/>
@@ -302,6 +410,11 @@
     <ROW Action="AI_ExtractPrereq" Type="65" Source="Prereq.dll" Target="ExtractPrereq"/>
     <ROW Action="AI_FindExeLzma" Type="1" Source="lzmaextractor.dll" Target="FindEXE"/>
     <ROW Action="AI_GetArpIconPath" Type="1" Source="aicustact.dll" Target="GetArpIconPath"/>
+    <ROW Action="AI_IIsConfig" Type="11265" Source="iis.dll" Target="OnIIsConfig" WithoutSeq="true"/>
+    <ROW Action="AI_IIsInstall" Type="1" Source="iis.dll" Target="OnIIsInstall"/>
+    <ROW Action="AI_IIsRemove" Type="11265" Source="iis.dll" Target="OnIIsRemove" WithoutSeq="true"/>
+    <ROW Action="AI_IIsRollback" Type="11521" Source="iis.dll" Target="OnIIsRollback" WithoutSeq="true"/>
+    <ROW Action="AI_IIsUninstall" Type="1" Source="iis.dll" Target="OnIIsUninstall"/>
     <ROW Action="AI_InstallModeCheck" Type="1" Source="aicustact.dll" Target="UpdateInstallMode" WithoutSeq="true"/>
     <ROW Action="AI_InstallPostPrerequisite" Type="1" Source="Prereq.dll" Target="InstallPostPrereq"/>
     <ROW Action="AI_InstallPrerequisite" Type="65" Source="Prereq.dll" Target="InstallPrereq"/>
@@ -320,12 +433,27 @@
     <ROW Action="AI_WinOptFeaturesRemove" Type="11265" Source="WinOptionalFeatures.dll" Target="OnWinOptFeaturesRemove" WithoutSeq="true"/>
     <ROW Action="AI_WinOptFeaturesRollback" Type="11521" Source="WinOptionalFeatures.dll" Target="OnWinOptFeaturesRollback" WithoutSeq="true"/>
     <ROW Action="AI_WinOptFeaturesUninstall" Type="1" Source="WinOptionalFeatures.dll" Target="OnWinOptFeaturesUninstall"/>
+    <ROW Action="IIS_RemoveAllWebSites" Type="1" Source="CustomActions.Common.CA.dll" Target="IIS_RemoveAllOtherWebSites" AdditionalSeq="AI_DATA_SETTER_11"/>
     <ROW Action="SET_APPDIR" Type="307" Source="APPDIR" Target="[ProgramFilesFolder][Manufacturer]\[ProductName]" MultiBuildTarget="Build:[ProgramFiles64Folder][Manufacturer]"/>
     <ROW Action="SET_SHORTCUTDIR" Type="307" Source="SHORTCUTDIR" Target="[ProgramMenuFolder][ProductName]"/>
     <ROW Action="SET_TARGETDIR_TO_APPDIR" Type="51" Source="TARGETDIR" Target="[APPDIR]"/>
+    <ROW Action="VII_CopyVmsSetupFile" Type="1" Source="CustomActions.Common.CA.dll" Target="CopyVmsSetupFile" AdditionalSeq="AI_DATA_SETTER_3"/>
+    <ROW Action="VII_DeleteDesktopShortcut" Type="1" Source="CustomActions.Common.CA.dll" Target="DeleteDesktopShortcut" AdditionalSeq="AI_DATA_SETTER_4"/>
+    <ROW Action="VII_DeleteDirectory_Launcher" Type="1" Source="CustomActions.Common.CA.dll" Target="DeleteDirectory" AdditionalSeq="AI_DATA_SETTER_2"/>
+    <ROW Action="VII_DeleteDirectory_ABSln" Type="1" Source="CustomActions.Common.CA.dll" Target="DeleteDirectory" AdditionalSeq="AI_DATA_SETTER_5"/>
+    <ROW Action="VII_DeleteMediaStorage" Type="65" Source="CustomActions.Common.CA.dll" Target="DeleteMediaStorage"/>
+    <ROW Action="VII_DeleteUserSessionsFile" Type="1" Source="CustomActions.Common.CA.dll" Target="DeleteUserSessionsFile" AdditionalSeq="AI_DATA_SETTER_12"/>
+    <ROW Action="VII_ExportMsiDatabase" Type="1" Source="CustomActions.Common.CA.dll" Target="ExportMsiDatabase" AdditionalSeq="AI_DATA_SETTER_7"/>
+    <ROW Action="VII_ExportMsiDatabaseAlways" Type="1" Source="CustomActions.Common.CA.dll" Target="ExportMsiDatabase" AdditionalSeq="AI_DATA_SETTER_13"/>
+    <ROW Action="VII_IIS_Backup" Type="1" Source="CustomActions.Common.CA.dll" Target="IIS_Backup" AdditionalSeq="AI_DATA_SETTER_6"/>
+    <ROW Action="VII_IIS_HttpsBinding" Type="1" Source="CustomActions.Common.CA.dll" Target="IIS_HttpsBinding" AdditionalSeq="AI_DATA_SETTER_10"/>
+    <ROW Action="VII_IIS_RestoreBackup" Type="1" Source="CustomActions.Common.CA.dll" Target="IIS_RestoreBackup"/>
     <ROW Action="VII_InstallSelfSignedCertificate_443" Type="1" Source="CustomActions.Common.CA.dll" Target="InstallSelfSignedCertificate" AdditionalSeq="AI_DATA_SETTER_8"/>
     <ROW Action="VII_RemoveSelfSignedCertificate_443" Type="1" Source="CustomActions.Common.CA.dll" Target="RemoveSelfSignedCertificate" AdditionalSeq="AI_DATA_SETTER_9"/>
+    <ROW Action="VII_SetVersionBeforeUpgrade" Type="1" Source="CustomActions.Common.CA.dll" Target="SetVersionBeforeUpgrade"/>
     <ROW Action="VII_SetVersionParameters" Type="1" Source="CustomActions.Common.CA.dll" Target="SetVersionTextParameters"/>
+    <ROW Action="VII_VisionProVMSLauncher" Type="210" Source="VisionProVMSLauncher.exe" Target="origin=setup silent=false vmsVersion=[ProductVersion]"/>
+    <ROW Action="VII_VisionProVMSLauncher_Silent" Type="210" Source="VisionProVMSLauncher.exe" Target="origin=setup silent=true vmsVersion=[ProductVersion]"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiDialogComponent">
     <ROW Dialog="AdminBrowseDlg" HCentering="50" VCentering="50" Width="370" Height="270" Attributes="3" Title="[ProductName][VERSION_TEXT_LONG] [Setup]" Control_Default="OK" Control_Cancel="Cancel" TitleLocId="Dialog.AdminBrowseDlg" MsiKey="AdminBrowseDlg"/>
@@ -338,6 +466,7 @@
     <ROW Dialog="ExitDialog" HCentering="50" VCentering="50" Width="370" Height="270" Attributes="3" Title="[ProductName][VERSION_TEXT_LONG] [Setup]" Control_Default="Finish" Control_Cancel="Finish" TitleLocId="Dialog.ExitDialog" MsiKey="ExitDialog"/>
     <ROW Dialog="FatalError" HCentering="50" VCentering="50" Width="370" Height="270" Attributes="3" Title="[ProductName][VERSION_TEXT_LONG] [Setup]" Control_Default="Finish" Control_Cancel="Finish" TitleLocId="Dialog.FatalError" MsiKey="FatalError"/>
     <ROW Dialog="FilesInUse" HCentering="50" VCentering="50" Width="370" Height="270" Attributes="19" Title="[ProductName][VERSION_TEXT_LONG] [Setup]" Control_Default="Retry" Control_Cancel="Retry" TitleLocId="Dialog.FilesInUse" MsiKey="FilesInUse"/>
+    <ROW Dialog="InstallFeaturesDlg" HCentering="50" VCentering="50" Width="370" Height="270" Attributes="3" Title="[ProductName] [Setup]" Control_Default="Next" Control_Cancel="Cancel"/>
     <ROW Dialog="LicenseAgreementDlg" HCentering="50" VCentering="50" Width="370" Height="270" Attributes="3" Title="[ProductName][VERSION_TEXT_LONG] [Setup]" Control_Default="Next" Control_Cancel="Cancel" TitleLocId="Dialog.LicenseAgreementDlg" MsiKey="LicenseAgreementDlg"/>
     <ROW Dialog="MaintenanceTypeDlg" HCentering="50" VCentering="50" Width="370" Height="270" Attributes="3" Title="[ProductName][VERSION_TEXT_LONG] [Setup]" Control_Default="ChangeButton" Control_Cancel="Cancel" TitleLocId="Dialog.MaintenanceTypeDlg" MsiKey="MaintenanceTypeDlg"/>
     <ROW Dialog="MaintenanceWelcomeDlg" HCentering="50" VCentering="50" Width="370" Height="270" Attributes="3" Title="[ProductName][VERSION_TEXT_LONG] [Setup]" Control_Default="Next" Control_Cancel="Cancel" TitleLocId="Dialog.MaintenanceWelcomeDlg" MsiKey="MaintenanceWelcomeDlg"/>
@@ -359,30 +488,57 @@
     <ROW Dialog_="ProgressDlg" Control_="ProgressBar" Event="SetProgress" Attribute="Progress" MsiKey="ProgressDlg#ProgressBar#SetProgress"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiIconsComponent">
-    <ROW Name="ViconLogo.exe" SourcePath="Install files\ViconLogo.ico" Index="0"/>
+    <ROW Name="ABSlnLogo.exe" SourcePath="Install files\ABSlnLogo.ico" Index="0"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiInstExSeqComponent">
     <ROW Action="RemoveExistingProducts" Condition="AI_UPGRADE&lt;&gt;&quot;No&quot;" Sequence="1406" SeqType="0" MsiKey="RemoveExistingProducts"/>
     <ROW Action="AI_STORE_LOCATION" Condition="(Not Installed) OR REINSTALL" Sequence="1502"/>
     <ROW Action="AI_PREPARE_UPGRADE" Condition="AI_UPGRADE=&quot;No&quot; AND (Not Installed)" Sequence="1399"/>
-    <ROW Action="AI_ResolveKnownFolders" Sequence="54"/>
+    <ROW Action="AI_ResolveKnownFolders" Sequence="55"/>
     <ROW Action="AI_AppSearchEx" Sequence="101"/>
     <ROW Action="AI_ConfigureChainer" Condition="((UILevel = 2) OR (UILevel = 3)) AND (NOT UPGRADINGPRODUCTCODE)" Sequence="6597"/>
     <ROW Action="AI_LaunchChainer" Condition="AI_PREREQ_CHAINER AND (NOT UPGRADINGPRODUCTCODE)" Sequence="6598"/>
     <ROW Action="AI_VerifyPrereq" Sequence="1101"/>
     <ROW Action="AI_SETPROGRAMFILES64" Condition="VersionNT64" Sequence="747"/>
     <ROW Action="AI_SETPROGRAMFILES" Condition="NOT VersionNT64" Sequence="748"/>
-    <ROW Action="AI_EnableDebugLog" Sequence="53"/>
+    <ROW Action="VII_DeleteMediaStorage" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE ) AND ( CHK_CLEANUP and ((&amp;FeatureNVR = 2) AND (!FeatureNVR = 3)) )" Sequence="6611"/>
+    <ROW Action="AI_EnableDebugLog" Sequence="54"/>
     <ROW Action="AI_DOWNGRADE" Condition="AI_NEWERPRODUCTFOUND AND (UILevel &lt;&gt; 5)" Sequence="201"/>
+    <ROW Action="AI_IIsInstall" Condition="(NOT PATCH AND NOT MSIPATCHREMOVE ) AND (NOT Reinstall AND AI_INSTALL_MODE &lt;&gt; &quot;Repair&quot;) AND ((VersionNT &gt;= 500 AND NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot;))" Sequence="6509"/>
+    <ROW Action="AI_IIsUninstall" Condition="(VersionNT &gt;= 500) AND (REMOVE = &quot;ALL&quot;)" Sequence="1698"/>
+    <ROW Action="VII_DeleteDirectory_Launcher" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" Sequence="6613"/>
+    <ROW Action="AI_DATA_SETTER_2" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" Sequence="6612"/>
     <ROW Action="AI_GetArpIconPath" Sequence="1401"/>
     <ROW Action="AI_WinOptFeaturesInstall" Condition="(VersionNT &gt;= 600) AND (REMOVE &lt;&gt; &quot;ALL&quot;)" Sequence="1501"/>
-    <ROW Action="AI_WinOptFeaturesUninstall" Condition="(VersionNT &gt;= 600) AND (REMOVE=&quot;ALL&quot;)" Sequence="1698"/>
+    <ROW Action="AI_WinOptFeaturesUninstall" Condition="(VersionNT &gt;= 600) AND (REMOVE=&quot;ALL&quot;)" Sequence="1699"/>
     <ROW Action="AI_WinOptFeaturesCheckReboot" Condition="(VersionNT &gt;= 600)" Sequence="6501"/>
+    <ROW Action="VII_CopyVmsSetupFile" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="6602"/>
+    <ROW Action="AI_DATA_SETTER_3" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="6601"/>
+    <ROW Action="VII_DeleteDesktopShortcut" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" Sequence="6622"/>
+    <ROW Action="AI_DATA_SETTER_4" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" Sequence="6621"/>
+    <ROW Action="VII_DeleteDirectory_ABSln" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" Sequence="6615"/>
+    <ROW Action="AI_DATA_SETTER_5" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" Sequence="6614"/>
+    <ROW Action="VII_VisionProVMSLauncher_Silent" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) ) AND ( INSTALL_SILENT=&quot;yes&quot; )" Sequence="6623"/>
+    <ROW Action="VII_IIS_Backup" Condition="( ( NOT Installed AND OLDPRODUCTS ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="1404"/>
+    <ROW Action="AI_DATA_SETTER_6" Condition="( ( NOT Installed AND OLDPRODUCTS ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="1403"/>
+    <ROW Action="VII_IIS_RestoreBackup" Condition="( ( NOT Installed AND OLDPRODUCTS ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="6618"/>
     <ROW Action="AppSearch" Sequence="203" SeqType="0" MsiKey="AppSearch"/>
-    <ROW Action="VII_InstallSelfSignedCertificate_443" Condition="( NOT Installed )" Sequence="6602"/>
-    <ROW Action="AI_DATA_SETTER_8" Condition="( NOT Installed )" Sequence="6601"/>
-    <ROW Action="VII_RemoveSelfSignedCertificate_443" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" Sequence="6604"/>
-    <ROW Action="AI_DATA_SETTER_9" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" Sequence="6603"/>
+    <ROW Action="VII_ExportMsiDatabase" Sequence="53"/>
+    <ROW Action="AI_DATA_SETTER_7" Sequence="51"/>
+    <ROW Action="AI_DetectSoftware" Sequence="205"/>
+    <ROW Action="VII_InstallSelfSignedCertificate_443" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="6606"/>
+    <ROW Action="AI_DATA_SETTER_8" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="6605"/>
+    <ROW Action="VII_RemoveSelfSignedCertificate_443" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" Sequence="6610"/>
+    <ROW Action="AI_DATA_SETTER_9" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" Sequence="6609"/>
+    <ROW Action="VII_IIS_HttpsBinding" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="6608"/>
+    <ROW Action="AI_DATA_SETTER_10" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="6607"/>
+    <ROW Action="IIS_RemoveAllWebSites" Condition="( NOT Installed AND NOT OLDPRODUCTS )" Sequence="6620"/>
+    <ROW Action="AI_DATA_SETTER_11" Condition="( NOT Installed AND NOT OLDPRODUCTS )" Sequence="6619"/>
+    <ROW Action="VII_DeleteUserSessionsFile" Condition="( ( NOT Installed AND OLDPRODUCTS ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) OR ( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) ) )" Sequence="6617"/>
+    <ROW Action="AI_DATA_SETTER_12" Condition="( ( NOT Installed AND OLDPRODUCTS ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) OR ( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) ) )" Sequence="6616"/>
+    <ROW Action="VII_SetVersionBeforeUpgrade" Condition="( NOT Installed AND OLDPRODUCTS )" Sequence="1402"/>
+    <ROW Action="VII_ExportMsiDatabaseAlways" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="6604"/>
+    <ROW Action="AI_DATA_SETTER_13" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" Sequence="6603"/>
     <ROW Action="AI_BACKUP_AI_SETUPEXEPATH" Sequence="202" Builds="Build"/>
     <ROW Action="AI_RESTORE_AI_SETUPEXEPATH" Condition="AI_SETUPEXEPATH_ORIGINAL" Sequence="204" Builds="Build"/>
     <ROW Action="AI_DeleteCadLzma" Condition="SETUPEXEDIR=&quot;&quot; AND Installed AND (REMOVE&lt;&gt;&quot;ALL&quot;) AND (AI_INSTALL_MODE&lt;&gt;&quot;Remove&quot;) AND (NOT PATCH)" Sequence="199" Builds="Build"/>
@@ -400,15 +556,17 @@
     <ROW Action="AI_ResolveKnownFolders" Sequence="54"/>
     <ROW Action="AI_DpiContentScale" Sequence="53"/>
     <ROW Action="AI_BACKUP_AI_SETUPEXEPATH" Sequence="99"/>
-    <ROW Action="AI_RESTORE_AI_SETUPEXEPATH" Condition="AI_SETUPEXEPATH_ORIGINAL" Sequence="102"/>
-    <ROW Action="AI_AppSearchEx" Sequence="101"/>
+    <ROW Action="AI_RESTORE_AI_SETUPEXEPATH" Condition="AI_SETUPEXEPATH_ORIGINAL" Sequence="103"/>
+    <ROW Action="AI_AppSearchEx" Sequence="102"/>
     <ROW Action="AI_DownloadPrereq" Sequence="1297"/>
     <ROW Action="AI_ExtractPrereq" Sequence="1298"/>
     <ROW Action="AI_InstallPrerequisite" Sequence="1299"/>
-    <ROW Action="AI_InstallPostPrerequisite" Sequence="1301"/>
+    <ROW Action="AI_InstallPostPrerequisite" Sequence="1302"/>
     <ROW Action="AI_SETPROGRAMFILES64" Condition="VersionNT64" Sequence="747"/>
     <ROW Action="AI_SETPROGRAMFILES" Condition="NOT VersionNT64" Sequence="748"/>
     <ROW Action="AI_EnableDebugLog" Sequence="52"/>
+    <ROW Action="VII_VisionProVMSLauncher" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) ) AND ( INSTALL_SILENT=&quot;no&quot; )" Sequence="1301"/>
+    <ROW Action="AI_DetectSoftware" Sequence="101"/>
     <ROW Action="VII_SetVersionParameters" Sequence="51"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiLaunchConditionsComponent">
@@ -421,8 +579,13 @@
     <ROW Condition="VersionNT" Description="[ProductName] cannot be installed on [WindowsType9XDisplay]." DescriptionLocId="AI.LaunchCondition.No9X" IsPredefined="true" Builds="Build"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiMergeModsComponent">
-    <ROW Module="Module_SNMP.msm" Path="output-msm\Module_SNMP.msm" Feature="FeatureSNMP" Directory="APPDIR" Order="1"/>
-    <ROW Module="Module_ViconNetGateway.msm" Path="output-msm\Module_ViconNetGateway.msm" Feature="FeatureLauncher" Directory="APPDIR" Order="2"/>
+    <ROW Module="Module_AS.msm" Path="output-msm\Module_AS.msm" Feature="FeatureAS" Directory="APPDIR" Order="2"/>
+    <ROW Module="Module_NVR.msm" Path="output-msm\Module_NVR.msm" Feature="FeatureNVR" Directory="APPDIR" Order="1"/>
+    <ROW Module="Module_SNMP.msm" Path="output-msm\Module_SNMP.msm" Feature="FeatureSNMP" Directory="APPDIR" Order="4"/>
+    <ROW Module="Module_WEB.msm" Path="output-msm\Module_WEB.msm" Feature="FeatureWEB" Directory="APPDIR" Order="3"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiRadioButtonComponent">
+    <ATTRIBUTE name="DeletedRows" value="AI_InstallPerUser#1@AI_InstallPerUser#2"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiRegLocatorComponent">
     <ROW Signature_="AI_EXE_PATH_CU" Root="1" Key="Software\Caphyon\Advanced Installer\LZMA\[ProductCode]\[ProductVersion]" Name="AI_ExePath" Type="2"/>
@@ -440,13 +603,22 @@
     <ROW Registry="HelpTelephone" Root="-1" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\[ProductName] [ProductVersion]" Name="HelpTelephone" Value="[ARPHELPTELEPHONE]" Component_="AI_CustomARPName"/>
     <ROW Registry="InstallLocation" Root="-1" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\[ProductName] [ProductVersion]" Name="InstallLocation" Value="[APPDIR]" Component_="AI_CustomARPName"/>
     <ROW Registry="MeinbergNTP" Root="-1" Key="Software\Caphyon\Advanced Installer\Prereqs\[ProductCode]\[ProductVersion]" Name="MeinbergNTP" Value="1" Component_="MeinbergNTP"/>
+    <ROW Registry="New_Key" Root="2" Key="Software\Microsoft" Name="+" Component_="New_Key"/>
+    <ROW Registry="New_Key_1" Root="2" Key="Software\Microsoft\Windows" Name="+" Component_="New_Key_1"/>
+    <ROW Registry="New_Key_2" Root="2" Key="Software\Microsoft\Windows\CurrentVersion" Name="+" Component_="New_Key_2"/>
+    <ROW Registry="Path" Root="2" Key="Software\[Manufacturer]\VMS" Name="Path" Value="[APPDIR]" Component_="Path"/>
     <ROW Registry="Publisher" Root="-1" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\[ProductName] [ProductVersion]" Name="Publisher" Value="[Manufacturer]" Component_="AI_CustomARPName"/>
     <ROW Registry="URLInfoAbout" Root="-1" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\[ProductName] [ProductVersion]" Name="URLInfoAbout" Value="[ARPURLINFOABOUT]" Component_="AI_CustomARPName"/>
     <ROW Registry="URLUpdateInfo" Root="-1" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\[ProductName] [ProductVersion]" Name="URLUpdateInfo" Value="[ARPURLUPDATEINFO]" Component_="AI_CustomARPName"/>
     <ROW Registry="UninstallPath" Root="-1" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\[ProductName] [ProductVersion]" Name="UninstallPath" Value="[AI_UNINSTALLER] /i [ProductCode] AI_UNINSTALLER_CTP=1" Component_="AI_CustomARPName"/>
     <ROW Registry="UninstallString" Root="-1" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\[ProductName] [ProductVersion]" Name="UninstallString" Value="[AI_UNINSTALLER] /i [ProductCode] AI_UNINSTALLER_CTP=1" Component_="AI_CustomARPName"/>
+    <ROW Registry="VisionProVMSLauncher" Root="2" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="VisionPro VMS Launcher" Value="[#VisionProVMSLauncher.exe]" Component_="VisionProVMSLauncher_1"/>
+    <ROW Registry="Version" Root="2" Key="Software\[Manufacturer]\VMS" Name="Version" Value="[ProductVersion]" Component_="Version"/>
     <ROW Registry="VersionMajor" Root="-1" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\[ProductName] [ProductVersion]" Name="VersionMajor" Value="#1" Component_="AI_CustomARPName"/>
     <ROW Registry="VersionMinor" Root="-1" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\[ProductName] [ProductVersion]" Name="VersionMinor" Value="#0" Component_="AI_CustomARPName"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiShortsComponent">
+    <ROW Shortcut="VisionProVMSLauncher" Directory_="VisionProVMSLauncher_Dir" Name="VALERU~1|VisionPro VMS Launcher" Component_="VisionProVMSLauncher.exe" Target="[#VisionProVMSLauncher.exe]" Hotkey="0" IconIndex="0" ShowCmd="1" WkDir="Launcher_Dir"/>
   </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.MsiTextStyleComponent">
     <ROW TextStyle="Title" FaceName="Verdana" Size="10" Color="16777215" StyleBits="1"/>
@@ -467,7 +639,15 @@
     <ROW SearchKey="NTP" Prereq="MeinbergNTP" SearchType="5" SearchString="HKLM\SYSTEM\CurrentControlSet\Services\NTP" Order="2" Property="PreReqSearch_3"/>
     <ROW SearchKey="Release" Prereq="NETFramework4.6" SearchType="9" SearchString="HKLM\SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full\Release" RefContent="G393294" Order="1" Property="PreReqSearch_DC417C6DDE44CDB0139EE1"/>
   </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.VirtualDirectoriesComponent">
+    <ROW VirtualDirectoryId="0" Path="ABS.HTMLDocs_Dir" Condition="NOT Installed" AccessFlags="53761" AccessPerm="513" VirtualDirectory="HTMLDocs" WebApplication="1"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.WebApplicationsComponent">
+    <ROW WebSiteId="0" Root="APPDIR" Condition="1" AccessFlags="49761" AccessPerm="513" DocumentList="index.html, index.htm, default.htm" WebApplication="Default Web Site" ServerBindings=":80:" AccessSSLFlags="0" ConnectionTimeout="-1" MaxConcurrentRequests="-1" MaxRequests="-1" TimeLimit="-1"/>
+    <ROW WebSiteId="1" Root="WebClient_Dir" Condition="(UPGRADINGPRODUCTCODE) OR (NOT Installed) or (AI_DETECTED_MINOR_UPGRADE)" AccessFlags="555078241" AccessPerm="535" DocumentList="index.html, index.htm, default.htm, login.html" AppPool="0" AspNetVers="4.0.30319" WebApplication="VisionPro WebClient" ServerBindings=":80:" AccessSSLFlags="0" ConnectionTimeout="-1" MaxConcurrentRequests="-1" MaxRequests="-1" TimeLimit="-1"/>
+  </COMPONENT>
   <COMPONENT cid="caphyon.advinst.msicomp.WinOptionalFeatureBundleComponent">
-    <ROW Name="FeatureBundle" FeatureList="IIS-DefaultDocument,IIS-HostableWebCore,IIS-StaticContent,IIS-RequestFiltering,IIS-HttpCompressionDynamic,IIS-HttpCompressionStatic" OSTargets="502" Condition="1" Flags="2"/>
+    <ROW Name="FeatureBundle" FeatureList="IIS-DefaultDocument,IIS-HostableWebCore,IIS-StaticContent,IIS-RequestFiltering,IIS-HttpCompressionDynamic,IIS-HttpCompressionStatic,IIS-Metabase,IIS-ManagementScriptingTools" OSTargets="1014" Condition="1" Flags="2"/>
   </COMPONENT>
 </DOCUMENT>
+

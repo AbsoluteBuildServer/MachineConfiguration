@@ -24,7 +24,7 @@ namespace VisionPro.VMS.ServerSetup
                 var serverManager = new ServerManager();
                 foreach (ApplicationPool pool in serverManager.ApplicationPools)
                 {
-                    if (pool.Name == "Valerus AppPool")
+                    if (pool.Name == "VisionPro AppPool")
                     {
                         LogFile.Info($"VisionPro application pool's state: {pool.State}.");
                         if (pool.State == ObjectState.Stopped)
@@ -38,7 +38,7 @@ namespace VisionPro.VMS.ServerSetup
 
                 foreach (var site in serverManager.Sites)
                 {
-                    if (site.Name == "Valerus WebClient")
+                    if (site.Name == "VisionPro WebClient")
                     {
                         LogFile.Info($"VisionPro web-site's state: {site.State}.");
                         if (site.State == ObjectState.Stopped)
@@ -80,7 +80,7 @@ namespace VisionPro.VMS.ServerSetup
                 var serverManager = new ServerManager();
                 foreach (ApplicationPool pool in serverManager.ApplicationPools)
                 {
-                    if (pool.Name == "Valerus AppPool" &&
+                    if (pool.Name == "VisionPro AppPool" &&
                         pool.State == ObjectState.Started)
                     {
                         LogFile.Info($"Stopping VisionPro application pool...");
@@ -91,7 +91,7 @@ namespace VisionPro.VMS.ServerSetup
 
                 foreach (var site in serverManager.Sites)
                 {
-                    if (site.Name == "Valerus WebClient" &&
+                    if (site.Name == "VisionPro WebClient" &&
                         site.State == ObjectState.Started)
                     {
                         LogFile.Info($"Stopping VisionPro web-site...");

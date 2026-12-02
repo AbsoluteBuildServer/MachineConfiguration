@@ -59,7 +59,7 @@ namespace VisionPro.VMS.ServerSetup
 
         static bool SingleInstance()
         {
-            var mutex = new Mutex(false, "VisionPro.VMS.ServerSetup");
+            var mutex = new Mutex(false, "ABSln.VMS.ServerSetup");
             if (!mutex.WaitOne(0, false))
             {
                 mutex.Close();
@@ -101,12 +101,12 @@ namespace VisionPro.VMS.ServerSetup
                 {
                     var m = p.Modules[0];
                     var fileInfo = FileVersionInfo.GetVersionInfo(m.FileName);
-                    var productName = (fileInfo.ProductName ?? string.Empty).ToLower();
-                    var fileDescription = (fileInfo.FileDescription ?? string.Empty).ToLower();
-                    var companyName = (fileInfo.CompanyName ?? string.Empty).ToLower();
-                    if (productName.Contains("valerus vms") &&
-                        fileDescription.Contains("valerus vms installer") &&
-                        companyName.Contains("vicon"))
+                    var productName = (fileInfo.ProductName ?? string.Empty)?.ToLower() ?? string.Empty;
+                    var fileDescription = (fileInfo.FileDescription ?? string.Empty)?.ToLower() ?? string.Empty;
+                    var companyName = (fileInfo.CompanyName ?? string.Empty)?.ToLower() ?? string.Empty;
+                    if (productName.Contains("visionpro vms") &&
+                        fileDescription.Contains("visionpro vms installer") &&
+                        companyName.Contains("absln"))
                     {
                         processesToWaitFor.Add(p);
                     }

@@ -39,7 +39,7 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <PropertyGroup>
-    <ApplicationIcon>ViconLogo.ico</ApplicationIcon>
+    <ApplicationIcon>VisionLogo.ico</ApplicationIcon>
   </PropertyGroup>
   <PropertyGroup>
     <ApplicationManifest>app.manifest</ApplicationManifest>
@@ -129,7 +129,7 @@
     <None Include="Resources\info-icons-sprite_21x21_1.png" />
     <None Include="Resources\info-icons-sprite_21x21_2.png" />
     <None Include="Resources\loader.gif" />
-    <Content Include="ViconLogo.ico">
+    <Content Include="VisionLogo.ico">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
