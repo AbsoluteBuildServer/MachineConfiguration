@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<DOCUMENT Type="Advanced Installer" CreateVersion="12.8" version="14.6" Modules="msm" RootPath="." Language="en" Id="{931ED536-2A01-4761-BEA3-2E49093A7379}">
+  <COMPONENT cid="caphyon.advinst.msicomp.ProjectOptionsComponent">
+    <ROW Name="HiddenItems" Value="AppXAppDetailsComponent;AppXCapabilitiesComponent;AppXDependenciesComponent;AppXProductDetailsComponent;AppXVisualAssetsComponent;AppXAppDeclarationsComponent;AppXUriRulesComponent"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiValidationComponent">
+    <ROW Table="File" Column="Sequence" MinValue="1" MaxValue="2147483647" Description="Sequence with respect to the media images; order must track cabinet order." Options="0" ColumnType="3" ColumnIndex="7" ColumnSize="4" MsiKey="File#Sequence"/>
+    <ROW Table="Media" Column="LastSequence" MinValue="0" MaxValue="2147483647" Description="File sequence number for the last file for this media." Options="0" ColumnType="3" ColumnIndex="1" ColumnSize="4" MsiKey="Media#LastSequence"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiPropsComponent">
+    <ROW Property="AI_ModuleId" Value="7878B793_349A_43FC_AC3C_339D51B309BE"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiDirsComponent">
+    <ROW Directory="APPDIR" Directory_Parent="TARGETDIR" DefaultDir="." IsPseudoRoot="1"/>
+    <ROW Directory="Device_Dir" Directory_Parent="SNMP_Dir" DefaultDir="Device" DirectoryOptions="3"/>
+    <ROW Directory="SNMP_Dir" Directory_Parent="APPDIR" DefaultDir="SNMP" DirectoryOptions="3"/>
+    <ROW Directory="TARGETDIR" DefaultDir="SourceDir"/>
+    <ROW Directory="VendorInformation_Dir" Directory_Parent="Device_Dir" DefaultDir="VENDOR~1|VendorInformation" DirectoryOptions="3"/>
+    <ROW Directory="help_Dir" Directory_Parent="SNMP_Dir" DefaultDir="help" DirectoryOptions="3"/>
+    <ROW Directory="images_Dir" Directory_Parent="help_Dir" DefaultDir="images" DirectoryOptions="3"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiCompsComponent">
+    <ROW Component="AuthorizationNotRequired.png" ComponentId="{2436CAF6-BD9F-47F1-9F04-11B411F6B58C}" Directory_="images_Dir" Attributes="0" KeyPath="AuthorizationNotRequired.png" Type="0"/>
+    <ROW Component="AutoMapper.xml" ComponentId="{CEDE6390-C6D1-4DDB-899C-BA8E305BE20B}" Directory_="SNMP_Dir" Attributes="0" KeyPath="EntityFramework.xml" Type="0"/>
+    <ROW Component="BouncyCastle.Crypto.dll" ComponentId="{948B1DBD-3967-4D37-A6B2-C2E83496DBE2}" Directory_="SNMP_Dir" Attributes="0" KeyPath="BouncyCastle.Crypto.dll"/>
+    <ROW Component="Common.Logging.dll" ComponentId="{935D0AB6-BFD4-494E-9F5D-7DDFEFB54CF4}" Directory_="SNMP_Dir" Attributes="0" KeyPath="Common.Logging.dll"/>
+    <ROW Component="EntityFramework.dll" ComponentId="{71FFB473-1EF2-46F8-958B-37FD9345AE26}" Directory_="SNMP_Dir" Attributes="0" KeyPath="EntityFramework.dll"/>
+    <ROW Component="FluentMigrator.Runner.dll" ComponentId="{9AC977BD-A820-4AF5-9CD4-B2E94AA4B5F4}" Directory_="SNMP_Dir" Attributes="0" KeyPath="FluentMigrator.Runner.dll"/>
+    <ROW Component="FluentMigrator.dll" ComponentId="{DA6631B6-AA20-4F60-8AE4-42283E4A639C}" Directory_="SNMP_Dir" Attributes="0" KeyPath="FluentMigrator.dll"/>
+    <ROW Component="IQeyeModelData.xml" ComponentId="{DE8D2FDD-AEF7-4961-AE63-187F348EB324}" Directory_="VendorInformation_Dir" Attributes="0" KeyPath="IQeyeModelData.xml" Type="0"/>
+    <ROW Component="Manufacturer_3" ComponentId="{0AC60BB3-5AF6-46C7-919F-082562D6AE57}" Directory_="APPDIR" Attributes="260" KeyPath="Manufacturer_3"/>
+    <ROW Component="Microsoft.Owin.Cors.dll" ComponentId="{F20D8728-E69B-4301-809D-C43EEBC20C2D}" Directory_="SNMP_Dir" Attributes="0" KeyPath="Microsoft.Owin.Cors.dll"/>
+    <ROW Component="Microsoft.Owin.Host.HttpListener.dl" ComponentId="{EE19A9CD-CB30-49E3-AF12-726314778E4A}" Directory_="SNMP_Dir" Attributes="0" KeyPath="Microsoft.Owin.Host.HttpListener"/>
+    <ROW Component="Microsoft.Owin.Hosting.dll" ComponentId="{95D963A9-053C-4566-9480-3AA00BC6C5B4}" Directory_="SNMP_Dir" Attributes="0" KeyPath="Microsoft.Owin.Hosting.dll"/>
+    <ROW Component="Microsoft.Owin.dll" ComponentId="{43EF5E4A-178D-47AF-99A3-25D80D203F1C}" Directory_="SNMP_Dir" Attributes="0" KeyPath="Microsoft.Owin.dll"/>
+    <ROW Component="Microsoft.Web.Administration.dll" ComponentId="{189878C2-01D8-4585-8758-D541F4D82985}" Directory_="SNMP_Dir" Attributes="0" KeyPath="Microsoft.Web.Administration.dll"/>
+    <ROW Component="Newtonsoft.Json.dll" ComponentId="{1F36E88A-7ECA-4F6B-84DD-C21182AD1680}" Directory_="SNMP_Dir" Attributes="0" KeyPath="Newtonsoft.Json.dll"/>
+    <ROW Component="NodaTime.dll" ComponentId="{86AA309F-4109-4650-8CB4-C01F63F84043}" Directory_="SNMP_Dir" Attributes="0" KeyPath="NodaTime.dll"/>
+    <ROW Component="Owin.dll" ComponentId="{A9137EC3-AC59-4E31-AE79-AA2D21C43EB1}" Directory_="SNMP_Dir" Attributes="0" KeyPath="Owin.dll"/>
+    <ROW Component="Path_1" ComponentId="{44381E04-4ABA-407A-854A-C92CD9F3877D}" Directory_="APPDIR" Attributes="260" KeyPath="Path_1"/>
+    <ROW Component="Quartz.dll" ComponentId="{681EF9D9-AE46-4C9F-8185-7A3B7F31830B}" Directory_="SNMP_Dir" Attributes="0" KeyPath="Quartz.dll"/>
+    <ROW Component="SOFTWARE" ComponentId="{590A957C-385D-4AD0-891B-DC5CB6BADAA9}" Directory_="APPDIR" Attributes="260" KeyPath="SOFTWARE"/>
+    <ROW Component="Security.Cryptography.dll" ComponentId="{8075228F-2C8A-4EF6-90A9-D3E4247E9CB4}" Directory_="SNMP_Dir" Attributes="0" KeyPath="Security.Cryptography.dll"/>
+    <ROW Component="ServicesPipeTimeout" ComponentId="{AFDCDBA2-50CC-4329-8E46-E932F0A7098D}" Directory_="APPDIR" Attributes="4" KeyPath="ServicesPipeTimeout"/>
+    <ROW Component="SharpSnmpLib.Full.dll" ComponentId="{274098FB-3E40-4AE6-BA42-84650968F3B6}" Directory_="SNMP_Dir" Attributes="0" KeyPath="SharpSnmpLib.Full.dll"/>
+    <ROW Component="SharpSnmpLib.Portable.dll" ComponentId="{277ED7B3-5864-47DD-9883-FCEC0AD91D1B}" Directory_="SNMP_Dir" Attributes="0" KeyPath="SharpSnmpLib.Portable.dll"/>
+    <ROW Component="System.Data.SQLite.dll" ComponentId="{CEAE9B53-C74E-4552-82A5-30DCB4D0BB7F}" Directory_="SNMP_Dir" Attributes="0" KeyPath="System.Data.SQLite.dll"/>
+    <ROW Component="System.Net.Http.Formatting.dll" ComponentId="{3C448038-5D8E-4506-A164-D28CF93B71B1}" Directory_="SNMP_Dir" Attributes="0" KeyPath="System.Net.Http.Formatting.dll"/>
+    <ROW Component="System.Web.Cors.dll" ComponentId="{23161774-6597-435B-922C-9A1ABDED696B}" Directory_="SNMP_Dir" Attributes="0" KeyPath="System.Web.Cors.dll"/>
+    <ROW Component="System.Web.Http.Owin.dll" ComponentId="{DE6C4D95-47CE-434C-9D0D-231EA4A1B82A}" Directory_="SNMP_Dir" Attributes="0" KeyPath="System.Web.Http.Owin.dll"/>
+    <ROW Component="System.Web.Http.dll" ComponentId="{585E8C4F-C3FF-4D5C-8655-B39D55803658}" Directory_="SNMP_Dir" Attributes="0" KeyPath="System.Web.Http.dll"/>
+    <ROW Component="VII.AppServer.Security.Types.dll" ComponentId="{727AC4E1-D17F-4237-B279-A742E071D6D3}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.AppServer.Security.Types.dll"/>
+    <ROW Component="VII.AppServer.Types.dll" ComponentId="{58B69135-EECA-4CC8-B493-5789FA13A704}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.AppServer.Types.dll"/>
+    <ROW Component="VII.Application.dll" ComponentId="{78E10D3A-8F20-44DC-8CDF-22C9B845DE19}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Application.dll"/>
+    <ROW Component="VII.Common.Errors.dll" ComponentId="{1AC3C33E-A64D-4C24-8262-7AE4F3EFC6DE}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Common.Errors.dll"/>
+    <ROW Component="VII.Common.Events.dll" ComponentId="{68F62E11-9BB4-4351-B444-CC3A4523F0A5}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Common.Events.dll"/>
+    <ROW Component="VII.Common.Types.dll" ComponentId="{50F03B35-59AD-413E-8C9F-CFACCA610DDC}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Common.Types.dll"/>
+    <ROW Component="VII.Common.dll" ComponentId="{E5DD6074-53F5-4B22-BF74-7AD3D9C3A159}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Common.dll"/>
+    <ROW Component="VII.Configurations.dll" ComponentId="{DFBF4F39-D286-48C0-83F6-BF1FDAF283DA}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Configurations.dll"/>
+    <ROW Component="VII.Cryptography.dll" ComponentId="{B429B946-D940-432C-8150-97AE806F3AE1}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Cryptography.dll"/>
+    <ROW Component="VII.DAL.Common.dll" ComponentId="{E098664B-594D-443C-89E0-281105144B9C}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.DAL.Common.dll"/>
+    <ROW Component="VII.Gateways.Providers.dll" ComponentId="{C11DB768-6A23-4F49-BE76-38A75BC430A1}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Gateways.Providers.dll"/>
+    <ROW Component="VII.License.Types.dll" ComponentId="{0972800C-9077-4E6B-85B1-25FFCF675D89}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.License.Types.dll"/>
+    <ROW Component="VII.Log.dll" ComponentId="{DAF69537-283C-42DE-97AE-DA83010C1B12}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Log.dll"/>
+    <ROW Component="VII.NVR.Types.Extensions.dll" ComponentId="{073BF5F3-A10E-4531-99FA-EB2A31F0A040}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.NVR.Types.Extensions.dll"/>
+    <ROW Component="VII.NVR.Types.dll" ComponentId="{E8657A0D-A808-4D45-BA9A-DA87E02AB13B}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.NVR.Types.dll"/>
+    <ROW Component="VII.NVR.dll" ComponentId="{87192807-C752-4600-891F-A9CF337A5159}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.NVR.dll"/>
+    <ROW Component="VII.Onvif.Contract.dll" ComponentId="{9DF8859C-99CF-462C-ABB1-1B95E89B7AE5}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Onvif.Contract.dll"/>
+    <ROW Component="VII.Onvif.WCF.dll" ComponentId="{35344F5F-62B6-4BEA-8132-31EFE043D625}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Onvif.WCF.dll"/>
+    <ROW Component="VII.Provider.ONVIF.dll" ComponentId="{51904A04-6178-421E-84DD-4022E9685F03}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Provider.ONVIF.dll"/>
+    <ROW Component="VII.Rules.dll" ComponentId="{1374A1A6-443E-45B7-9C6B-F437592B157D}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Rules.dll"/>
+    <ROW Component="VII.SNMP.Common.dll" ComponentId="{97325F5B-FE2A-4212-919F-913A1035B2DC}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.SNMP.Common.dll"/>
+    <ROW Component="VII.SNMPManager.dll" ComponentId="{D45E75A4-47BA-47A4-960D-DFC78952C099}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.SNMPManager.dll"/>
+    <ROW Component="VII.SNMPServer.Host.exe" ComponentId="{58688710-92E1-44BA-9D45-22790454423F}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.SNMPServer.Host.exe"/>
+    <ROW Component="VII.Scheduling.dll" ComponentId="{8A38B392-792D-4944-A0EA-84F559C97705}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Scheduling.dll"/>
+    <ROW Component="VII.Tokens.dll" ComponentId="{B360718A-85F3-4AC7-8985-94FDCA6FB349}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Tokens.dll"/>
+    <ROW Component="VII.Utilities.dll" ComponentId="{75E328E8-DC7C-4784-8D73-C7489F298953}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.Utilities.dll"/>
+    <ROW Component="VII.WCF.Common.dll" ComponentId="{E4FED22E-6873-4B69-8CC4-D252752FF6AE}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.WCF.Common.dll"/>
+    <ROW Component="VII.WebApi.Attributes.dll" ComponentId="{5877E36D-F682-433E-844B-93C5C5867091}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.WebApi.Attributes.dll"/>
+    <ROW Component="VII.WebApi.Client.dll" ComponentId="{D34AA146-B111-49B7-912C-38FAC96C8EC2}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.WebApi.Client.dll"/>
+    <ROW Component="VII.WebApi.Common.dll" ComponentId="{E1B75BB8-C7E3-4BBC-B317-85F75F540E2E}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.WebApi.Common.dll"/>
+    <ROW Component="VII.WebApi.Converters.dll" ComponentId="{8A88D1E6-7411-4C76-A504-10B9FBA23C14}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.WebApi.Converters.dll"/>
+    <ROW Component="VII.WebApi.HelpPage.dll" ComponentId="{46A6DD8E-671E-4CEA-8F70-FED2C3429616}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.WebApi.HelpPage.dll"/>
+    <ROW Component="VII.WebApi.Server.dll" ComponentId="{3EF8762E-8495-4C18-9071-EFF273CCC188}" Directory_="SNMP_Dir" Attributes="0" KeyPath="VII.WebApi.Server.dll"/>
+    <ROW Component="log4net.dll" ComponentId="{E87EE63E-FECA-4AA0-A95A-F960242311CF}" Directory_="SNMP_Dir" Attributes="0" KeyPath="log4net.dll"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiFeatsComponent">
+    <ROW Feature="TargetFeature" Title="TargetFeature" Description="Description" Display="1" Level="1" Directory_="APPDIR" Attributes="0" Components="AuthorizationNotRequired.png AutoMapper.xml BouncyCastle.Crypto.dll Common.Logging.dll EntityFramework.dll FluentMigrator.Runner.dll FluentMigrator.dll IQeyeModelData.xml Manufacturer_3 Microsoft.Owin.Cors.dll Microsoft.Owin.Host.HttpListener.dl Microsoft.Owin.Hosting.dll Microsoft.Owin.dll Microsoft.Web.Administration.dll Newtonsoft.Json.dll NodaTime.dll Owin.dll Path_1 Quartz.dll SOFTWARE Security.Cryptography.dll ServicesPipeTimeout SharpSnmpLib.Full.dll SharpSnmpLib.Portable.dll System.Data.SQLite.dll System.Net.Http.Formatting.dll System.Web.Cors.dll System.Web.Http.Owin.dll System.Web.Http.dll VII.AppServer.Security.Types.dll VII.AppServer.Types.dll VII.Application.dll VII.Common.Errors.dll VII.Common.Events.dll VII.Common.Types.dll VII.Common.dll VII.Configurations.dll VII.Cryptography.dll VII.DAL.Common.dll VII.Gateways.Providers.dll VII.License.Types.dll VII.Log.dll VII.NVR.Types.Extensions.dll VII.NVR.Types.dll VII.NVR.dll VII.Onvif.Contract.dll VII.Onvif.WCF.dll VII.Provider.ONVIF.dll VII.Rules.dll VII.SNMP.Common.dll VII.SNMPManager.dll VII.SNMPServer.Host.exe VII.Scheduling.dll VII.Tokens.dll VII.Utilities.dll VII.WCF.Common.dll VII.WebApi.Attributes.dll VII.WebApi.Client.dll VII.WebApi.Common.dll VII.WebApi.Converters.dll VII.WebApi.HelpPage.dll VII.WebApi.Server.dll log4net.dll"/>
+    <ATTRIBUTE name="CurrentFeature" value="TargetFeature"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiFilesComponent">
+    <ROW File="AuthorizationNotRequired.png" Component_="AuthorizationNotRequired.png" FileName="AUTHOR~1.PNG|AuthorizationNotRequired.png" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Help\Images\AuthorizationNotRequired.png" SelfReg="false" NextFile="FormDataAuthorization.png"/>
+    <ROW File="BouncyCastle.Crypto.dll" Component_="BouncyCastle.Crypto.dll" FileName="BOUNCY~1.DLL|BouncyCastle.Crypto.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\BouncyCastle.Crypto.dll" SelfReg="false" NextFile="BouncyCastle.Crypto.pdb"/>
+    <ROW File="BouncyCastle.Crypto.pdb" Component_="BouncyCastle.Crypto.dll" FileName="BOUNCY~1.PDB|BouncyCastle.Crypto.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\BouncyCastle.Crypto.pdb" SelfReg="false" NextFile="Common.Logging.dll"/>
+    <ROW File="Common.Logging.dll" Component_="Common.Logging.dll" FileName="COMMON~1.DLL|Common.Logging.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Common.Logging.dll" SelfReg="false" NextFile="configuration.repository"/>
+    <ROW File="EntityFramework.dll" Component_="EntityFramework.dll" FileName="ENTITY~1.DLL|EntityFramework.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\EntityFramework.dll" SelfReg="false" NextFile="EntityFramework.xml"/>
+    <ROW File="EntityFramework.xml" Component_="AutoMapper.xml" FileName="ENTITY~1.XML|EntityFramework.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\EntityFramework.xml" SelfReg="false" NextFile="FluentMigrator.dll"/>
+    <ROW File="FluentMigrator.Runner.dll" Component_="FluentMigrator.Runner.dll" FileName="FLUENT~2.DLL|FluentMigrator.Runner.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\FluentMigrator.Runner.dll" SelfReg="false" NextFile="FluentMigrator.Runner.pdb"/>
+    <ROW File="FluentMigrator.Runner.pdb" Component_="FluentMigrator.Runner.dll" FileName="FLUENT~2.PDB|FluentMigrator.Runner.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\FluentMigrator.Runner.pdb" SelfReg="false" NextFile="FluentMigrator.xml"/>
+    <ROW File="FluentMigrator.dll" Component_="FluentMigrator.dll" FileName="FLUENT~1.DLL|FluentMigrator.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\FluentMigrator.dll" SelfReg="false" NextFile="FluentMigrator.pdb"/>
+    <ROW File="FluentMigrator.pdb" Component_="FluentMigrator.dll" FileName="FLUENT~1.PDB|FluentMigrator.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\FluentMigrator.pdb" SelfReg="false" NextFile="FluentMigrator.Runner.dll"/>
+    <ROW File="FluentMigrator.xml" Component_="AutoMapper.xml" FileName="FLUENT~1.XML|FluentMigrator.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\FluentMigrator.xml" SelfReg="false" NextFile="log4net.dll"/>
+    <ROW File="FormDataAuthorization.png" Component_="AuthorizationNotRequired.png" FileName="FORMDA~1.PNG|FormDataAuthorization.png" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Help\Images\FormDataAuthorization.png" SelfReg="false" NextFile="QueryStringAuthorization.png"/>
+    <ROW File="IQeyeModelData.xml" Component_="IQeyeModelData.xml" FileName="IQEYEM~1.XML|IQeyeModelData.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Device\VendorInformation\IQeyeModelData.xml" SelfReg="false" NextFile="Warn.png"/>
+    <ROW File="Logger.config" Component_="AutoMapper.xml" FileName="LOGGER~1.CON|Logger.config" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Logger.config" SelfReg="false" NextFile="Microsoft.Owin.Cors.dll"/>
+    <ROW File="Microsoft.Owin.Cors.dll" Component_="Microsoft.Owin.Cors.dll" FileName="MICROS~1.DLL|Microsoft.Owin.Cors.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Microsoft.Owin.Cors.dll" SelfReg="false" NextFile="Microsoft.Owin.Cors.xml"/>
+    <ROW File="Microsoft.Owin.Cors.xml" Component_="AutoMapper.xml" FileName="MICROS~1.XML|Microsoft.Owin.Cors.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Microsoft.Owin.Cors.xml" SelfReg="false" NextFile="Microsoft.Owin.dll"/>
+    <ROW File="Microsoft.Owin.Host.HttpListen_1" Component_="AutoMapper.xml" FileName="MICROS~2.XML|Microsoft.Owin.Host.HttpListener.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Microsoft.Owin.Host.HttpListener.xml" SelfReg="false" NextFile="Microsoft.Owin.Hosting.dll"/>
+    <ROW File="Microsoft.Owin.Host.HttpListener" Component_="Microsoft.Owin.Host.HttpListener.dl" FileName="MICROS~3.DLL|Microsoft.Owin.Host.HttpListener.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Microsoft.Owin.Host.HttpListener.dll" SelfReg="false" NextFile="Microsoft.Owin.Host.HttpListen_1"/>
+    <ROW File="Microsoft.Owin.Hosting.dll" Component_="Microsoft.Owin.Hosting.dll" FileName="MICROS~4.DLL|Microsoft.Owin.Hosting.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Microsoft.Owin.Hosting.dll" SelfReg="false" NextFile="Microsoft.Owin.Hosting.xml"/>
+    <ROW File="Microsoft.Owin.Hosting.xml" Component_="AutoMapper.xml" FileName="MICROS~3.XML|Microsoft.Owin.Hosting.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Microsoft.Owin.Hosting.xml" SelfReg="false" NextFile="Microsoft.Owin.xml"/>
+    <ROW File="Microsoft.Owin.dll" Component_="Microsoft.Owin.dll" FileName="MICROS~2.DLL|Microsoft.Owin.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Microsoft.Owin.dll" SelfReg="false" NextFile="Microsoft.Owin.Host.HttpListener"/>
+    <ROW File="Microsoft.Owin.xml" Component_="AutoMapper.xml" FileName="MICROS~4.XML|Microsoft.Owin.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Microsoft.Owin.xml" SelfReg="false" NextFile="Newtonsoft.Json.dll"/>
+    <ROW File="Microsoft.Web.Administration.dll" Component_="Microsoft.Web.Administration.dll" FileName="MICROS~5.DLL|Microsoft.Web.Administration.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Microsoft.Web.Administration.dll" SelfReg="false" NextFile="IQeyeModelData.xml"/>
+    <ROW File="Newtonsoft.Json.dll" Component_="Newtonsoft.Json.dll" FileName="NEWTON~1.DLL|Newtonsoft.Json.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Newtonsoft.Json.dll" SelfReg="false" NextFile="Newtonsoft.Json.xml"/>
+    <ROW File="Newtonsoft.Json.xml" Component_="AutoMapper.xml" FileName="NEWTON~1.XML|Newtonsoft.Json.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Newtonsoft.Json.xml" SelfReg="false" NextFile="Owin.dll"/>
+    <ROW File="NodaTime.dll" Component_="NodaTime.dll" FileName="NodaTime.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\NodaTime.dll" SelfReg="false" NextFile="NodaTime.xml"/>
+    <ROW File="NodaTime.xml" Component_="AutoMapper.xml" FileName="NodaTime.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\NodaTime.xml" SelfReg="false" NextFile="Microsoft.Web.Administration.dll"/>
+    <ROW File="Owin.dll" Component_="Owin.dll" FileName="Owin.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Owin.dll" SelfReg="false" NextFile="Quartz.dll"/>
+    <ROW File="Quartz.dll" Component_="Quartz.dll" FileName="Quartz.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Quartz.dll" SelfReg="false" NextFile="Quartz.pdb"/>
+    <ROW File="Quartz.pdb" Component_="Quartz.dll" FileName="Quartz.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Quartz.pdb" SelfReg="false" NextFile="Quartz.xml"/>
+    <ROW File="Quartz.xml" Component_="AutoMapper.xml" FileName="Quartz.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Quartz.xml" SelfReg="false" NextFile="Security.Cryptography.dll"/>
+    <ROW File="QueryStringAuthorization.png" Component_="AuthorizationNotRequired.png" FileName="QUERYS~1.PNG|QueryStringAuthorization.png" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Help\Images\QueryStringAuthorization.png" SelfReg="false" NextFile="TrashRed.png"/>
+    <ROW File="Security.Cryptography.dll" Component_="Security.Cryptography.dll" FileName="SECURI~1.DLL|Security.Cryptography.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Security.Cryptography.dll" SelfReg="false" NextFile="Security.Cryptography.pdb"/>
+    <ROW File="Security.Cryptography.pdb" Component_="Security.Cryptography.dll" FileName="SECURI~1.PDB|Security.Cryptography.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Security.Cryptography.pdb" SelfReg="false" NextFile="Security.Cryptography.xml"/>
+    <ROW File="Security.Cryptography.xml" Component_="AutoMapper.xml" FileName="SECURI~1.XML|Security.Cryptography.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Security.Cryptography.xml" SelfReg="false" NextFile="SharpSnmpLib.Full.dll"/>
+    <ROW File="SharpSnmpLib.Full.dll" Component_="SharpSnmpLib.Full.dll" FileName="SHARPS~1.DLL|SharpSnmpLib.Full.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\SharpSnmpLib.Full.dll" SelfReg="false" NextFile="SharpSnmpLib.Full.xml"/>
+    <ROW File="SharpSnmpLib.Full.xml" Component_="AutoMapper.xml" FileName="SHARPS~1.XML|SharpSnmpLib.Full.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\SharpSnmpLib.Full.xml" SelfReg="false" NextFile="SharpSnmpLib.Portable.dll"/>
+    <ROW File="SharpSnmpLib.Portable.dll" Component_="SharpSnmpLib.Portable.dll" FileName="SHARPS~2.DLL|SharpSnmpLib.Portable.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\SharpSnmpLib.Portable.dll" SelfReg="false" NextFile="SharpSnmpLib.Portable.xml"/>
+    <ROW File="SharpSnmpLib.Portable.xml" Component_="AutoMapper.xml" FileName="SHARPS~2.XML|SharpSnmpLib.Portable.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\SharpSnmpLib.Portable.xml" SelfReg="false" NextFile="System.Data.SQLite.dll"/>
+    <ROW File="System.Data.SQLite.dll" Component_="System.Data.SQLite.dll" FileName="SYSTEM~1.DLL|System.Data.SQLite.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\System.Data.SQLite.dll" SelfReg="false" NextFile="System.Data.SQLite.xml"/>
+    <ROW File="System.Data.SQLite.xml" Component_="AutoMapper.xml" FileName="SYSTEM~1.XML|System.Data.SQLite.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\System.Data.SQLite.xml" SelfReg="false" NextFile="System.Net.Http.Formatting.dll"/>
+    <ROW File="System.Net.Http.Formatting.dll" Component_="System.Net.Http.Formatting.dll" FileName="SYSTEM~2.DLL|System.Net.Http.Formatting.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\System.Net.Http.Formatting.dll" SelfReg="false" NextFile="System.Net.Http.Formatting.xml"/>
+    <ROW File="System.Net.Http.Formatting.xml" Component_="AutoMapper.xml" FileName="SYSTEM~2.XML|System.Net.Http.Formatting.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\System.Net.Http.Formatting.xml" SelfReg="false" NextFile="System.Web.Cors.dll"/>
+    <ROW File="System.Web.Cors.dll" Component_="System.Web.Cors.dll" FileName="SYSTEM~3.DLL|System.Web.Cors.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\System.Web.Cors.dll" SelfReg="false" NextFile="System.Web.Http.dll"/>
+    <ROW File="System.Web.Http.Owin.dll" Component_="System.Web.Http.Owin.dll" FileName="SYSTEM~5.DLL|System.Web.Http.Owin.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\System.Web.Http.Owin.dll" SelfReg="false" NextFile="System.Web.Http.Owin.xml"/>
+    <ROW File="System.Web.Http.Owin.xml" Component_="AutoMapper.xml" FileName="SYSTEM~3.XML|System.Web.Http.Owin.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\System.Web.Http.Owin.xml" SelfReg="false" NextFile="System.Web.Http.xml"/>
+    <ROW File="System.Web.Http.dll" Component_="System.Web.Http.dll" FileName="SYSTEM~4.DLL|System.Web.Http.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\System.Web.Http.dll" SelfReg="false" NextFile="System.Web.Http.Owin.dll"/>
+    <ROW File="System.Web.Http.xml" Component_="AutoMapper.xml" FileName="SYSTEM~4.XML|System.Web.Http.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\System.Web.Http.xml" SelfReg="false" NextFile="VII.Application.dll"/>
+    <ROW File="TrashRed.png" Component_="AuthorizationNotRequired.png" FileName="TrashRed.png" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Help\Images\TrashRed.png" SelfReg="false" NextFile="BouncyCastle.Crypto.dll"/>
+    <ROW File="VII.AppServer.Security.Types.dll" Component_="VII.AppServer.Security.Types.dll" FileName="VIIAPP~6.DLL|VII.AppServer.Security.Types.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.AppServer.Security.Types.dll" SelfReg="false" NextFile="VII.AppServer.Security.Types.pdb"/>
+    <ROW File="VII.AppServer.Security.Types.pdb" Component_="VII.AppServer.Security.Types.dll" FileName="VIIAPP~6.PDB|VII.AppServer.Security.Types.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.AppServer.Security.Types.pdb" SelfReg="false" NextFile="VII.License.Types.dll"/>
+    <ROW File="VII.AppServer.Types.dll" Component_="VII.AppServer.Types.dll" FileName="VIIAPP~5.DLL|VII.AppServer.Types.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.AppServer.Types.dll" SelfReg="false" NextFile="VII.AppServer.Types.pdb"/>
+    <ROW File="VII.AppServer.Types.pdb" Component_="VII.AppServer.Types.dll" FileName="VIIAPP~5.PDB|VII.AppServer.Types.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.AppServer.Types.pdb" SelfReg="false" NextFile="VII.Common.dll"/>
+    <ROW File="VII.Application.dll" Component_="VII.Application.dll" FileName="VIIAPP~1.DLL|VII.Application.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Application.dll" SelfReg="false" NextFile="VII.Application.pdb"/>
+    <ROW File="VII.Application.pdb" Component_="VII.Application.dll" FileName="VIIAPP~1.PDB|VII.Application.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Application.pdb" SelfReg="false" NextFile="VII.AppServer.Types.dll"/>
+    <ROW File="VII.Common.Errors.dll" Component_="VII.Common.Errors.dll" FileName="VIICOM~2.DLL|VII.Common.Errors.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Common.Errors.dll" SelfReg="false" NextFile="VII.Common.Errors.pdb"/>
+    <ROW File="VII.Common.Errors.pdb" Component_="VII.Common.Errors.dll" FileName="VIICOM~1.PDB|VII.Common.Errors.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Common.Errors.pdb" SelfReg="false" NextFile="VII.Common.Events.dll"/>
+    <ROW File="VII.Common.Events.dll" Component_="VII.Common.Events.dll" FileName="VIICOM~3.DLL|VII.Common.Events.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Common.Events.dll" SelfReg="false" NextFile="VII.Common.Events.pdb"/>
+    <ROW File="VII.Common.Events.pdb" Component_="VII.Common.Events.dll" FileName="VIICOM~2.PDB|VII.Common.Events.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Common.Events.pdb" SelfReg="false" NextFile="VII.Common.pdb"/>
+    <ROW File="VII.Common.Types.dll" Component_="VII.Common.Types.dll" FileName="VIICOM~4.DLL|VII.Common.Types.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Common.Types.dll" SelfReg="false" NextFile="VII.Common.Types.pdb"/>
+    <ROW File="VII.Common.Types.pdb" Component_="VII.Common.Types.dll" FileName="VIICOM~5.PDB|VII.Common.Types.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Common.Types.pdb" SelfReg="false" NextFile="VII.Configurations.dll"/>
+    <ROW File="VII.Common.dll" Component_="VII.Common.dll" FileName="VIICOM~1.DLL|VII.Common.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Common.dll" SelfReg="false" NextFile="VII.Common.Errors.dll"/>
+    <ROW File="VII.Common.pdb" Component_="VII.Common.dll" FileName="VIICOM~3.PDB|VII.Common.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Common.pdb" SelfReg="false" NextFile="VII.Common.Types.dll"/>
+    <ROW File="VII.Configurations.dll" Component_="VII.Configurations.dll" FileName="VIICON~1.DLL|VII.Configurations.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Configurations.dll" SelfReg="false" NextFile="VII.Configurations.pdb"/>
+    <ROW File="VII.Configurations.pdb" Component_="VII.Configurations.dll" FileName="VIICON~1.PDB|VII.Configurations.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Configurations.pdb" SelfReg="false" NextFile="VII.Cryptography.dll"/>
+    <ROW File="VII.Cryptography.dll" Component_="VII.Cryptography.dll" FileName="VIICRY~1.DLL|VII.Cryptography.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Cryptography.dll" SelfReg="false" NextFile="VII.Cryptography.pdb"/>
+    <ROW File="VII.Cryptography.pdb" Component_="VII.Cryptography.dll" FileName="VIICRY~1.PDB|VII.Cryptography.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Cryptography.pdb" SelfReg="false" NextFile="VII.DAL.Common.dll"/>
+    <ROW File="VII.DAL.Common.dll" Component_="VII.DAL.Common.dll" FileName="VIIDAL~1.DLL|VII.DAL.Common.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.DAL.Common.dll" SelfReg="false" NextFile="VII.DAL.Common.pdb"/>
+    <ROW File="VII.DAL.Common.pdb" Component_="VII.DAL.Common.dll" FileName="VIIDAL~1.PDB|VII.DAL.Common.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.DAL.Common.pdb" SelfReg="false" NextFile="VII.Gateways.Providers.dll"/>
+    <ROW File="VII.Gateways.Providers.dll" Component_="VII.Gateways.Providers.dll" FileName="VIIGAT~2.DLL|VII.Gateways.Providers.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Gateways.Providers.dll" SelfReg="false" NextFile="VII.Gateways.Providers.pdb"/>
+    <ROW File="VII.Gateways.Providers.pdb" Component_="VII.Gateways.Providers.dll" FileName="VIIGAT~2.PDB|VII.Gateways.Providers.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Gateways.Providers.pdb" SelfReg="false" NextFile="VII.Log.dll"/>
+    <ROW File="VII.License.Types.dll" Component_="VII.License.Types.dll" FileName="VIILIC~2.DLL|VII.License.Types.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.License.Types.dll" SelfReg="false" NextFile="VII.License.Types.pdb"/>
+    <ROW File="VII.License.Types.pdb" Component_="VII.License.Types.dll" FileName="VIILIC~2.PDB|VII.License.Types.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.License.Types.pdb" SelfReg="false"/>
+    <ROW File="VII.Log.dll" Component_="VII.Log.dll" FileName="VIILOG~1.DLL|VII.Log.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Log.dll" SelfReg="false" NextFile="VII.Log.pdb"/>
+    <ROW File="VII.Log.pdb" Component_="VII.Log.dll" FileName="VIILOG~1.PDB|VII.Log.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Log.pdb" SelfReg="false" NextFile="VII.NVR.dll"/>
+    <ROW File="VII.NVR.Types.Extensions.dll" Component_="VII.NVR.Types.Extensions.dll" FileName="VIINVR~3.DLL|VII.NVR.Types.Extensions.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.NVR.Types.Extensions.dll" SelfReg="false" NextFile="VII.NVR.Types.Extensions.pdb"/>
+    <ROW File="VII.NVR.Types.Extensions.pdb" Component_="VII.NVR.Types.Extensions.dll" FileName="VIINVR~2.PDB|VII.NVR.Types.Extensions.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.NVR.Types.Extensions.pdb" SelfReg="false" NextFile="VII.NVR.Types.pdb"/>
+    <ROW File="VII.NVR.Types.dll" Component_="VII.NVR.Types.dll" FileName="VIINVR~2.DLL|VII.NVR.Types.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.NVR.Types.dll" SelfReg="false" NextFile="VII.NVR.Types.Extensions.dll"/>
+    <ROW File="VII.NVR.Types.pdb" Component_="VII.NVR.Types.dll" FileName="VIINVR~3.PDB|VII.NVR.Types.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.NVR.Types.pdb" SelfReg="false" NextFile="VII.Onvif.Contract.dll"/>
+    <ROW File="VII.NVR.dll" Component_="VII.NVR.dll" FileName="VIINVR~1.DLL|VII.NVR.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.NVR.dll" SelfReg="false" NextFile="VII.NVR.pdb"/>
+    <ROW File="VII.NVR.pdb" Component_="VII.NVR.dll" FileName="VIINVR~1.PDB|VII.NVR.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.NVR.pdb" SelfReg="false" NextFile="VII.NVR.Types.dll"/>
+    <ROW File="VII.Onvif.Contract.dll" Component_="VII.Onvif.Contract.dll" FileName="VIIONV~2.DLL|VII.Onvif.Contract.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Onvif.Contract.dll" SelfReg="false" NextFile="VII.Onvif.Contract.pdb"/>
+    <ROW File="VII.Onvif.Contract.pdb" Component_="VII.Onvif.Contract.dll" FileName="VIIONV~2.PDB|VII.Onvif.Contract.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Onvif.Contract.pdb" SelfReg="false" NextFile="VII.Onvif.WCF.dll"/>
+    <ROW File="VII.Onvif.WCF.dll" Component_="VII.Onvif.WCF.dll" FileName="VIIONV~3.DLL|VII.Onvif.WCF.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Onvif.WCF.dll" SelfReg="false" NextFile="VII.Onvif.WCF.pdb"/>
+    <ROW File="VII.Onvif.WCF.pdb" Component_="VII.Onvif.WCF.dll" FileName="VIIONV~3.PDB|VII.Onvif.WCF.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Onvif.WCF.pdb" SelfReg="false" NextFile="VII.Provider.ONVIF.data"/>
+    <ROW File="VII.Provider.ONVIF.data" Component_="AutoMapper.xml" FileName="VIIPRO~1.DAT|VII.Provider.ONVIF.data" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Provider.ONVIF.data" SelfReg="false" NextFile="VII.Provider.ONVIF.dll"/>
+    <ROW File="VII.Provider.ONVIF.dll" Component_="VII.Provider.ONVIF.dll" FileName="VIIPRO~1.DLL|VII.Provider.ONVIF.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Provider.ONVIF.dll" SelfReg="false" NextFile="VII.Provider.ONVIF.pdb"/>
+    <ROW File="VII.Provider.ONVIF.pdb" Component_="VII.Provider.ONVIF.dll" FileName="VIIPRO~1.PDB|VII.Provider.ONVIF.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Provider.ONVIF.pdb" SelfReg="false" NextFile="VII.Provider.ONVIF.xml"/>
+    <ROW File="VII.Provider.ONVIF.xml" Component_="AutoMapper.xml" FileName="VIIPRO~1.XML|VII.Provider.ONVIF.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Provider.ONVIF.xml" SelfReg="false" NextFile="VII.Rules.dll"/>
+    <ROW File="VII.Rules.dll" Component_="VII.Rules.dll" FileName="VIIRUL~1.DLL|VII.Rules.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Rules.dll" SelfReg="false" NextFile="VII.Rules.pdb"/>
+    <ROW File="VII.Rules.pdb" Component_="VII.Rules.dll" FileName="VIIRUL~1.PDB|VII.Rules.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Rules.pdb" SelfReg="false" NextFile="VII.Scheduling.dll"/>
+    <ROW File="VII.SNMP.Common.dll" Component_="VII.SNMP.Common.dll" FileName="VIISNM~1.DLL|VII.SNMP.Common.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.SNMP.Common.dll" SelfReg="false" NextFile="VII.SNMP.Common.pdb"/>
+    <ROW File="VII.SNMP.Common.pdb" Component_="VII.SNMP.Common.dll" FileName="VIISNM~1.PDB|VII.SNMP.Common.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.SNMP.Common.pdb" SelfReg="false" NextFile="VII.SNMPManager.dll"/>
+    <ROW File="VII.SNMPManager.dll" Component_="VII.SNMPManager.dll" FileName="VIISNM~2.DLL|VII.SNMPManager.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.SNMPManager.dll" SelfReg="false" NextFile="VII.SNMPManager.pdb"/>
+    <ROW File="VII.SNMPManager.pdb" Component_="VII.SNMPManager.dll" FileName="VIISNM~2.PDB|VII.SNMPManager.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.SNMPManager.pdb" SelfReg="false" NextFile="VII.SNMPServer.Host.exe.config"/>
+    <ROW File="VII.SNMPServer.Host.exe" Component_="VII.SNMPServer.Host.exe" FileName="VIISNM~1.EXE|VII.SNMPServer.Host.exe" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.SNMPServer.Host.exe" SelfReg="false" NextFile="AuthorizationNotRequired.png" DigSign="true"/>
+    <ROW File="VII.SNMPServer.Host.exe.config" Component_="AutoMapper.xml" FileName="VIISNM~1.CON|VII.SNMPServer.Host.exe.config" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.SNMPServer.Host.exe.config" SelfReg="false" NextFile="VII.SNMPServer.Host.pdb"/>
+    <ROW File="VII.SNMPServer.Host.pdb" Component_="VII.SNMPServer.Host.exe" FileName="VIISNM~3.PDB|VII.SNMPServer.Host.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.SNMPServer.Host.pdb" SelfReg="false" NextFile="VII.Tokens.dll"/>
+    <ROW File="VII.Scheduling.dll" Component_="VII.Scheduling.dll" FileName="VIISCH~1.DLL|VII.Scheduling.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Scheduling.dll" SelfReg="false" NextFile="VII.Scheduling.pdb"/>
+    <ROW File="VII.Scheduling.pdb" Component_="VII.Scheduling.dll" FileName="VIISCH~1.PDB|VII.Scheduling.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Scheduling.pdb" SelfReg="false" NextFile="VII.SNMP.Common.dll"/>
+    <ROW File="VII.Tokens.dll" Component_="VII.Tokens.dll" FileName="VIITOK~1.DLL|VII.Tokens.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Tokens.dll" SelfReg="false" NextFile="VII.Tokens.pdb"/>
+    <ROW File="VII.Tokens.pdb" Component_="VII.Tokens.dll" FileName="VIITOK~1.PDB|VII.Tokens.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Tokens.pdb" SelfReg="false" NextFile="VII.Utilities.dll"/>
+    <ROW File="VII.Utilities.dll" Component_="VII.Utilities.dll" FileName="VIIUTI~1.DLL|VII.Utilities.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Utilities.dll" SelfReg="false" NextFile="VII.Utilities.pdb"/>
+    <ROW File="VII.Utilities.pdb" Component_="VII.Utilities.dll" FileName="VIIUTI~1.PDB|VII.Utilities.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.Utilities.pdb" SelfReg="false" NextFile="VII.WCF.Common.dll"/>
+    <ROW File="VII.WCF.Common.dll" Component_="VII.WCF.Common.dll" FileName="VIIWCF~1.DLL|VII.WCF.Common.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WCF.Common.dll" SelfReg="false" NextFile="VII.WCF.Common.pdb"/>
+    <ROW File="VII.WCF.Common.pdb" Component_="VII.WCF.Common.dll" FileName="VIIWCF~1.PDB|VII.WCF.Common.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WCF.Common.pdb" SelfReg="false" NextFile="VII.WebApi.Attributes.dll"/>
+    <ROW File="VII.WebApi.Attributes.dll" Component_="VII.WebApi.Attributes.dll" FileName="VIIWEB~1.DLL|VII.WebApi.Attributes.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WebApi.Attributes.dll" SelfReg="false" NextFile="VII.WebApi.Attributes.pdb"/>
+    <ROW File="VII.WebApi.Attributes.pdb" Component_="VII.WebApi.Attributes.dll" FileName="VIIWEB~1.PDB|VII.WebApi.Attributes.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WebApi.Attributes.pdb" SelfReg="false" NextFile="VII.WebApi.Client.dll"/>
+    <ROW File="VII.WebApi.Client.dll" Component_="VII.WebApi.Client.dll" FileName="VIIWEB~2.DLL|VII.WebApi.Client.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WebApi.Client.dll" SelfReg="false" NextFile="VII.WebApi.Client.pdb"/>
+    <ROW File="VII.WebApi.Client.pdb" Component_="VII.WebApi.Client.dll" FileName="VIIWEB~2.PDB|VII.WebApi.Client.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WebApi.Client.pdb" SelfReg="false" NextFile="VII.WebApi.Common.dll"/>
+    <ROW File="VII.WebApi.Common.dll" Component_="VII.WebApi.Common.dll" FileName="VIIWEB~3.DLL|VII.WebApi.Common.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WebApi.Common.dll" SelfReg="false" NextFile="VII.WebApi.Common.pdb"/>
+    <ROW File="VII.WebApi.Common.pdb" Component_="VII.WebApi.Common.dll" FileName="VIIWEB~3.PDB|VII.WebApi.Common.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WebApi.Common.pdb" SelfReg="false" NextFile="VII.WebApi.Converters.dll"/>
+    <ROW File="VII.WebApi.Converters.dll" Component_="VII.WebApi.Converters.dll" FileName="VIIWEB~4.DLL|VII.WebApi.Converters.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WebApi.Converters.dll" SelfReg="false" NextFile="VII.WebApi.Converters.pdb"/>
+    <ROW File="VII.WebApi.Converters.pdb" Component_="VII.WebApi.Converters.dll" FileName="VIIWEB~4.PDB|VII.WebApi.Converters.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WebApi.Converters.pdb" SelfReg="false" NextFile="VII.WebApi.HelpPage.dll"/>
+    <ROW File="VII.WebApi.HelpPage.dll" Component_="VII.WebApi.HelpPage.dll" FileName="VIIWEB~5.DLL|VII.WebApi.HelpPage.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WebApi.HelpPage.dll" SelfReg="false" NextFile="VII.WebApi.HelpPage.pdb"/>
+    <ROW File="VII.WebApi.HelpPage.pdb" Component_="VII.WebApi.HelpPage.dll" FileName="VIIWEB~5.PDB|VII.WebApi.HelpPage.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WebApi.HelpPage.pdb" SelfReg="false" NextFile="VII.WebApi.Server.dll"/>
+    <ROW File="VII.WebApi.Server.dll" Component_="VII.WebApi.Server.dll" FileName="VIIWEB~6.DLL|VII.WebApi.Server.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WebApi.Server.dll" SelfReg="false" NextFile="VII.WebApi.Server.pdb"/>
+    <ROW File="VII.WebApi.Server.pdb" Component_="VII.WebApi.Server.dll" FileName="VIIWEB~6.PDB|VII.WebApi.Server.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\VII.WebApi.Server.pdb" SelfReg="false" NextFile="NodaTime.dll"/>
+    <ROW File="Warn.png" Component_="AuthorizationNotRequired.png" FileName="Warn.png" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\Help\Images\Warn.png" SelfReg="false" NextFile="VII.AppServer.Security.Types.dll"/>
+    <ROW File="configuration.repository" Component_="AutoMapper.xml" FileName="CONFIG~1.REP|configuration.repository" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\configuration.repository" SelfReg="false" NextFile="EntityFramework.dll"/>
+    <ROW File="log4net.dll" Component_="log4net.dll" FileName="log4net.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\log4net.dll" SelfReg="false" NextFile="log4net.xml"/>
+    <ROW File="log4net.xml" Component_="AutoMapper.xml" FileName="log4net.xml" Version="65535.65535.65535.65535" Attributes="0" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP\log4net.xml" SelfReg="false" NextFile="Logger.config"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.BuildComponent">
+    <ROW BuildKey="DefaultBuild" BuildName="DefaultBuild" BuildOrder="1" BuildType="0" PackageFolder="output-msm" Languages="en" InstallationType="4"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.DictionaryComponent">
+    <ROW Path="&lt;AI_DICTS&gt;ui.ail"/>
+    <ROW Path="&lt;AI_DICTS&gt;ui_en.ail"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.FirewallExceptionComponent">
+    <ROW FirewallException="VIISNMP" DisplayName="VII SNMP HTTP" Enabled="1" Scope="*" Condition="1" Profiles="7" AppPath="System" Port="80" Protocol="TCP"/>
+    <ROW FirewallException="VIISNMPHTTPS" DisplayName="VII SNMP HTTPS" Enabled="1" Scope="*" Condition="1" Profiles="7" AppPath="System" Port="443" Protocol="TCP"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.FirewallOptionComponent">
+    <ROW FirewallOption="opt" Name="AllowExceptions" Value="1" Condition="1" Flags="0" Profiles="0"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.FragmentComponent">
+    <ROW Fragment="MSMSequences.aip" Path="&lt;AI_FRAGS&gt;MSMSequences.aip"/>
+    <ROW Fragment="MsmValidation.aip" Path="&lt;AI_FRAGS&gt;MsmValidation.aip"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiActionTextComponent">
+    <ROW Action="AI_ConfigFailActions" Description="Configure service failure actions" DescriptionLocId="ActionText.Description.AI_ConfigFailActions" Template="Service: [1]" TemplateLocId="ActionText.Template.AI_ConfigFailActions"/>
+    <ROW Action="AI_FwConfig" Description="Executing Windows Firewall configurations" DescriptionLocId="ActionText.Description.AI_FwConfig" Template="Configuring Windows Firewall rule: &quot;[1]&quot;" TemplateLocId="ActionText.Template.AI_FwConfig"/>
+    <ROW Action="AI_FwInstall" Description="Generating actions to configure Windows Firewall" DescriptionLocId="ActionText.Description.AI_FwInstall"/>
+    <ROW Action="AI_FwRemove" Description="Executing Windows Firewall configurations" DescriptionLocId="ActionText.Description.AI_FwRemove" Template="Configuring Windows Firewall rule:  &quot;[1]&quot;" TemplateLocId="ActionText.Template.AI_FwRemove"/>
+    <ROW Action="AI_FwRollback" Description="Rolling back Windows Firewall configurations." DescriptionLocId="ActionText.Description.AI_FwRollback" Template="Rolling back Windows Firewall configurations." TemplateLocId="ActionText.Template.AI_FwRollback"/>
+    <ROW Action="AI_FwUninstall" Description="Generating actions to configure Windows Firewall" DescriptionLocId="ActionText.Description.AI_FwUninstall"/>
+    <ROW Action="AI_ProcessFailActions" Description="Generating actions to configure service failure actions" DescriptionLocId="ActionText.Description.AI_ProcessFailActions" Template="Service: [1]" TemplateLocId="ActionText.Template.AI_ProcessFailActions"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiAppSearchComponent">
+    <ROW Property="SNMP_INSTALLED" Signature_="AppSearchSign_4"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiBinaryComponent">
+    <ROW Name="CustomActions.Comm" SourcePath="CustomActions.Common\bin\Debug\CustomActions.Common.CA.dll"/>
+    <ROW Name="NetFirewall.dll" SourcePath="&lt;AI_CUSTACTS&gt;NetFirewall.dll"/>
+    <ROW Name="aicustact.dll" SourcePath="&lt;AI_CUSTACTS&gt;aicustact.dll"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiCustActComponent">
+    <ROW Action="AI_ConfigFailActions" Type="11265" Source="aicustact.dll" Target="ConfigureServFailActions" WithoutSeq="true"/>
+    <ROW Action="AI_DATA_SETTER" Type="51" Source="CustomActionData" Target="[AI_ModuleId]"/>
+    <ROW Action="AI_DATA_SETTER_1" Type="51" Source="CustomActionData" Target="[AI_ModuleId]"/>
+    <ROW Action="AI_DATA_SETTER_2" Type="51" Source="CustomActionData" Target="serviceName=VII SNMP;processNameWaitForExit=VII.SNMPServer.Host"/>
+    <ROW Action="AI_DATA_SETTER_3" Type="51" Source="CustomActionData" Target="serviceName=SNMP"/>
+    <ROW Action="AI_DATA_SETTER_4" Type="51" Source="CustomActionData" Target="path=[APPDIR]SNMP;recursive=true"/>
+    <ROW Action="AI_DATA_SETTER_5" Type="51" Source="CustomActionData" Target="path=[APPDIR];onlyIfEmpty=true"/>
+    <ROW Action="AI_DATA_SETTER_6" Type="51" Source="CustomActionData" Target="serviceName=SNMP"/>
+    <ROW Action="AI_DATA_SETTER_7" Type="51" Source="VII_SetServiceFailure_SNMP" Target="serviceName=VII SNMP"/>
+    <ROW Action="AI_FwConfig" Type="11265" Source="NetFirewall.dll" Target="OnFwConfig" WithoutSeq="true"/>
+    <ROW Action="AI_FwInstall" Type="1" Source="NetFirewall.dll" Target="OnFwInstall" AdditionalSeq="AI_DATA_SETTER"/>
+    <ROW Action="AI_FwRemove" Type="11265" Source="NetFirewall.dll" Target="OnFwRemove" WithoutSeq="true"/>
+    <ROW Action="AI_FwRollback" Type="11521" Source="NetFirewall.dll" Target="OnFwRollback" WithoutSeq="true"/>
+    <ROW Action="AI_FwUninstall" Type="1" Source="NetFirewall.dll" Target="OnFwUninstall" AdditionalSeq="AI_DATA_SETTER_1"/>
+    <ROW Action="AI_ProcessFailActions" Type="1" Source="aicustact.dll" Target="ProcessFailActions"/>
+    <ROW Action="VII_DeleteDirectory_SNMP" Type="1" Source="CustomActions.Comm" Target="DeleteDirectory" AdditionalSeq="AI_DATA_SETTER_4"/>
+    <ROW Action="VII_DeleteDirectory_Vicon" Type="1" Source="CustomActions.Comm" Target="DeleteDirectory" AdditionalSeq="AI_DATA_SETTER_5"/>
+    <ROW Action="VII_SetServiceDisabled_Win_SNMP" Type="1" Source="CustomActions.Comm" Target="SetServiceDisabled" AdditionalSeq="AI_DATA_SETTER_3"/>
+    <ROW Action="VII_SetServiceFailure_SNMP" Type="1601" Source="CustomActions.Comm" Target="SetServiceFailure" AdditionalSeq="AI_DATA_SETTER_7"/>
+    <ROW Action="VII_StopService_VII_SNMP" Type="1" Source="CustomActions.Comm" Target="StopService" AdditionalSeq="AI_DATA_SETTER_2"/>
+    <ROW Action="VII_StopService_Win_SNMP" Type="1" Source="CustomActions.Comm" Target="StopService" AdditionalSeq="AI_DATA_SETTER_6"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiRegLocatorComponent">
+    <ROW Signature_="AppSearchSign_4" Root="2" Key="SOFTWARE\[Manufacturer]\SNMP" Name="Path" Type="18"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiRegsComponent">
+    <ROW Registry="Manufacturer_3" Root="2" Key="SOFTWARE\[Manufacturer]" Name="+" Component_="Manufacturer_3"/>
+    <ROW Registry="Path_1" Root="2" Key="SOFTWARE\[Manufacturer]\SNMP" Name="Path" Value="[SNMP_Dir]" Component_="Path_1"/>
+    <ROW Registry="SOFTWARE" Root="2" Key="SOFTWARE" Name="+" Component_="SOFTWARE"/>
+    <ROW Registry="ServicesPipeTimeout" Root="2" Key="SOFTWARE\CurrentControlSet\Control" Name="ServicesPipeTimeout" Value="#60000" Component_="ServicesPipeTimeout"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiServConfigFailureActionsComponent">
+    <ROW MsiServiceConfigFailureActions="VIISNMPServer" Name="VII SNMP" Event="5" ResetPeriod="1" Actions="1[~]1[~]1" DelayActions="0[~]0[~]0" Component_="VII.SNMPServer.Host.exe"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiServCtrlComponent">
+    <ROW ServiceControl="VIISNMPServer" Name="VII SNMP" Event="128" Wait="0" Component_="VII.SNMPServer.Host.exe"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsiServInstComponent">
+    <ROW ServiceInstall="VIISNMPServer" Name="VII SNMP" DisplayName="VII SNMP" ServiceType="16" StartType="3" ErrorControl="0" Dependencies="Winmgmt" Component_="VII.SNMPServer.Host.exe" Description="Vicon SNMP"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsmModuleInstExSeqComponent">
+    <ROW Action="AI_FwInstall" BaseAction="InstallServices" After="1" Condition="(VersionNT &gt;= 501) AND (REMOVE &lt;&gt; &quot;ALL&quot;)"/>
+    <ROW Action="AI_DATA_SETTER" BaseAction="AI_FwInstall" After="0" Condition="(VersionNT &gt;= 501) AND (REMOVE &lt;&gt; &quot;ALL&quot;)"/>
+    <ROW Action="AI_FwUninstall" BaseAction="UnpublishComponents" After="1" Condition="(VersionNT &gt;= 501) AND (REMOVE=&quot;ALL&quot;)"/>
+    <ROW Action="AI_DATA_SETTER_1" BaseAction="AI_FwUninstall" After="0" Condition="(VersionNT &gt;= 501) AND (REMOVE=&quot;ALL&quot;)"/>
+    <ROW Action="AI_ProcessFailActions" BaseAction="StartServices" After="1"/>
+    <ROW Action="AI_DATA_SETTER_2" BaseAction="MigrateFeatureStates" After="1"/>
+    <ROW Action="VII_StopService_VII_SNMP" BaseAction="AI_DATA_SETTER_2" After="1"/>
+    <ROW Action="AI_DATA_SETTER_4" BaseAction="InstallFinalize" After="1" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )"/>
+    <ROW Action="VII_DeleteDirectory_SNMP" BaseAction="AI_DATA_SETTER_4" After="1" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )"/>
+    <ROW Action="AI_DATA_SETTER_3" BaseAction="VII_StopService_Win_SNMP" After="1"/>
+    <ROW Action="VII_SetServiceDisabled_Win_SNMP" BaseAction="AI_DATA_SETTER_3" After="1"/>
+    <ROW Action="AI_DATA_SETTER_6" BaseAction="VII_StopService_VII_SNMP" After="1"/>
+    <ROW Action="VII_StopService_Win_SNMP" BaseAction="AI_DATA_SETTER_6" After="1"/>
+    <ROW Action="AI_DATA_SETTER_7" BaseAction="PublishProduct" After="1" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )"/>
+    <ROW Action="VII_SetServiceFailure_SNMP" BaseAction="AI_DATA_SETTER_7" After="1" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )"/>
+    <ROW Action="AI_DATA_SETTER_5" BaseAction="VII_DeleteDirectory_SNMP" After="1" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )"/>
+    <ROW Action="VII_DeleteDirectory_Vicon" BaseAction="AI_DATA_SETTER_5" After="1" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )"/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.MsmModuleSignatureComponent">
+    <ROW ModuleID="SNMP_MergeModule" Version="1.0.0" GUID="7878B793_349A_43FC_AC3C_339D51B309BE" Name="Module_SNMP" Manufacturer="Vicon" Comments="This database contains the logic and data required to install &lt;module name&gt; component."/>
+  </COMPONENT>
+  <COMPONENT cid="caphyon.advinst.msicomp.SynchronizedFolderComponent">
+    <ROW Directory_="SNMP_Dir" SourcePath="\\apollo\TFSDrop\Installation\Vicon_VMS\Src\SNMP" Feature="TargetFeature" ExcludePattern="*~|#*#|%*%|._|CVS|.cvsignore|SCCS|vssver.scc|mssccprj.scc|vssver2.scc|.svn|.DS_Store" ExcludeFlags="6"/>
+  </COMPONENT>
+</DOCUMENT>
