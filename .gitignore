@@ -1,0 +1,26 @@
+# Build output and IDE cache
+bin/
+obj/
+Debug/
+Release/
+.vs/
+*.user
+*.suo
+*.log
+*.tlog
+*.recipe
+*.lastbuildstate
+
+# Third-party packages and installer inputs (large binaries)
+packages/
+Install files/
+Prerequisites/
+!Install files/
+!Prerequisites/
+
+# Certificates and keys must never be committed
+CerFile/
+*.pfx
+*.snk
+*.p12
+*.key
