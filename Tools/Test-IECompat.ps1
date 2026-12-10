@@ -277,7 +277,10 @@ function ConvertTo-Rgb([string]$s) {
         $h = $Matches[1]; if ($h.Length -eq 3) { $h = -join ($h.ToCharArray() | ForEach-Object { "$_$_" }) }
         return @([convert]::ToInt32($h.Substring(0, 2), 16), [convert]::ToInt32($h.Substring(2, 2), 16), [convert]::ToInt32($h.Substring(4, 2), 16))
     }
-    if ($s -match '^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)') { return @([int]$Matches[1], [int]$Matches[2], [int]$Matches[3]) }
+    if ($s -match '^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+))?') {
+        if ($Matches[4] -and [double]$Matches[4] -lt 0.6) { return $null }   # (mostly) transparent: not a real color
+        return @([int]$Matches[1], [int]$Matches[2], [int]$Matches[3])
+    }
     return $null
 }
 function Get-Contrast([int[]]$a, [int[]]$b) { $x = Get-Lum $a; $y = Get-Lum $b; ([math]::Max($x, $y) + 0.05) / ([math]::Min($x, $y) + 0.05) }
@@ -310,6 +313,19 @@ foreach ($f in $templateFiles) {
             if ($bg.Success) { $b = ConvertTo-Rgb $bg.Groups[1].Value; if ($b -and (Get-Contrast $rgb $b) -ge 3) { continue } }
             Add-Finding 'ERROR' 'hard-coded white / light grey text (unreadable on the light theme)' $rel (Get-LineAt $text $m.Index) ('style="' + $style.Trim() + '"')
         }
+    }
+    # Dark-theme backgrounds hard-coded inline (dark boxes in light dialogs / pages). Video, player, map overlays
+    # and sticky notes are dark on purpose and skipped.
+    if ($rel -match '\\modules\\pane\\|monitoring\.tpl\.html$') { continue }
+    foreach ($m in $styleAttr.Matches($text)) {
+        $style = $m.Groups[1].Value
+        $bg = [regex]::Match($style, '(?<![-\w])background(?:-color)?\s*:\s*(#[0-9a-fA-F]{3,6}\b|rgba?\([^)]*\)|black)')
+        if (-not $bg.Success) { continue }
+        $rgb = ConvertTo-Rgb ($bg.Groups[1].Value -replace '^black$', '#000000')
+        if (-not $rgb -or (Get-Lum $rgb) -gt 0.08) { continue }
+        $ctx = $text.Substring([math]::Max(0, $m.Index - 220), [math]::Min(220, $m.Index)) + $style
+        if ($ctx -match 'player|video|vlc|osd|snapshot|timeline|canvas|sticky-?note|getStickyNoteBox|vertical-devider|cancel-btn|black-?screen|vp-loading|spinner|overlay') { continue }
+        Add-Finding 'WARN' 'hard-coded dark background (dark box on the light theme)' $rel (Get-LineAt $text $m.Index) ('style="' + $style.Trim() + '"')
     }
 }
 
