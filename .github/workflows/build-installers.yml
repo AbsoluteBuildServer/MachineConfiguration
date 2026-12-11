@@ -1,0 +1,92 @@
+name: Build installers
+
+# Builds AppServer, NVR, SNMP and the web client from their repos, then the merge modules
+# (Module_AS, Module_NVR, Module_SNMP, Module_WEB) and the VisionPro VMS setup exe,
+# and publishes them as a GitHub release of this repo.
+#
+# Runs on the self-hosted build server (label abs-build), which has Visual Studio and a
+# licensed Advanced Installer. See Pipeline/README.md for the one-time setup.
+#
+# Starts by itself:
+#   - every 15 minutes: builds only if VisionProAppServer, WebClientRepo or this repo has new commits
+#   - right away when VisionProAppServer or WebClientRepo is pushed (if their notify workflow has a token)
+#   - when installer projects or the pipeline change in this repo
+
+on:
+  schedule:
+    - cron: '*/15 * * * *'
+  repository_dispatch:
+    types: [source-updated]
+  push:
+    branches: [main]
+    paths:
+      - '*.aip'
+      - 'Pipeline/**'
+      - 'CustomActions.Common/**'
+      - 'VisionPro.VMS.ServerSetup/**'
+      - '.github/workflows/build-installers.yml'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Build even if nothing changed'
+        type: boolean
+        default: true
+      skip_exe:
+        description: 'Build only the merge modules (skip the VMS setup exe)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: build-installers
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build binaries and installers
+    runs-on: [self-hosted, Windows, abs-build]
+    timeout-minutes: 180
+
+    steps:
+      - name: Get the pipeline scripts
+        uses: actions/checkout@v4
+        with:
+          path: pipeline-src
+          sparse-checkout: Pipeline
+
+      - name: Build
+        id: build
+        shell: powershell
+        run: |
+          $flags = @{}
+          if ('${{ github.event_name }}' -eq 'push' -or '${{ inputs.force }}' -eq 'true') { $flags.Force = $true }
+          if ('${{ inputs.skip_exe }}' -eq 'true') { $flags.SkipExe = $true }
+          & "$env:GITHUB_WORKSPACE\pipeline-src\Pipeline\Build-Installers.ps1" @flags
+          exit $LASTEXITCODE
+
+      - name: Publish release
+        if: steps.build.outputs.built == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.build.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          name: VisionPro VMS ${{ steps.build.outputs.tag }}
+          body: |
+            Built by the build server from the latest commits (see build-info.json).
+            Setup exe included: ${{ steps.build.outputs.exe }}
+          files: ${{ steps.build.outputs.drop }}/*
+          make_latest: true
+
+      - name: Summary
+        if: always()
+        shell: powershell
+        run: |
+          $built = '${{ steps.build.outputs.built }}'
+          $text = switch ($built) {
+            'true'  { "Built and released **${{ steps.build.outputs.tag }}** (setup exe: ${{ steps.build.outputs.exe }})." }
+            'false' { 'No new commits since the last build.' }
+            default { 'Build failed: see the Build step log. Step logs are in logs\ under the build root on the build server.' }
+          }
+          [IO.File]::AppendAllText($env:GITHUB_STEP_SUMMARY, "$text`n", (New-Object Text.UTF8Encoding $false))
