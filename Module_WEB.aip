@@ -3490,7 +3490,6 @@
     <ROW File="ViconVMS.Web.Portal.Common.pdb" Component_="ViconVMS.Web.Portal.Common.dll" FileName="VICONV~1.PDB|ViconVMS.Web.Portal.Common.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Binaries\Release\WebClient\bin\ViconVMS.Web.Portal.Common.pdb" SelfReg="false"/>
     <ROW File="ViconVMS.Web.Portal.UI.dll" Component_="ViconVMS.Web.Portal.UI.dll" FileName="VICONV~2.DLL|ViconVMS.Web.Portal.UI.dll" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Binaries\Release\WebClient\bin\ViconVMS.Web.Portal.UI.dll" SelfReg="false"/>
     <ROW File="ViconVMS.Web.Portal.UI.pdb" Component_="ViconVMS.Web.Portal.UI.dll" FileName="VICONV~2.PDB|ViconVMS.Web.Portal.UI.pdb" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Binaries\Release\WebClient\bin\ViconVMS.Web.Portal.UI.pdb" SelfReg="false"/>
-    <ROW File="favicon.ico" Component_="BuildInfo.config" FileName="favicon.ico" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Binaries\Release\WebClient\favicon.ico" SelfReg="false"/>
     <ROW File="Global.asax" Component_="BuildInfo.config" FileName="GLOBAL~1.ASA|Global.asax" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Binaries\Release\WebClient\Global.asax" SelfReg="false"/>
     <ROW File="VisionProPlayer.html" Component_="config.js" FileName="VISION~1.HTM|VisionPro Player.html" Version="65535.65535.65535.65535" Attributes="0" SourcePath="..\Binaries\Release\WebClient\player\StandalonePlayer\VisionPro Player.html" SelfReg="false"/>
   </COMPONENT>
