@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="ABSLicense.Core/ABSLicense.Core.csproj" />
+  <Project Path="ABSLicense.Maker/ABSLicense.Maker.csproj" />
+  <Project Path="ABSLicense.Tests/ABSLicense.Tests.csproj" />
+  <Project Path="ABSLicense.Tool/ABSLicense.Tool.csproj" />
+</Solution>
