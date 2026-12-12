@@ -57,6 +57,9 @@ $seedFolders = @(
 New-Item -ItemType Directory -Force -Path $BuildRoot | Out-Null
 $logDir = Join-Path $BuildRoot "logs\$stamp"
 New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+# Keep the console output (including errors from the source sync, which has no step log) next to the step logs:
+# the runner uploads its own copy to GitHub and does not keep it on the build server.
+try { Start-Transcript -Path (Join-Path $logDir 'console.log') -Force | Out-Null } catch { }
 
 function Write-Step($msg) { Write-Host "`n=== $msg" -ForegroundColor Cyan }
 function Set-Output($name, $value) {
@@ -127,6 +130,8 @@ Write-Host "MSBuild:            $msbuild"
 Write-Host "dotnet:             $dotnet"
 Write-Host "WiX v3 SDK:         $wix3Sdk"
 Write-Host "Build root:         $BuildRoot"
+Write-Host "Running as:         $env:USERDOMAIN\$env:USERNAME (profile $env:USERPROFILE)"
+Write-Host "git:                $((Get-Command git.exe -ErrorAction SilentlyContinue).Source)"
 
 try {
     # ------------------------------------------------------------ 1. sources
