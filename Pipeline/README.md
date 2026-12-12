@@ -6,8 +6,8 @@ WebClientRepo (master) ────┼─ push / 15-min poll ─►  1. pull the
 MachineConfiguration (main)┘                        2. MSBuild ABS.AppServer.sln, ABS.NVR.sln, ABS.SNMPServer.sln
                                                     3. publish the web client → Binaries\Release\WebClient
                                                     4. build CustomActions.Common, VisionPro.VMS.ServerSetup
-                                                    5. Advanced Installer: Module_AS, Module_NVR, Module_SNMP, Module_WEB (.msm)
-                                                    6. Advanced Installer: ABSlnVMS → VisionPro_VMS_*.exe
+                                                    5. WiX v5 (Installer\): Module_AS, Module_NVR, Module_SNMP, Module_WEB (.msm)
+                                                    6. WiX v5 (Installer\): ABSlnVMS + bundle → VisionPro_VMS_<version>.msi/.exe
                                                     7. GitHub release build-<stamp> in MachineConfiguration
 ```
 
@@ -19,7 +19,7 @@ MachineConfiguration (main)┘                        2. MSBuild ABS.AppServer.s
 
 ## One-time setup on the build server
 
-1. Sign in as the account that has Visual Studio, a registered Advanced Installer and the GitHub SSH keys.
+1. Sign in as the account that has Visual Studio, the .NET SDK, WiX Toolset 3.14 (for CustomActions.Common) and the GitHub SSH keys.
 2. On GitHub, open MachineConfiguration > Settings > Actions > Runners > New self-hosted runner and copy the token.
 3. In an elevated PowerShell:
    ```powershell

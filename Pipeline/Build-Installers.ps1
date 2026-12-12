@@ -7,12 +7,15 @@
   Runs in its own build folder (-BuildRoot), never in a developer's working copy: the clones there are
   reset to the remote branch on every run.
 
-  Layout under BuildRoot (the .aip files use these relative paths):
+  The installers are built with WiX Toolset v5 (MachineConfiguration-main\Installer, restored from NuGet by
+  `dotnet build`). The .aip files are no longer used by this pipeline.
+
+  Layout under BuildRoot (the WiX projects use these relative paths):
     VisionProAppServer\          git clone (main)
     WebClientRepo\               git clone (master)
-    MachineConfiguration-main\   git clone (main), the Advanced Installer projects
+    MachineConfiguration-main\   git clone (main), the WiX installer projects in Installer\
     Binaries\Release\WebClient\  published web client (Module_WEB source)
-    drop\<stamp>\                MSMs + exe + build-info.json of each run
+    drop\<stamp>\                MSMs + VisionPro_VMS_<version>.msi/.exe + build-info.json of each run
     logs\<stamp>\                one log per step
 
   Files that no build produces (ExportMedia, Help, CustomActions.Common.CA.dll, ...) persist between runs.
@@ -112,11 +115,17 @@ function Invoke-Git([string]$WorkDir, [string[]]$GitArgs) {
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
 $msbuild = & $vswhere -latest -prerelease -products * -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
 if (-not $msbuild) { throw 'MSBuild not found (install Visual Studio or Build Tools with the .NET desktop and web workloads).' }
-$advinst = Get-ChildItem "${env:ProgramFiles(x86)}\Caphyon\Advanced Installer*\bin\x86\AdvancedInstaller.com" -ErrorAction SilentlyContinue |
+$dotnet = (Get-Command dotnet.exe -ErrorAction SilentlyContinue).Source
+if (-not $dotnet) { throw '.NET SDK (dotnet) not found: it builds the WiX installer projects.' }
+# CustomActions.Common is a WiX v3 custom action project (it uses MakeSfxCA). The WiX 3.14 installer registers
+# its MSBuild targets only for the Visual Studio versions it knows, so pass their location explicitly.
+$wix3Targets = "${env:ProgramFiles(x86)}\MSBuild\Microsoft\WiX\v3.x\wix.ca.targets"
+$wix3Sdk = Get-ChildItem "${env:ProgramFiles(x86)}\WiX Toolset v3.*\sdk" -Directory -ErrorAction SilentlyContinue |
            Sort-Object FullName -Descending | Select-Object -First 1 -ExpandProperty FullName
-if (-not $advinst) { throw 'Advanced Installer not found on this build server.' }
+if (-not (Test-Path $wix3Targets) -or -not $wix3Sdk) { throw 'WiX Toolset v3 (3.14) not found: it builds CustomActions.Common.' }
 Write-Host "MSBuild:            $msbuild"
-Write-Host "Advanced Installer: $advinst"
+Write-Host "dotnet:             $dotnet"
+Write-Host "WiX v3 SDK:         $wix3Sdk"
 Write-Host "Build root:         $BuildRoot"
 
 try {
@@ -150,7 +159,7 @@ try {
         foreach ($f in $seedFolders) {
             $src = Join-Path $SeedFrom $f
             if (Test-Path $src) {
-                # A file the seed cannot copy is not fatal: the build produces it, or Advanced Installer names it.
+                # A file the seed cannot copy is not fatal: the build produces it, or the installer build names it.
                 try { Copy-Tree $src (Join-Path $BuildRoot $f) ($f -replace '[\\ ]', '_') }
                 catch { Write-Host "::warning::Seeding $f was incomplete: $($_.Exception.Message)" }
                 Write-Host "seeded $f"
@@ -223,39 +232,61 @@ try {
     # ------------------------------------------------------------ 4. setup helpers
     Write-Step 'Build setup helpers'
     $mc = Join-Path $BuildRoot 'MachineConfiguration-main'
+    # CustomActions.Common references ABS.Cryptography.dll from packages\ (ignored by git); it is built by the AppServer solution.
+    $crypto = Join-Path $as 'AppServer\bin\Release\ABS.Cryptography.dll'
+    if (Test-Path $crypto) {
+        New-Item -ItemType Directory -Force (Join-Path $mc 'packages\ABS.Cryptography') | Out-Null
+        Copy-Item $crypto (Join-Path $mc 'packages\ABS.Cryptography\') -Force
+    }
+    # The path has spaces, so PowerShell quotes the argument: end it with \\, or the \ escapes the closing quote.
+    $wix3Props = @("-p:WixCATargetsPath=$wix3Targets", "-p:WixSdkPath=$wix3Sdk\\")
     foreach ($proj in 'CustomActions.Common\CustomActions.Common.csproj', 'VisionPro.VMS.ServerSetup\VisionPro.VMS.ServerSetup.csproj') {
         $n = Split-Path $proj -Parent
         Invoke-Logged "$n-restore" $msbuild @($proj, '-t:restore', '-p:RestorePackagesConfig=true', '-p:Configuration=Debug', "-p:SolutionDir=$mc\", '-v:m', '-nologo') $mc -AllowFail | Out-Null
-        if (-not (Invoke-Logged "$n-build" $msbuild @($proj, '-p:Configuration=Debug', "-p:SolutionDir=$mc\", '-p:TargetFrameworkVersion=v4.8', '-v:m', '-nologo') $mc -AllowFail)) {
-            Write-Host "  keeping the existing $n\bin\Debug output" -ForegroundColor Yellow
-        }
+        # Both must build: the installers call custom actions by name, so an older CustomActions.Common.CA.dll can miss entry points.
+        Invoke-Logged "$n-build" $msbuild (@($proj, '-p:Configuration=Debug', "-p:SolutionDir=$mc\", '-p:TargetFrameworkVersion=v4.8', '-v:m', '-nologo') + $wix3Props) $mc | Out-Null
     }
     foreach ($needed in 'CustomActions.Common\bin\Debug\CustomActions.Common.CA.dll', 'VisionPro.VMS.ServerSetup\bin\Debug\VisionPro Server Setup.exe') {
         if (-not (Test-Path (Join-Path $mc $needed))) { throw "$needed is missing. Seed the build root once with -SeedFrom." }
     }
 
-    # ------------------------------------------------------------ 5. merge modules
+    # ------------------------------------------------------------ 5. merge modules (WiX)
+    $inst = Join-Path $mc 'Installer'
     $built = @()
     foreach ($m in $modules) {
         Write-Step "Merge module $m"
-        Invoke-Logged $m $advinst @('/rebuild', "$m.aip") $mc | Out-Null
-        $msm = Get-Item (Join-Path $mc "output-msm\$m.msm") -ErrorAction SilentlyContinue
+        Invoke-Logged $m $dotnet @('build', (Join-Path $inst "$m\$m.wixproj"), '-c', 'Release', '-nologo', '-v:m') $inst | Out-Null
+        $msm = Get-Item (Join-Path $inst "$m\bin\x86\Release\$m.msm") -ErrorAction SilentlyContinue
         if (-not $msm -or $msm.LastWriteTime -lt $started) { throw "$m.msm was not produced by this run." }
         Write-Host ("  {0}  {1:N1} MB" -f $msm.Name, ($msm.Length / 1MB)) -ForegroundColor Green
         $built += $msm.FullName
     }
 
-    # ------------------------------------------------------------ 6. setup exe
+    # ------------------------------------------------------------ 6. VMS package and setup exe (WiX)
+    # The bundle builds ABSlnVMS (VisionPro_VMS.msi, which merges the modules above) and the setup exe.
+    # Both take their version from "VisionPro Server Setup.exe"; the drop names them VisionPro_VMS_<version>.
     $exeOk = $false
     if (-not $SkipExe) {
         Write-Step 'VMS setup exe'
-        if (Invoke-Logged 'ABSlnVMS' $advinst @('/rebuild', 'ABSlnVMS.aip') $mc -AllowFail) {
-            $exe = Get-ChildItem (Join-Path $mc 'output-exe') -Filter 'VisionPro_VMS_*.exe' -ErrorAction SilentlyContinue |
-                   Where-Object LastWriteTime -ge $started | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-            if ($exe) { $built += $exe.FullName; $exeOk = $true; Write-Host ("  {0}  {1:N1} MB" -f $exe.Name, ($exe.Length / 1MB)) -ForegroundColor Green }
+        if (Invoke-Logged 'VisionProVMS.Bundle' $dotnet @('build', (Join-Path $inst 'VisionProVMS.Bundle\VisionProVMS.Bundle.wixproj'), '-c', 'Release', '-nologo', '-v:m') $inst -AllowFail) {
+            $launcher = Join-Path $mc 'VisionPro.VMS.ServerSetup\bin\Debug\VisionPro Server Setup.exe'
+            $fv = (Get-Item $launcher).VersionInfo
+            $version = '{0}.{1}.{2}.{3}' -f $fv.FileMajorPart, $fv.FileMinorPart, $fv.FileBuildPart, $fv.FilePrivatePart
+            $stage = Join-Path $BuildRoot "stage-$stamp"
+            New-Item -ItemType Directory -Force -Path $stage | Out-Null
+            foreach ($o in @(@{ From = "ABSlnVMS\bin\x86\Release\en-US\VisionPro_VMS.msi"; To = "VisionPro_VMS_$version.msi" },
+                             @{ From = "VisionProVMS.Bundle\bin\x86\Release\VisionPro_VMS.exe"; To = "VisionPro_VMS_$version.exe" })) {
+                $f = Get-Item (Join-Path $inst $o.From) -ErrorAction SilentlyContinue
+                if (-not $f -or $f.LastWriteTime -lt $started) { Write-Host "  $($o.From) was not produced by this run" -ForegroundColor Yellow; continue }
+                $dest = Join-Path $stage $o.To
+                Copy-Item $f.FullName $dest -Force
+                $built += $dest
+                Write-Host ("  {0}  {1:N1} MB" -f $o.To, ($f.Length / 1MB)) -ForegroundColor Green
+            }
+            $exeOk = Test-Path (Join-Path $stage "VisionPro_VMS_$version.exe")
         }
         if (-not $exeOk) {
-            Write-Host '::warning::The VMS setup exe was not produced (the merge modules were). If the exe disappears right after the build, an antivirus is removing it: exclude the build folder.'
+            Write-Host '::warning::The VMS setup exe was not produced (the merge modules were). See the VisionProVMS.Bundle log. If the exe disappears right after the build, an antivirus is removing it: exclude the build folder.'
         }
     }
 
@@ -264,6 +295,8 @@ try {
     $drop = Join-Path $BuildRoot "drop\$stamp"
     New-Item -ItemType Directory -Force -Path $drop | Out-Null
     $built | ForEach-Object { Copy-Item $_ $drop }
+    $stageDir = Join-Path $BuildRoot "stage-$stamp"
+    if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force }
     $info = [ordered]@{ stamp = $stamp; key = $key; commits = $shas; exe = $exeOk; files = @($built | ForEach-Object { Split-Path $_ -Leaf }) }
     $info | ConvertTo-Json -Depth 4 | Out-File (Join-Path $drop 'build-info.json') -Encoding utf8
     $info | ConvertTo-Json -Depth 4 | Out-File $stateFile -Encoding utf8

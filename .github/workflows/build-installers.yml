@@ -4,8 +4,8 @@ name: Build installers
 # (Module_AS, Module_NVR, Module_SNMP, Module_WEB) and the VisionPro VMS setup exe,
 # and publishes them as a GitHub release of this repo.
 #
-# Runs on the self-hosted build server (label abs-build), which has Visual Studio and a
-# licensed Advanced Installer. See Pipeline/README.md for the one-time setup.
+# Runs on the self-hosted build server (label abs-build), which has Visual Studio, the .NET SDK
+# (WiX v5 comes from NuGet) and WiX Toolset 3.14. See Pipeline/README.md for the one-time setup.
 #
 # Starts by itself:
 #   - every 15 minutes: builds only if VisionProAppServer, WebClientRepo or this repo has new commits
@@ -20,7 +20,7 @@ on:
   push:
     branches: [main]
     paths:
-      - '*.aip'
+      - 'Installer/**'
       - 'Pipeline/**'
       - 'CustomActions.Common/**'
       - 'VisionPro.VMS.ServerSetup/**'

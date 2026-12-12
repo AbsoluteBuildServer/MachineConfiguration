@@ -1,0 +1,276 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  VisionPro VMS product package (replaces MachineConfiguration-main\ABSlnVMS.aip).
+  UpgradeCode, component GUIDs, feature names and ABS_* custom actions are kept from the .aip
+  so that upgrades over installations built with Advanced Installer work.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui"
+     xmlns:iis="http://wixtoolset.org/schemas/v4/wxs/iis">
+
+  <Package Name="VisionPro"
+           Manufacturer="ABSolutions"
+           Version="!(bind.FileVersion.VisionProVMSLauncher.exe)"
+           UpgradeCode="{D3C99DA9-E0EF-445D-B4B1-8B7BABDFD690}"
+           Language="1033"
+           Codepage="1252"
+           Scope="perMachine"
+           InstallerVersion="500">
+
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <!-- ================= Upgrades ================= -->
+    <!-- Property names OLDPRODUCTS is read by the ABS_* custom action conditions below. -->
+    <Upgrade Id="{D3C99DA9-E0EF-445D-B4B1-8B7BABDFD690}">
+      <UpgradeVersion Property="OLDPRODUCTS" Minimum="0.0.1" IncludeMinimum="yes"
+                      Maximum="!(bind.FileVersion.VisionProVMSLauncher.exe)" IncludeMaximum="no" MigrateFeatures="yes" />
+      <UpgradeVersion Property="NEWERPRODUCTFOUND" Minimum="!(bind.FileVersion.VisionProVMSLauncher.exe)" IncludeMinimum="no" OnlyDetect="yes" />
+    </Upgrade>
+
+    <!-- ================= Launch conditions ================= -->
+    <Launch Condition="VersionNT64" Message="[ProductName] cannot be installed on 32-bit Windows versions." />
+    <Launch Condition="Installed OR ((VersionNT64 &lt;&gt; 600) AND (VersionNT64 &lt;&gt; 601))"
+            Message="[ProductName] cannot be installed on Windows Vista, Windows Server 2008, Windows 7 or Windows Server 2008 R2." />
+    <Launch Condition="NOT NEWERPRODUCTFOUND" Message="A newer version of [ProductName] is already installed." />
+
+    <!-- ================= Properties ================= -->
+    <Property Id="ARPCOMMENTS" Value="VisionPro Installer." />
+    <Property Id="ARPNOREPAIR" Value="1" />
+    <Property Id="ARPPRODUCTICON" Value="ProductIcon.ico" />
+    <Property Id="REBOOT" Value="ReallySuppress" />
+    <Property Id="EXPORT_DATABASE" Value="no" Secure="yes" />
+    <Property Id="EXPORT_DIRECTORY" Value="empty" Secure="yes" />
+    <Property Id="INSTALL_SILENT" Value="no" Secure="yes" />
+    <!-- 1 = IIS existed before setup (keep other IIS sites), 0 = setup installed IIS (IIS_RemoveAllWebSites removes other sites).
+         The setup EXE detects it before enabling IIS and passes it in. Default 1: the MSI run on its own needs IIS already installed. -->
+    <Property Id="IIS_ALREADY_INSTALLED" Value="1" Secure="yes" />
+    <Property Id="VERSION_TEXT_LONG" Value=" 10 R1, Update 1" />
+    <Property Id="VERSION_TEXT_SHORT" Value=" 10 R1" />
+    <!-- Full path of the setup EXE; read by ABS_CopyVmsSetupFile. Passed in by the bootstrapper. -->
+    <Property Id="AI_SETUPEXEPATH" Secure="yes" />
+    <Property Id="CHK_CLEANUP" Secure="yes" />
+
+    <Icon Id="ProductIcon.ico" SourceFile="$(var.AipDir)\VisionPro.VMS.ServerSetup\VisionLogo.ico" />
+
+    <!-- ================= Directories ================= -->
+    <StandardDirectory Id="ProgramFilesFolder">
+      <Directory Id="APPDIR" Name="ABSolutions">
+        <Directory Id="Launcher_Dir" Name="Launcher" />
+        <Directory Id="WebClient_Dir" Name="WebClient" ShortName="WEBCLI~1" />
+
+        <Merge Id="Module_NVR" SourceFile="$(var.Module_NVR.TargetPath)" DiskId="1" Language="1033" />
+        <Merge Id="Module_AS" SourceFile="$(var.Module_AS.TargetPath)" DiskId="1" Language="1033" />
+        <Merge Id="Module_WEB" SourceFile="$(var.Module_WEB.TargetPath)" DiskId="1" Language="1033" />
+        <Merge Id="Module_SNMP" SourceFile="$(var.Module_SNMP.TargetPath)" DiskId="1" Language="1033" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="VisionProVMSLauncher_Dir" Name="VisionPro Server Setup" ShortName="VISION~1" />
+    </StandardDirectory>
+
+    <!-- Desktop shortcut ABSLogo.lnk that opens the web client: "C:\Program Files\Internet Explorer\iexplore.exe" "http://localhost".
+         Per-machine package, so DesktopFolder is the all-users (Public) desktop. Removed on uninstall.
+         ProgramFiles64Folder is C:\Program Files even in this 32-bit package (the package requires 64-bit Windows). -->
+    <StandardDirectory Id="DesktopFolder">
+      <Component Id="DesktopShortcut" Guid="{E5E8244C-19D7-4B3B-83B8-6D6DA4851011}" Bitness="always64">
+        <Shortcut Id="VisionProDesktopShortcut" Name="ABSLogo" Description="Open the VisionPro VMS web client"
+                  Target="[ProgramFiles64Folder]Internet Explorer\iexplore.exe" Arguments="&quot;http://localhost&quot;"
+                  Icon="ProductIcon.ico" Show="maximized" />
+        <RegistryValue Root="HKLM" Key="Software\[Manufacturer]\VMS" Name="DesktopShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </StandardDirectory>
+    <!-- WindowsVolume (e.g. C:\) is set by Windows Installer at run time. -->
+    <StandardDirectory Id="TARGETDIR">
+      <Directory Id="WindowsVolume">
+        <Directory Id="ABS.HTMLDocs_Dir" Name="ABS.HTMLDocs" ShortName="ABS~1.HTM" />
+      </Directory>
+    </StandardDirectory>
+
+    <!-- Same as the .aip: install to "Program Files\ABSolutions" (64-bit folder) unless APPDIR is given. -->
+    <SetDirectory Id="APPDIR" Value="[ProgramFiles64Folder]ABSolutions" Condition="APPDIR=&quot;&quot;" />
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[APPDIR]" After="CostFinalize" Condition="(NOT Installed) OR REINSTALL" />
+
+    <!-- ================= Components ================= -->
+    <DirectoryRef Id="APPDIR">
+      <Component Id="APPDIR" Guid="{64313DC0-0B7B-4E05-A675-5017D3B44512}" Bitness="always32" KeyPath="yes">
+        <CreateFolder />
+      </Component>
+      <Component Id="Path" Guid="{1A60746B-38DA-42F5-9858-86C8CAC435B9}" Bitness="always64">
+        <RegistryValue Root="HKLM" Key="Software\[Manufacturer]\VMS" Name="Path" Type="string" Value="[APPDIR]" KeyPath="yes" />
+      </Component>
+      <Component Id="Version" Guid="{8A584D06-40CB-4F49-B590-95BCDE7A49FA}" Bitness="always64">
+        <RegistryValue Root="HKLM" Key="Software\[Manufacturer]\VMS" Name="Version" Type="string" Value="[ProductVersion]" KeyPath="yes" />
+      </Component>
+      <Component Id="VisionProVMSLauncher_1" Guid="{8F155C1E-C771-4AB3-9083-8ED21EEE7AF2}" Bitness="always64" Condition="(Not UPGRADINGPRODUCTCODE)">
+        <RegistryValue Root="HKLM" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="VisionPro Server Setup" Type="string" Value="[#VisionProVMSLauncher.exe]" KeyPath="yes" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="Launcher_Dir">
+      <Component Id="VisionProVMSLauncher.exe" Guid="{181FB798-D2F1-4956-8D76-931A43FADC5A}" Bitness="always32">
+        <File Id="VisionProVMSLauncher.exe" Name="VisionPro Server Setup.exe" ShortName="VISION~1.EXE" KeyPath="yes"
+              Source="$(var.AipDir)\VisionPro.VMS.ServerSetup\bin\Debug\VisionPro Server Setup.exe">
+          <Shortcut Id="VisionProVMSLauncher" Directory="VisionProVMSLauncher_Dir" Name="VisionPro Server Setup" ShortName="VISION~1"
+                    WorkingDirectory="Launcher_Dir" Show="normal" />
+        </File>
+      </Component>
+      <Component Id="Microsoft.Web.Administration.dll" Guid="{07C28505-A999-4747-AB0E-091F67EC1526}" Bitness="always32">
+        <File Id="Microsoft.Web.Administration.dll" Name="Microsoft.Web.Administration.dll" ShortName="MICROS~1.DLL" KeyPath="yes"
+              Source="$(var.AipDir)\VisionPro.VMS.ServerSetup\bin\Debug\Microsoft.Web.Administration.dll" />
+      </Component>
+      <Component Id="ABSlnLogo.ico" Guid="{F405150A-3B08-4924-AEBA-F3BF5FC0E6AC}" Bitness="always32">
+        <File Id="ABSlnLogo.ico" Name="ABSlnLogo.ico" ShortName="ABSLNL~1.ICO" KeyPath="yes"
+              Source="$(var.AipDir)\VisionPro.VMS.ServerSetup\VisionLogo.ico" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="VisionProVMSLauncher_Dir">
+      <Component Id="VisionProVMSLauncher" Guid="{97B0E395-DBEF-44AA-8BE0-C25646965B15}" Bitness="always32" KeyPath="yes">
+        <CreateFolder />
+        <RemoveFolder Id="RemoveVisionProVMSLauncher_Dir" On="uninstall" />
+      </Component>
+    </DirectoryRef>
+
+    <DirectoryRef Id="ABS.HTMLDocs_Dir">
+      <Component Id="ABS.HTMLDocs" Guid="{8B96D199-77D7-4AEC-AF40-60396BBAF596}" Bitness="always32" KeyPath="yes">
+        <CreateFolder />
+      </Component>
+    </DirectoryRef>
+
+    <!-- IIS: app pool, the "VisionPro WebClient" site on port 80 and the HTMLDocs virtual directory. -->
+    <DirectoryRef Id="WebClient_Dir">
+      <Component Id="WebClient" Guid="{3873035A-1F8E-4D64-9E24-B18B7A2CD815}" Bitness="always32" KeyPath="yes">
+        <CreateFolder />
+        <iis:WebAppPool Id="VisionProAppPool" Name="VisionPro AppPool" ManagedRuntimeVersion="v4.0" ManagedPipelineMode="Integrated" Identity="applicationPoolIdentity" />
+        <iis:WebSite Id="VisionProWebClient" Description="VisionPro WebClient" Directory="WebClient_Dir" ConfigureIfExists="yes" DirProperties="WebClientDirProperties">
+          <iis:WebAddress Id="VisionProWebClientPort80" Port="80" />
+          <iis:WebApplication Id="VisionProWebClientApp" Name="VisionPro WebClient" WebAppPool="VisionProAppPool" />
+          <iis:WebVirtualDir Id="HTMLDocs" Alias="HTMLDocs" Directory="ABS.HTMLDocs_Dir" DirProperties="HtmlDocsDirProperties" />
+        </iis:WebSite>
+      </Component>
+    </DirectoryRef>
+    <!-- WebClient: read, execute, script (the .aip also granted write; removed). HTMLDocs: read, script (as in the .aip). -->
+    <iis:WebDirProperties Id="WebClientDirProperties" Read="yes" Write="no" Execute="yes" Script="yes" AnonymousAccess="yes"
+                          DefaultDocuments="index.html,index.htm,default.htm,login.html" />
+    <iis:WebDirProperties Id="HtmlDocsDirProperties" Read="yes" Script="yes" AnonymousAccess="yes" />
+
+    <!-- ================= Features ================= -->
+    <Feature Id="FeatureMain" Title="FeatureMain" Level="1" Display="3" ConfigurableDirectory="APPDIR">
+      <ComponentRef Id="WebClient" />
+      <ComponentRef Id="DesktopShortcut" />
+    </Feature>
+    <Feature Id="FeatureNVR" Title="FeatureNVR" Level="1" Display="13" ConfigurableDirectory="APPDIR">
+      <MergeRef Id="Module_NVR" />
+    </Feature>
+    <Feature Id="FeatureAS" Title="FeatureAS" Level="1" Display="9" ConfigurableDirectory="APPDIR">
+      <MergeRef Id="Module_AS" />
+    </Feature>
+    <Feature Id="FeatureWEB" Title="FeatureWEB" Level="1" Display="15" ConfigurableDirectory="APPDIR">
+      <MergeRef Id="Module_WEB" />
+    </Feature>
+    <Feature Id="FeatureSNMP" Title="FeatureSNMP" Level="1" Display="7" ConfigurableDirectory="APPDIR">
+      <MergeRef Id="Module_SNMP" />
+    </Feature>
+    <Feature Id="FeatureLauncher" Title="FeatureLauncher" Description="Description" Level="1" Display="17" ConfigurableDirectory="APPDIR">
+      <ComponentRef Id="APPDIR" />
+      <ComponentRef Id="Path" />
+      <ComponentRef Id="Version" />
+      <ComponentRef Id="VisionProVMSLauncher_1" />
+      <ComponentRef Id="VisionProVMSLauncher.exe" />
+      <ComponentRef Id="Microsoft.Web.Administration.dll" />
+      <ComponentRef Id="ABSlnLogo.ico" />
+      <ComponentRef Id="VisionProVMSLauncher" />
+      <ComponentRef Id="ABS.HTMLDocs" />
+    </Feature>
+
+    <!-- ================= Custom actions (CustomActions.Common.CA.dll) ================= -->
+    <Binary Id="CustomActions.Common.CA.dll" SourceFile="$(var.CustomActionsDll)" />
+
+    <CustomAction Id="ABS_ExportMsiDatabase" BinaryRef="CustomActions.Common.CA.dll" DllEntry="ExportMsiDatabase" />
+    <CustomAction Id="ABS_ExportMsiDatabaseAlways" BinaryRef="CustomActions.Common.CA.dll" DllEntry="ExportMsiDatabase" />
+    <CustomAction Id="ABS_SetVersionBeforeUpgrade" BinaryRef="CustomActions.Common.CA.dll" DllEntry="SetVersionBeforeUpgrade" />
+    <CustomAction Id="ABS_SetVersionParameters" BinaryRef="CustomActions.Common.CA.dll" DllEntry="SetVersionTextParameters" />
+    <CustomAction Id="ABS_IIS_Backup" BinaryRef="CustomActions.Common.CA.dll" DllEntry="IIS_Backup" />
+    <CustomAction Id="ABS_IIS_RestoreBackup" BinaryRef="CustomActions.Common.CA.dll" DllEntry="IIS_RestoreBackup" />
+    <CustomAction Id="ABS_IIS_RemoveWriteAccess" BinaryRef="CustomActions.Common.CA.dll" DllEntry="IIS_RemoveWriteAccess" />
+    <CustomAction Id="ABS_IIS_HttpsBinding" BinaryRef="CustomActions.Common.CA.dll" DllEntry="IIS_HttpsBinding" />
+    <CustomAction Id="IIS_RemoveAllWebSites" BinaryRef="CustomActions.Common.CA.dll" DllEntry="IIS_RemoveAllOtherWebSites" />
+    <CustomAction Id="ABS_CopyVmsSetupFile" BinaryRef="CustomActions.Common.CA.dll" DllEntry="CopyVmsSetupFile" />
+    <CustomAction Id="ABS_InstallSelfSignedCertificate_443" BinaryRef="CustomActions.Common.CA.dll" DllEntry="InstallSelfSignedCertificate" />
+    <CustomAction Id="ABS_RemoveSelfSignedCertificate_443" BinaryRef="CustomActions.Common.CA.dll" DllEntry="RemoveSelfSignedCertificate" />
+    <CustomAction Id="ABS_DeleteMediaStorage" BinaryRef="CustomActions.Common.CA.dll" DllEntry="DeleteMediaStorage" Return="ignore" />
+    <CustomAction Id="ABS_DeleteDirectory_Launcher" BinaryRef="CustomActions.Common.CA.dll" DllEntry="DeleteDirectory" />
+    <CustomAction Id="ABS_DeleteDirectory_ABSln" BinaryRef="CustomActions.Common.CA.dll" DllEntry="DeleteDirectory" />
+    <CustomAction Id="ABS_DeleteUserSessionsFile" BinaryRef="CustomActions.Common.CA.dll" DllEntry="DeleteUserSessionsFile" />
+    <CustomAction Id="ABS_DeleteDesktopShortcut" BinaryRef="CustomActions.Common.CA.dll" DllEntry="DeleteDesktopShortcut" />
+    <CustomAction Id="ABS_VisionProVMSLauncher" FileRef="VisionProVMSLauncher.exe" ExeCommand="origin=setup silent=false vmsVersion=[ProductVersion]" Return="asyncNoWait" />
+    <CustomAction Id="ABS_VisionProVMSLauncher_Silent" FileRef="VisionProVMSLauncher.exe" ExeCommand="origin=setup silent=true vmsVersion=[ProductVersion]" Return="asyncNoWait" />
+
+    <!-- CustomActionData setters (were AI_DATA_SETTER_n). -->
+    <CustomAction Id="CAD_ExportMsiDb" Property="CustomActionData" Value="exportDatabase=[EXPORT_DATABASE];exportDirectory=[EXPORT_DIRECTORY];skipInstall=true" />
+    <CustomAction Id="CAD_ExportMsiDbAlways" Property="CustomActionData" Value="exportDatabase=xml;exportDirectory=[APPDIR]AppServer\SetupFiles;skipInstall=false" />
+    <CustomAction Id="CAD_IIS_Backup" Property="CustomActionData" Value="webSiteName=VisionPro WebClient" />
+    <CustomAction Id="CAD_CopyVmsSetupFile" Property="CustomActionData" Value="path=[APPDIR]AppServer\SetupFiles" />
+    <CustomAction Id="CAD_InstallCert_443" Property="CustomActionData" Value="port=443" />
+    <CustomAction Id="CAD_IIS_HttpsBinding" Property="CustomActionData" Value="webSiteName=VisionPro WebClient" />
+    <CustomAction Id="CAD_RemoveCert_443" Property="CustomActionData" Value="port=443" />
+    <CustomAction Id="CAD_DelDir_Launcher" Property="CustomActionData" Value="path=[APPDIR]Launcher;recursive=true" />
+    <CustomAction Id="CAD_DelDir_ABSln" Property="CustomActionData" Value="path=[APPDIR];onlyIfEmpty=true" />
+    <CustomAction Id="CAD_DelUserSessions" Property="CustomActionData" Value="path=[APPDIR]AppServer\Database\user-sessions.xml" />
+    <CustomAction Id="CAD_IIS_RemoveWrite" Property="CustomActionData" Value="webSiteName=VisionPro WebClient" />
+    <CustomAction Id="CAD_RemoveWebSites" Property="CustomActionData" Value="iisAlreadyInstalled=[IIS_ALREADY_INSTALLED];webSiteName=VisionPro WebClient" />
+    <CustomAction Id="CAD_DelDesktopShortcut" Property="CustomActionData" Value="path=[APPDIR];onlyIfEmpty=true" />
+
+    <!-- Sequence numbers are the ones from the .aip. InstallValidate=1400, InstallInitialize=1500, InstallFinalize=6600. -->
+    <InstallExecuteSequence>
+      <Custom Action="CAD_ExportMsiDb" Sequence="51" />
+      <Custom Action="ABS_ExportMsiDatabase" Sequence="53" />
+
+      <Custom Action="ABS_SetVersionBeforeUpgrade" Sequence="1401" Condition="NOT Installed AND OLDPRODUCTS" />
+      <Custom Action="CAD_IIS_Backup" Sequence="1402" Condition="(NOT Installed AND OLDPRODUCTS) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
+      <Custom Action="ABS_IIS_Backup" Sequence="1403" Condition="(NOT Installed AND OLDPRODUCTS) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
+      <RemoveExistingProducts Sequence="1406" />
+
+      <Custom Action="CAD_CopyVmsSetupFile" Sequence="6601" Condition="(NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
+      <Custom Action="ABS_CopyVmsSetupFile" Sequence="6602" Condition="(NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
+      <Custom Action="CAD_ExportMsiDbAlways" Sequence="6603" Condition="(NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
+      <Custom Action="ABS_ExportMsiDatabaseAlways" Sequence="6604" Condition="(NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
+      <Custom Action="CAD_InstallCert_443" Sequence="6605" Condition="(NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
+      <Custom Action="ABS_InstallSelfSignedCertificate_443" Sequence="6606" Condition="(NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
+      <Custom Action="CAD_IIS_HttpsBinding" Sequence="6607" Condition="(NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
+      <Custom Action="ABS_IIS_HttpsBinding" Sequence="6608" Condition="(NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
+      <Custom Action="CAD_RemoveCert_443" Sequence="6609" Condition="Installed AND REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="ABS_RemoveSelfSignedCertificate_443" Sequence="6610" Condition="Installed AND REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="ABS_DeleteMediaStorage" Sequence="6611"
+              Condition="(Installed AND REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE) AND (CHK_CLEANUP AND ((&amp;FeatureNVR = 2) AND (!FeatureNVR = 3)))" />
+      <Custom Action="CAD_DelDir_Launcher" Sequence="6612" Condition="Installed AND REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="ABS_DeleteDirectory_Launcher" Sequence="6613" Condition="Installed AND REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="CAD_DelDir_ABSln" Sequence="6614" Condition="Installed AND REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="ABS_DeleteDirectory_ABSln" Sequence="6615" Condition="Installed AND REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="CAD_DelUserSessions" Sequence="6616" Condition="(NOT Installed AND OLDPRODUCTS) OR Installed" />
+      <Custom Action="ABS_DeleteUserSessionsFile" Sequence="6617" Condition="(NOT Installed AND OLDPRODUCTS) OR Installed" />
+      <Custom Action="ABS_IIS_RestoreBackup" Sequence="6618" Condition="(NOT Installed AND OLDPRODUCTS) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
+      <!-- After the restore: the IIS backup of older versions still grants Write on the site. -->
+      <Custom Action="CAD_IIS_RemoveWrite" Sequence="6630" Condition="(NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
+      <Custom Action="ABS_IIS_RemoveWriteAccess" Sequence="6631" Condition="(NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
+      <Custom Action="CAD_RemoveWebSites" Sequence="6619" Condition="NOT Installed AND NOT OLDPRODUCTS" />
+      <Custom Action="IIS_RemoveAllWebSites" Sequence="6620" Condition="NOT Installed AND NOT OLDPRODUCTS" />
+      <Custom Action="CAD_DelDesktopShortcut" Sequence="6621" Condition="Installed AND REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="ABS_DeleteDesktopShortcut" Sequence="6622" Condition="Installed AND REMOVE = &quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" />
+      <Custom Action="ABS_VisionProVMSLauncher_Silent" Sequence="6623"
+              Condition="((NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)) AND (INSTALL_SILENT=&quot;yes&quot; OR UILevel &lt; 4)" />
+    </InstallExecuteSequence>
+
+    <InstallUISequence>
+      <Custom Action="ABS_SetVersionParameters" Sequence="51" />
+      <Custom Action="ABS_VisionProVMSLauncher" Sequence="1301"
+              Condition="((NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)) AND (INSTALL_SILENT=&quot;no&quot;)" />
+    </InstallUISequence>
+
+    <!-- ================= UI: Welcome + license, progress, finish (same flow as the .aip) ================= -->
+    <ui:WixUI Id="WixUI_Minimal" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(var.AipDir)\Install files\EULA.rtf" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(var.AipDir)\Install files\InstallBanner.jpg" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(var.AipDir)\Install files\InstallDialog.jpg" />
+  </Package>
+</Wix>

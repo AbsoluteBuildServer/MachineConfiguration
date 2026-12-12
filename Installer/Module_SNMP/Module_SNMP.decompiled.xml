@@ -1,0 +1,452 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Module Codepage="1252" Guid="{7878B793-349A-43FC-AC3C-339D51B309BE}" Id="SNMP_MergeModule" Language="1033" Version="1.0.0" InstallerVersion="200">
+    <Directory Id="APPDIR">
+      <Directory Id="SNMP_Dir" Name="SNMP">
+        <Directory Id="Device_Dir" Name="Device">
+          <Directory Id="VendorInformation_Dir" ShortName="VENDOR~1" Name="VendorInformation">
+            <Component Id="IQeyeModelData.xml" Guid="{DE8D2FDD-AEF7-4961-AE63-187F348EB324}" Bitness="always32">
+              <File Id="IQeyeModelData.xml" Vital="no" ShortName="IQEYEM~1.XML" Name="IQeyeModelData.xml" Compressed="yes" KeyPath="yes" Source="SourceDir\File\IQeyeModelData.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+            </Component>
+          </Directory>
+        </Directory>
+        <Directory Id="help_Dir" Name="help">
+          <Directory Id="images_Dir" Name="images">
+            <Component Id="AuthorizationNotRequired.png" Guid="{2436CAF6-BD9F-47F1-9F04-11B411F6B58C}" Bitness="always32">
+              <File Id="AuthorizationNotRequired.png" Vital="no" ShortName="AUTHOR~1.PNG" Name="AuthorizationNotRequired.png" Compressed="yes" KeyPath="yes" Source="SourceDir\File\AuthorizationNotRequired.png.7878B793_349A_43FC_AC3C_339D51B309BE" />
+              <File Id="Warn.png" Vital="no" Name="Warn.png" Compressed="yes" Source="SourceDir\File\Warn.png.7878B793_349A_43FC_AC3C_339D51B309BE" />
+              <File Id="FormDataAuthorization.png" Vital="no" ShortName="FORMDA~1.PNG" Name="FormDataAuthorization.png" Compressed="yes" Source="SourceDir\File\FormDataAuthorization.png.7878B793_349A_43FC_AC3C_339D51B309BE" />
+              <File Id="QueryStringAuthorization.png" Vital="no" ShortName="QUERYS~1.PNG" Name="QueryStringAuthorization.png" Compressed="yes" Source="SourceDir\File\QueryStringAuthorization.png.7878B793_349A_43FC_AC3C_339D51B309BE" />
+              <File Id="TrashRed.png" Vital="no" Name="TrashRed.png" Compressed="yes" Source="SourceDir\File\TrashRed.png.7878B793_349A_43FC_AC3C_339D51B309BE" />
+            </Component>
+          </Directory>
+        </Directory>
+        <Component Id="Microsoft.Owin.Host.HttpListener.dl" Guid="{EE19A9CD-CB30-49E3-AF12-726314778E4A}" Bitness="always32">
+          <File Id="Microsoft.Owin.Host.HttpListener" Vital="no" ShortName="MICROS~3.DLL" Name="Microsoft.Owin.Host.HttpListener.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\Microsoft.Owin.Host.HttpListener.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="NodaTime.dll" Guid="{86AA309F-4109-4650-8CB4-C01F63F84043}" Bitness="always32">
+          <File Id="NodaTime.dll" Vital="no" Name="NodaTime.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\NodaTime.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="Quartz.dll" Guid="{681EF9D9-AE46-4C9F-8185-7A3B7F31830B}" Bitness="always32">
+          <File Id="Quartz.dll" Vital="no" Name="Quartz.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\Quartz.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="Quartz.pdb" Vital="no" Name="Quartz.pdb" Compressed="yes" Source="SourceDir\File\Quartz.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="FluentMigrator.dll" Guid="{DA6631B6-AA20-4F60-8AE4-42283E4A639C}" Bitness="always32">
+          <File Id="FluentMigrator.dll" Vital="no" ShortName="FLUENT~1.DLL" Name="FluentMigrator.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\FluentMigrator.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="FluentMigrator.pdb" Vital="no" ShortName="FLUENT~1.PDB" Name="FluentMigrator.pdb" Compressed="yes" Source="SourceDir\File\FluentMigrator.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="Newtonsoft.Json.dll" Guid="{1F36E88A-7ECA-4F6B-84DD-C21182AD1680}" Bitness="always32">
+          <File Id="Newtonsoft.Json.dll" Vital="no" ShortName="NEWTON~1.DLL" Name="Newtonsoft.Json.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\Newtonsoft.Json.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="FluentMigrator.Runner.dll" Guid="{9AC977BD-A820-4AF5-9CD4-B2E94AA4B5F4}" Bitness="always32">
+          <File Id="FluentMigrator.Runner.dll" Vital="no" ShortName="FLUENT~2.DLL" Name="FluentMigrator.Runner.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\FluentMigrator.Runner.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="FluentMigrator.Runner.pdb" Vital="no" ShortName="FLUENT~2.PDB" Name="FluentMigrator.Runner.pdb" Compressed="yes" Source="SourceDir\File\FluentMigrator.Runner.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="EntityFramework.dll" Guid="{71FFB473-1EF2-46F8-958B-37FD9345AE26}" Bitness="always32">
+          <File Id="EntityFramework.dll" Vital="no" ShortName="ENTITY~1.DLL" Name="EntityFramework.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\EntityFramework.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="BouncyCastle.Crypto.dll" Guid="{948B1DBD-3967-4D37-A6B2-C2E83496DBE2}" Bitness="always32">
+          <File Id="BouncyCastle.Crypto.dll" Vital="no" ShortName="BOUNCY~1.DLL" Name="BouncyCastle.Crypto.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\BouncyCastle.Crypto.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="BouncyCastle.Crypto.pdb" Vital="no" ShortName="BOUNCY~1.PDB" Name="BouncyCastle.Crypto.pdb" Compressed="yes" Source="SourceDir\File\BouncyCastle.Crypto.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="SharpSnmpLib.Portable.dll" Guid="{277ED7B3-5864-47DD-9883-FCEC0AD91D1B}" Bitness="always32">
+          <File Id="SharpSnmpLib.Portable.dll" Vital="no" ShortName="SHARPS~2.DLL" Name="SharpSnmpLib.Portable.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\SharpSnmpLib.Portable.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.WebApi.HelpPage.dll" Guid="{46A6DD8E-671E-4CEA-8F70-FED2C3429616}" Bitness="always32">
+          <File Id="ABS.WebApi.HelpPage.dll" Vital="no" ShortName="ABSWEB~5.DLL" Name="ABS.WebApi.HelpPage.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.WebApi.HelpPage.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.WebApi.HelpPage.pdb" Vital="no" ShortName="ABSWEB~5.PDB" Name="ABS.WebApi.HelpPage.pdb" Compressed="yes" Source="SourceDir\File\ABS.WebApi.HelpPage.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.WebApi.Converters.dll" Guid="{8A88D1E6-7411-4C76-A504-10B9FBA23C14}" Bitness="always32">
+          <File Id="ABS.WebApi.Converters.dll" Vital="no" ShortName="ABSWEB~4.DLL" Name="ABS.WebApi.Converters.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.WebApi.Converters.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.WebApi.Converters.pdb" Vital="no" ShortName="ABSWEB~4.PDB" Name="ABS.WebApi.Converters.pdb" Compressed="yes" Source="SourceDir\File\ABS.WebApi.Converters.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.WebApi.Common.dll" Guid="{E1B75BB8-C7E3-4BBC-B317-85F75F540E2E}" Bitness="always32">
+          <File Id="ABS.WebApi.Common.dll" Vital="no" ShortName="ABSWEB~3.DLL" Name="ABS.WebApi.Common.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.WebApi.Common.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.WebApi.Common.pdb" Vital="no" ShortName="ABSWEB~3.PDB" Name="ABS.WebApi.Common.pdb" Compressed="yes" Source="SourceDir\File\ABS.WebApi.Common.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="Owin.dll" Guid="{A9137EC3-AC59-4E31-AE79-AA2D21C43EB1}" Bitness="always32">
+          <File Id="Owin.dll" Vital="no" Name="Owin.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\Owin.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.WCF.Common.dll" Guid="{E4FED22E-6873-4B69-8CC4-D252752FF6AE}" Bitness="always32">
+          <File Id="ABS.WCF.Common.dll" Vital="no" ShortName="ABSWCF~1.DLL" Name="ABS.WCF.Common.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.WCF.Common.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.WCF.Common.pdb" Vital="no" ShortName="ABSWCF~1.PDB" Name="ABS.WCF.Common.pdb" Compressed="yes" Source="SourceDir\File\ABS.WCF.Common.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Utilities.dll" Guid="{75E328E8-DC7C-4784-8D73-C7489F298953}" Bitness="always32">
+          <File Id="ABS.Utilities.dll" Vital="no" ShortName="ABSUTI~1.DLL" Name="ABS.Utilities.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Utilities.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Utilities.pdb" Vital="no" ShortName="ABSUTI~1.PDB" Name="ABS.Utilities.pdb" Compressed="yes" Source="SourceDir\File\ABS.Utilities.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="Common.Logging.dll" Guid="{935D0AB6-BFD4-494E-9F5D-7DDFEFB54CF4}" Bitness="always32">
+          <File Id="Common.Logging.dll" Vital="no" ShortName="COMMON~1.DLL" Name="Common.Logging.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\Common.Logging.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Tokens.dll" Guid="{B360718A-85F3-4AC7-8985-94FDCA6FB349}" Bitness="always32">
+          <File Id="ABS.Tokens.dll" Vital="no" ShortName="ABSTOK~1.DLL" Name="ABS.Tokens.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Tokens.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Tokens.pdb" Vital="no" ShortName="ABSTOK~1.PDB" Name="ABS.Tokens.pdb" Compressed="yes" Source="SourceDir\File\ABS.Tokens.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Scheduling.dll" Guid="{8A38B392-792D-4944-A0EA-84F559C97705}" Bitness="always32">
+          <File Id="ABS.Scheduling.dll" Vital="no" ShortName="ABSSCH~1.DLL" Name="ABS.Scheduling.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Scheduling.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Scheduling.pdb" Vital="no" ShortName="ABSSCH~1.PDB" Name="ABS.Scheduling.pdb" Compressed="yes" Source="SourceDir\File\ABS.Scheduling.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="Microsoft.Owin.dll" Guid="{43EF5E4A-178D-47AF-99A3-25D80D203F1C}" Bitness="always32">
+          <File Id="Microsoft.Owin.dll" Vital="no" ShortName="MICROS~2.DLL" Name="Microsoft.Owin.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\Microsoft.Owin.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.SNMPServer.Host.exe.config" Guid="{753ACA4D-2F42-452F-B6E7-F631FE49A92B}" Bitness="always32">
+          <File Id="ABS.SNMPServer.Host.exe.config" Vital="no" ShortName="ABSSNM~4.CON" Name="ABS.SNMPServer.Host.exe.config" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.SNMPServer.Host.exe.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.SNMPManager.dll" Guid="{D45E75A4-47BA-47A4-960D-DFC78952C099}" Bitness="always32">
+          <File Id="ABS.SNMPManager.dll" Vital="no" ShortName="ABSSNM~2.DLL" Name="ABS.SNMPManager.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.SNMPManager.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.SNMPManager.pdb" Vital="no" ShortName="ABSSNM~2.PDB" Name="ABS.SNMPManager.pdb" Compressed="yes" Source="SourceDir\File\ABS.SNMPManager.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.SNMP.Common.dll" Guid="{97325F5B-FE2A-4212-919F-913A1035B2DC}" Bitness="always32">
+          <File Id="ABS.SNMP.Common.dll" Vital="no" ShortName="ABSSNM~1.DLL" Name="ABS.SNMP.Common.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.SNMP.Common.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.SNMP.Common.pdb" Vital="no" ShortName="ABSSNM~1.PDB" Name="ABS.SNMP.Common.pdb" Compressed="yes" Source="SourceDir\File\ABS.SNMP.Common.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Rules.dll" Guid="{1374A1A6-443E-45B7-9C6B-F437592B157D}" Bitness="always32">
+          <File Id="ABS.Rules.dll" Vital="no" ShortName="ABSRUL~1.DLL" Name="ABS.Rules.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Rules.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Rules.pdb" Vital="no" ShortName="ABSRUL~1.PDB" Name="ABS.Rules.pdb" Compressed="yes" Source="SourceDir\File\ABS.Rules.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Provider.ONVIF.dll" Guid="{51904A04-6178-421E-84DD-4022E9685F03}" Bitness="always32">
+          <File Id="ABS.Provider.ONVIF.dll" Vital="no" ShortName="ABSPRO~1.DLL" Name="ABS.Provider.ONVIF.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Provider.ONVIF.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Provider.ONVIF.pdb" Vital="no" ShortName="ABSPRO~1.PDB" Name="ABS.Provider.ONVIF.pdb" Compressed="yes" Source="SourceDir\File\ABS.Provider.ONVIF.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="AutoMapper.xml" Guid="{CEDE6390-C6D1-4DDB-899C-BA8E305BE20B}" Bitness="always32">
+          <File Id="EntityFramework.xml" Vital="no" ShortName="ENTITY~1.XML" Name="EntityFramework.xml" Compressed="yes" KeyPath="yes" Source="SourceDir\File\EntityFramework.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="Microsoft.Owin.Cors.xml" Vital="no" ShortName="MICROS~1.XML" Name="Microsoft.Owin.Cors.xml" Compressed="yes" Source="SourceDir\File\Microsoft.Owin.Cors.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="NodaTime.xml" Vital="no" Name="NodaTime.xml" Compressed="yes" Source="SourceDir\File\NodaTime.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="Logger.config" Vital="no" ShortName="LOGGER~1.CON" Name="Logger.config" Compressed="yes" Source="SourceDir\File\Logger.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Common.Types.dll.config" Vital="no" ShortName="ABSCOM~4.CON" Name="ABS.Common.Types.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Common.Types.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Gateways.Providers.dll.confi" Vital="no" ShortName="ABSGAT~1.CON" Name="ABS.Gateways.Providers.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Gateways.Providers.dll.confi.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.WebApi.Client.dll.config" Vital="no" ShortName="ABSWEB~1.CON" Name="ABS.WebApi.Client.dll.config" Compressed="yes" Source="SourceDir\File\ABS.WebApi.Client.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="Security.Cryptography.xml" Vital="no" ShortName="SECURI~1.XML" Name="Security.Cryptography.xml" Compressed="yes" Source="SourceDir\File\Security.Cryptography.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="FluentMigrator.xml" Vital="no" ShortName="FLUENT~1.XML" Name="FluentMigrator.xml" Compressed="yes" Source="SourceDir\File\FluentMigrator.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="Newtonsoft.Json.xml" Vital="no" ShortName="NEWTON~1.XML" Name="Newtonsoft.Json.xml" Compressed="yes" Source="SourceDir\File\Newtonsoft.Json.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="Microsoft.Owin.Host.HttpListen_1" Vital="no" ShortName="MICROS~2.XML" Name="Microsoft.Owin.Host.HttpListener.xml" Compressed="yes" Source="SourceDir\File\Microsoft.Owin.Host.HttpListen_1.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="Microsoft.Owin.xml" Vital="no" ShortName="MICROS~4.XML" Name="Microsoft.Owin.xml" Compressed="yes" Source="SourceDir\File\Microsoft.Owin.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="Microsoft.Owin.Hosting.xml" Vital="no" ShortName="MICROS~3.XML" Name="Microsoft.Owin.Hosting.xml" Compressed="yes" Source="SourceDir\File\Microsoft.Owin.Hosting.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="System.Web.Http.Owin.xml" Vital="no" ShortName="SYSTEM~3.XML" Name="System.Web.Http.Owin.xml" Compressed="yes" Source="SourceDir\File\System.Web.Http.Owin.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="Quartz.xml" Vital="no" Name="Quartz.xml" Compressed="yes" Source="SourceDir\File\Quartz.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="System.Net.Http.Formatting.xml" Vital="no" ShortName="SYSTEM~2.XML" Name="System.Net.Http.Formatting.xml" Compressed="yes" Source="SourceDir\File\System.Net.Http.Formatting.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="System.Web.Http.xml" Vital="no" ShortName="SYSTEM~4.XML" Name="System.Web.Http.xml" Compressed="yes" Source="SourceDir\File\System.Web.Http.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.NVR.Types.dll.config" Vital="no" ShortName="ABSNVR~2.CON" Name="ABS.NVR.Types.dll.config" Compressed="yes" Source="SourceDir\File\ABS.NVR.Types.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Provider.ONVIF.data" Vital="no" ShortName="ABSPRO~1.DAT" Name="ABS.Provider.ONVIF.data" Compressed="yes" Source="SourceDir\File\ABS.Provider.ONVIF.data.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Provider.ONVIF.xml" Vital="no" ShortName="ABSPRO~1.XML" Name="ABS.Provider.ONVIF.xml" Compressed="yes" Source="SourceDir\File\ABS.Provider.ONVIF.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="configuration.repository" Vital="no" ShortName="CONFIG~1.REP" Name="configuration.repository" Compressed="yes" Source="SourceDir\File\configuration.repository.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="log4net.xml" Vital="no" Name="log4net.xml" Compressed="yes" Source="SourceDir\File\log4net.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Application.dll.config" Vital="no" ShortName="ABSAPP~1.CON" Name="ABS.Application.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Application.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.AppServer.Security.Types.d_1" Vital="no" ShortName="ABSAPP~2.CON" Name="ABS.AppServer.Security.Types.dll.config" Compressed="yes" Source="SourceDir\File\ABS.AppServer.Security.Types.d_1.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.AppServer.Types.dll.config" Vital="no" ShortName="ABSAPP~3.CON" Name="ABS.AppServer.Types.dll.config" Compressed="yes" Source="SourceDir\File\ABS.AppServer.Types.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Common.dll.config" Vital="no" ShortName="ABSCOM~1.CON" Name="ABS.Common.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Common.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Common.Errors.dll.config" Vital="no" ShortName="ABSCOM~2.CON" Name="ABS.Common.Errors.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Common.Errors.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Common.Events.dll.config" Vital="no" ShortName="ABSCOM~3.CON" Name="ABS.Common.Events.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Common.Events.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Cryptography.dll.config" Vital="no" ShortName="ABSCRY~1.CON" Name="ABS.Cryptography.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Cryptography.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.DAL.Common.dll.config" Vital="no" ShortName="ABSDAL~1.CON" Name="ABS.DAL.Common.dll.config" Compressed="yes" Source="SourceDir\File\ABS.DAL.Common.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.NVR.dll.config" Vital="no" ShortName="ABSNVR~1.CON" Name="ABS.NVR.dll.config" Compressed="yes" Source="SourceDir\File\ABS.NVR.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.NVR.Types.Extensions.dll.con" Vital="no" ShortName="ABSNVR~3.CON" Name="ABS.NVR.Types.Extensions.dll.config" Compressed="yes" Source="SourceDir\File\ABS.NVR.Types.Extensions.dll.con.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Onvif.WCF.dll.config" Vital="no" ShortName="ABSONV~2.CON" Name="ABS.Onvif.WCF.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Onvif.WCF.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Onvif.Contract.dll.config" Vital="no" ShortName="ABSONV~1.CON" Name="ABS.Onvif.Contract.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Onvif.Contract.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Provider.ONVIF.dll.config" Vital="no" ShortName="ABSPRO~1.CON" Name="ABS.Provider.ONVIF.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Provider.ONVIF.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Rules.dll.config" Vital="no" ShortName="ABSRUL~1.CON" Name="ABS.Rules.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Rules.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Scheduling.dll.config" Vital="no" ShortName="ABSSCH~1.CON" Name="ABS.Scheduling.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Scheduling.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.SNMP.Common.dll.config" Vital="no" ShortName="ABSSNM~1.CON" Name="ABS.SNMP.Common.dll.config" Compressed="yes" Source="SourceDir\File\ABS.SNMP.Common.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.SNMPManager.dll.config" Vital="no" ShortName="ABSSNM~2.CON" Name="ABS.SNMPManager.dll.config" Compressed="yes" Source="SourceDir\File\ABS.SNMPManager.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Tokens.dll.config" Vital="no" ShortName="ABSTOK~1.CON" Name="ABS.Tokens.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Tokens.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Utilities.dll.config" Vital="no" ShortName="ABSUTI~1.CON" Name="ABS.Utilities.dll.config" Compressed="yes" Source="SourceDir\File\ABS.Utilities.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.WCF.Common.dll.config" Vital="no" ShortName="ABSWCF~1.CON" Name="ABS.WCF.Common.dll.config" Compressed="yes" Source="SourceDir\File\ABS.WCF.Common.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.WebApi.Common.dll.config" Vital="no" ShortName="ABSWEB~2.CON" Name="ABS.WebApi.Common.dll.config" Compressed="yes" Source="SourceDir\File\ABS.WebApi.Common.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.WebApi.HelpPage.dll.config" Vital="no" ShortName="ABSWEB~3.CON" Name="ABS.WebApi.HelpPage.dll.config" Compressed="yes" Source="SourceDir\File\ABS.WebApi.HelpPage.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.WebApi.Server.dll.config" Vital="no" ShortName="ABSWEB~4.CON" Name="ABS.WebApi.Server.dll.config" Compressed="yes" Source="SourceDir\File\ABS.WebApi.Server.dll.config.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="SharpSnmpLib.Full.xml" Vital="no" ShortName="SHARPS~1.XML" Name="SharpSnmpLib.Full.xml" Compressed="yes" Source="SourceDir\File\SharpSnmpLib.Full.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="SharpSnmpLib.Portable.xml" Vital="no" ShortName="SHARPS~2.XML" Name="SharpSnmpLib.Portable.xml" Compressed="yes" Source="SourceDir\File\SharpSnmpLib.Portable.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="System.Data.SQLite.xml" Vital="no" ShortName="SYSTEM~1.XML" Name="System.Data.SQLite.xml" Compressed="yes" Source="SourceDir\File\System.Data.SQLite.xml.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Onvif.Contract.dll" Guid="{9DF8859C-99CF-462C-ABB1-1B95E89B7AE5}" Bitness="always32">
+          <File Id="ABS.Onvif.Contract.dll" Vital="no" ShortName="ABSONV~2.DLL" Name="ABS.Onvif.Contract.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Onvif.Contract.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Onvif.Contract.pdb" Vital="no" ShortName="ABSONV~2.PDB" Name="ABS.Onvif.Contract.pdb" Compressed="yes" Source="SourceDir\File\ABS.Onvif.Contract.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Onvif.WCF.dll" Guid="{35344F5F-62B6-4BEA-8132-31EFE043D625}" Bitness="always32">
+          <File Id="ABS.Onvif.WCF.dll" Vital="no" ShortName="ABSONV~3.DLL" Name="ABS.Onvif.WCF.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Onvif.WCF.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Onvif.WCF.pdb" Vital="no" ShortName="ABSONV~3.PDB" Name="ABS.Onvif.WCF.pdb" Compressed="yes" Source="SourceDir\File\ABS.Onvif.WCF.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.NVR.dll" Guid="{87192807-C752-4600-891F-A9CF337A5159}" Bitness="always32">
+          <File Id="ABS.NVR.dll" Vital="no" ShortName="ABSNVR~1.DLL" Name="ABS.NVR.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.NVR.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.NVR.pdb" Vital="no" ShortName="ABSNVR~1.PDB" Name="ABS.NVR.pdb" Compressed="yes" Source="SourceDir\File\ABS.NVR.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.NVR.Types.dll" Guid="{E8657A0D-A808-4D45-BA9A-DA87E02AB13B}" Bitness="always32">
+          <File Id="ABS.NVR.Types.dll" Vital="no" ShortName="ABSNVR~2.DLL" Name="ABS.NVR.Types.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.NVR.Types.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.NVR.Types.pdb" Vital="no" ShortName="ABSNVR~3.PDB" Name="ABS.NVR.Types.pdb" Compressed="yes" Source="SourceDir\File\ABS.NVR.Types.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.NVR.Types.Extensions.dll" Guid="{073BF5F3-A10E-4531-99FA-EB2A31F0A040}" Bitness="always32">
+          <File Id="ABS.NVR.Types.Extensions.dll" Vital="no" ShortName="ABSNVR~3.DLL" Name="ABS.NVR.Types.Extensions.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.NVR.Types.Extensions.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.NVR.Types.Extensions.pdb" Vital="no" ShortName="ABSNVR~2.PDB" Name="ABS.NVR.Types.Extensions.pdb" Compressed="yes" Source="SourceDir\File\ABS.NVR.Types.Extensions.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.WebApi.Server.dll" Guid="{3EF8762E-8495-4C18-9071-EFF273CCC188}" Bitness="always32">
+          <File Id="ABS.WebApi.Server.dll" Vital="no" ShortName="ABSWEB~6.DLL" Name="ABS.WebApi.Server.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.WebApi.Server.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.WebApi.Server.pdb" Vital="no" ShortName="ABSWEB~6.PDB" Name="ABS.WebApi.Server.pdb" Compressed="yes" Source="SourceDir\File\ABS.WebApi.Server.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.License.Types.dll" Guid="{0972800C-9077-4E6B-85B1-25FFCF675D89}" Bitness="always32">
+          <File Id="ABS.License.Types.dll" Vital="no" ShortName="ABSLIC~2.DLL" Name="ABS.License.Types.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.License.Types.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.License.Types.pdb" Vital="no" ShortName="ABSLIC~2.PDB" Name="ABS.License.Types.pdb" Compressed="yes" Source="SourceDir\File\ABS.License.Types.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Gateways.Providers.dll" Guid="{C11DB768-6A23-4F49-BE76-38A75BC430A1}" Bitness="always32">
+          <File Id="ABS.Gateways.Providers.dll" Vital="no" ShortName="ABSGAT~2.DLL" Name="ABS.Gateways.Providers.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Gateways.Providers.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Gateways.Providers.pdb" Vital="no" ShortName="ABSGAT~2.PDB" Name="ABS.Gateways.Providers.pdb" Compressed="yes" Source="SourceDir\File\ABS.Gateways.Providers.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.SNMPServer.Host.exe" Guid="{58688710-92E1-44BA-9D45-22790454423F}" Bitness="always32">
+          <ServiceControl Id="ABSSNMPServer" Name="ABS SNMP" Start="install" Remove="uninstall" Wait="no" />
+          <ServiceInstall Id="ABSSNMPServer" Name="ABS SNMP" DisplayName="ABS SNMP" Description="ABSln SNMP" Type="ownProcess" Start="auto" ErrorControl="ignore">
+            <ServiceDependency Id="Winmgmt" />
+          </ServiceInstall>
+          <File Id="ABS.SNMPServer.Host.exe" Vital="no" ShortName="ABSSNM~3.EXE" Name="ABS.SNMPServer.Host.exe" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.SNMPServer.Host.exe.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.SNMPServer.Host.pdb" Vital="no" ShortName="ABSSNM~3.PDB" Name="ABS.SNMPServer.Host.pdb" Compressed="yes" Source="SourceDir\File\ABS.SNMPServer.Host.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.WebApi.Client.dll" Guid="{D34AA146-B111-49B7-912C-38FAC96C8EC2}" Bitness="always32">
+          <File Id="ABS.WebApi.Client.dll" Vital="no" ShortName="ABSWEB~2.DLL" Name="ABS.WebApi.Client.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.WebApi.Client.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.WebApi.Client.pdb" Vital="no" ShortName="ABSWEB~2.PDB" Name="ABS.WebApi.Client.pdb" Compressed="yes" Source="SourceDir\File\ABS.WebApi.Client.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Cryptography.dll" Guid="{B429B946-D940-432C-8150-97AE806F3AE1}" Bitness="always32">
+          <File Id="ABS.Cryptography.dll" Vital="no" ShortName="ABSCRY~1.DLL" Name="ABS.Cryptography.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Cryptography.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Cryptography.pdb" Vital="no" ShortName="ABSCRY~1.PDB" Name="ABS.Cryptography.pdb" Compressed="yes" Source="SourceDir\File\ABS.Cryptography.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Configurations.dll" Guid="{DFBF4F39-D286-48C0-83F6-BF1FDAF283DA}" Bitness="always32">
+          <File Id="ABS.Configurations.dll" Vital="no" ShortName="ABSCON~1.DLL" Name="ABS.Configurations.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Configurations.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Configurations.pdb" Vital="no" ShortName="ABSCON~1.PDB" Name="ABS.Configurations.pdb" Compressed="yes" Source="SourceDir\File\ABS.Configurations.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Common.dll" Guid="{E5DD6074-53F5-4B22-BF74-7AD3D9C3A159}" Bitness="always32">
+          <File Id="ABS.Common.dll" Vital="no" ShortName="ABSCOM~1.DLL" Name="ABS.Common.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Common.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Common.pdb" Vital="no" ShortName="ABSCOM~3.PDB" Name="ABS.Common.pdb" Compressed="yes" Source="SourceDir\File\ABS.Common.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Common.Events.dll" Guid="{68F62E11-9BB4-4351-B444-CC3A4523F0A5}" Bitness="always32">
+          <File Id="ABS.Common.Events.dll" Vital="no" ShortName="ABSCOM~3.DLL" Name="ABS.Common.Events.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Common.Events.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Common.Events.pdb" Vital="no" ShortName="ABSCOM~2.PDB" Name="ABS.Common.Events.pdb" Compressed="yes" Source="SourceDir\File\ABS.Common.Events.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Log.dll" Guid="{DAF69537-283C-42DE-97AE-DA83010C1B12}" Bitness="always32">
+          <File Id="ABS.Log.dll" Vital="no" ShortName="ABSLOG~1.DLL" Name="ABS.Log.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Log.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Log.pdb" Vital="no" ShortName="ABSLOG~1.PDB" Name="ABS.Log.pdb" Compressed="yes" Source="SourceDir\File\ABS.Log.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Common.Errors.dll" Guid="{1AC3C33E-A64D-4C24-8262-7AE4F3EFC6DE}" Bitness="always32">
+          <File Id="ABS.Common.Errors.dll" Vital="no" ShortName="ABSCOM~2.DLL" Name="ABS.Common.Errors.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Common.Errors.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Common.Errors.pdb" Vital="no" ShortName="ABSCOM~1.PDB" Name="ABS.Common.Errors.pdb" Compressed="yes" Source="SourceDir\File\ABS.Common.Errors.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="Security.Cryptography.dll" Guid="{8075228F-2C8A-4EF6-90A9-D3E4247E9CB4}" Bitness="always32">
+          <File Id="Security.Cryptography.dll" Vital="no" ShortName="SECURI~1.DLL" Name="Security.Cryptography.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\Security.Cryptography.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="Security.Cryptography.pdb" Vital="no" ShortName="SECURI~1.PDB" Name="Security.Cryptography.pdb" Compressed="yes" Source="SourceDir\File\Security.Cryptography.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="Microsoft.Owin.Cors.dll" Guid="{F20D8728-E69B-4301-809D-C43EEBC20C2D}" Bitness="always32">
+          <File Id="Microsoft.Owin.Cors.dll" Vital="no" ShortName="MICROS~1.DLL" Name="Microsoft.Owin.Cors.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\Microsoft.Owin.Cors.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Common.Types.dll" Guid="{50F03B35-59AD-413E-8C9F-CFACCA610DDC}" Bitness="always32">
+          <File Id="ABS.Common.Types.dll" Vital="no" ShortName="ABSCOM~4.DLL" Name="ABS.Common.Types.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Common.Types.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Common.Types.pdb" Vital="no" ShortName="ABSCOM~5.PDB" Name="ABS.Common.Types.pdb" Compressed="yes" Source="SourceDir\File\ABS.Common.Types.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.Application.dll" Guid="{78E10D3A-8F20-44DC-8CDF-22C9B845DE19}" Bitness="always32">
+          <File Id="ABS.Application.dll" Vital="no" ShortName="ABSAPP~1.DLL" Name="ABS.Application.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.Application.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.Application.pdb" Vital="no" ShortName="ABSAPP~1.PDB" Name="ABS.Application.pdb" Compressed="yes" Source="SourceDir\File\ABS.Application.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.DAL.Common.dll" Guid="{E098664B-594D-443C-89E0-281105144B9C}" Bitness="always32">
+          <File Id="ABS.DAL.Common.dll" Vital="no" ShortName="ABSDAL~1.DLL" Name="ABS.DAL.Common.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.DAL.Common.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.DAL.Common.pdb" Vital="no" ShortName="ABSDAL~1.PDB" Name="ABS.DAL.Common.pdb" Compressed="yes" Source="SourceDir\File\ABS.DAL.Common.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.AppServer.Security.Types.dll" Guid="{727AC4E1-D17F-4237-B279-A742E071D6D3}" Bitness="always32">
+          <File Id="ABS.AppServer.Security.Types.dll" Vital="no" ShortName="ABSAPP~6.DLL" Name="ABS.AppServer.Security.Types.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.AppServer.Security.Types.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.AppServer.Security.Types.pdb" Vital="no" ShortName="ABSAPP~6.PDB" Name="ABS.AppServer.Security.Types.pdb" Compressed="yes" Source="SourceDir\File\ABS.AppServer.Security.Types.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.AppServer.Types.dll" Guid="{58B69135-EECA-4CC8-B493-5789FA13A704}" Bitness="always32">
+          <File Id="ABS.AppServer.Types.dll" Vital="no" ShortName="ABSAPP~5.DLL" Name="ABS.AppServer.Types.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.AppServer.Types.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.AppServer.Types.pdb" Vital="no" ShortName="ABSAPP~5.PDB" Name="ABS.AppServer.Types.pdb" Compressed="yes" Source="SourceDir\File\ABS.AppServer.Types.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="ABS.WebApi.Attributes.dll" Guid="{5877E36D-F682-433E-844B-93C5C5867091}" Bitness="always32">
+          <File Id="ABS.WebApi.Attributes.dll" Vital="no" ShortName="ABSWEB~1.DLL" Name="ABS.WebApi.Attributes.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\ABS.WebApi.Attributes.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+          <File Id="ABS.WebApi.Attributes.pdb" Vital="no" ShortName="ABSWEB~1.PDB" Name="ABS.WebApi.Attributes.pdb" Compressed="yes" Source="SourceDir\File\ABS.WebApi.Attributes.pdb.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="System.Net.Http.Formatting.dll" Guid="{3C448038-5D8E-4506-A164-D28CF93B71B1}" Bitness="always32">
+          <File Id="System.Net.Http.Formatting.dll" Vital="no" ShortName="SYSTEM~2.DLL" Name="System.Net.Http.Formatting.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\System.Net.Http.Formatting.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="Microsoft.Owin.Hosting.dll" Guid="{95D963A9-053C-4566-9480-3AA00BC6C5B4}" Bitness="always32">
+          <File Id="Microsoft.Owin.Hosting.dll" Vital="no" ShortName="MICROS~4.DLL" Name="Microsoft.Owin.Hosting.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\Microsoft.Owin.Hosting.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="Microsoft.Web.Administration.dll" Guid="{189878C2-01D8-4585-8758-D541F4D82985}" Bitness="always32">
+          <File Id="Microsoft.Web.Administration.dll" Vital="no" ShortName="MICROS~5.DLL" Name="Microsoft.Web.Administration.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\Microsoft.Web.Administration.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="SharpSnmpLib.Full.dll" Guid="{274098FB-3E40-4AE6-BA42-84650968F3B6}" Bitness="always32">
+          <File Id="SharpSnmpLib.Full.dll" Vital="no" ShortName="SHARPS~1.DLL" Name="SharpSnmpLib.Full.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\SharpSnmpLib.Full.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="System.Data.SQLite.dll" Guid="{CEAE9B53-C74E-4552-82A5-30DCB4D0BB7F}" Bitness="always32">
+          <File Id="System.Data.SQLite.dll" Vital="no" ShortName="SYSTEM~1.DLL" Name="System.Data.SQLite.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\System.Data.SQLite.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="System.Web.Cors.dll" Guid="{23161774-6597-435B-922C-9A1ABDED696B}" Bitness="always32">
+          <File Id="System.Web.Cors.dll" Vital="no" ShortName="SYSTEM~3.DLL" Name="System.Web.Cors.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\System.Web.Cors.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="System.Web.Http.Owin.dll" Guid="{DE6C4D95-47CE-434C-9D0D-231EA4A1B82A}" Bitness="always32">
+          <File Id="System.Web.Http.Owin.dll" Vital="no" ShortName="SYSTEM~5.DLL" Name="System.Web.Http.Owin.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\System.Web.Http.Owin.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="System.Web.Http.dll" Guid="{585E8C4F-C3FF-4D5C-8655-B39D55803658}" Bitness="always32">
+          <File Id="System.Web.Http.dll" Vital="no" ShortName="SYSTEM~4.DLL" Name="System.Web.Http.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\System.Web.Http.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+        <Component Id="log4net.dll" Guid="{E87EE63E-FECA-4AA0-A95A-F960242311CF}" Bitness="always32">
+          <File Id="log4net.dll" Vital="no" Name="log4net.dll" Compressed="yes" KeyPath="yes" Source="SourceDir\File\log4net.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+        </Component>
+      </Directory>
+      <Component Id="Manufacturer_3" Guid="{0AC60BB3-5AF6-46C7-919F-082562D6AE57}" Bitness="always64">
+        <RegistryKey Id="Manufacturer_3" Key="SOFTWARE\[Manufacturer]" Root="HKLM" ForceCreateOnInstall="yes" />
+      </Component>
+      <Component Id="Path_1" Guid="{44381E04-4ABA-407A-854A-C92CD9F3877D}" Bitness="always64">
+        <RegistryValue Id="Path_1" Key="SOFTWARE\[Manufacturer]\SNMP" Name="Path" Root="HKLM" Type="string" Value="[SNMP_Dir]" KeyPath="yes" />
+      </Component>
+      <Component Id="SOFTWARE" Guid="{590A957C-385D-4AD0-891B-DC5CB6BADAA9}" Bitness="always64">
+        <RegistryKey Id="SOFTWARE" Key="SOFTWARE" Root="HKLM" ForceCreateOnInstall="yes" />
+      </Component>
+      <Component Id="APPDIR_1" Guid="{77E0169F-B352-43C0-8CC4-75DF14EBD84B}" Bitness="always32" KeyPath="yes">
+        <CreateFolder Directory="APPDIR" />
+      </Component>
+      <Component Id="APPDIR" Guid="{4F6D336C-9D17-4A71-8823-AFDC10CC6277}" Bitness="always32" KeyPath="yes" />
+      <Component Id="ServicesPipeTimeout" Guid="{AFDCDBA2-50CC-4329-8E46-E932F0A7098D}" Bitness="always32">
+        <RegistryValue Id="ServicesPipeTimeout" Key="SOFTWARE\CurrentControlSet\Control" Name="ServicesPipeTimeout" Root="HKLM" Type="integer" Value="60000" KeyPath="yes" />
+      </Component>
+    </Directory>
+    <CustomTable Id="AI_FirewallOption">
+      <Column Id="FirewallOption" Description="The ID of the Firewall Exception." PrimaryKey="yes" Width="72" Category="identifier" Modularize="Column" Type="string" />
+      <Column Id="Name" Description="Friendly name of the Firewall Option." Width="72" Category="text" Type="string" />
+      <Column Id="Value" Description="Value of the Firewall Option." Width="0" Category="text" Type="string" />
+      <Column Id="Condition" Description="Condition for the Firewall Option." Nullable="yes" Width="0" Category="condition" Modularize="Condition" Type="string" />
+      <Column Id="Flags" Description="Firewall Option configuration flags." MaxValue="32767" MinValue="0" Width="2" Type="int" />
+      <Column Id="Profiles" Description="Firewall profiles to be configured." MaxValue="32767" MinValue="0" Width="2" Type="int" />
+      <Row>
+        <Data Column="FirewallOption" Value="opt" />
+        <Data Column="Name" Value="AllowExceptions" />
+        <Data Column="Value" Value="1" />
+        <Data Column="Condition" Value="1" />
+        <Data Column="Flags" Value="0" />
+        <Data Column="Profiles" Value="0" />
+      </Row>
+    </CustomTable>
+    <Binary Id="CustomActions.Comm" SourceFile="f:\TestBinary\Installer\Module_SNMP\extracted\Binary\CustomActions.Comm.7878B793_349A_43FC_AC3C_339D51B309BE" />
+    <Binary Id="NetFirewall.dll" SourceFile="f:\TestBinary\Installer\Module_SNMP\extracted\Binary\NetFirewall.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+    <Binary Id="aicustact.dll" SourceFile="f:\TestBinary\Installer\Module_SNMP\extracted\Binary\aicustact.dll.7878B793_349A_43FC_AC3C_339D51B309BE" />
+    <CustomTable Id="AI_FirewallException">
+      <Column Id="FirewallException" Description="The ID of the Firewall rule." PrimaryKey="yes" Width="72" Category="identifier" Modularize="Column" Type="string" />
+      <Column Id="Direction" Description="The direction (inbound/outbound) of the Firewall Exception." MaxValue="2" MinValue="1" Width="2" Type="int" />
+      <Column Id="Action" Description="Allow/Block a connection." Localizable="yes" Width="0" Type="string" />
+      <Column Id="DisplayName" Description="The display name of the Firewall rule." Localizable="yes" Width="255" Category="text" Type="string" />
+      <Column Id="GroupName" Description="The group this Firewall rule belongs to." Localizable="yes" Nullable="yes" Width="255" Category="text" Type="string" />
+      <Column Id="Enabled" Description="Firewall Exception active state." MaxValue="1" MinValue="0" Width="2" Type="int" />
+      <Column Id="Scope" Description="The network scope of the Firewall Exception." Width="0" Category="text" Type="string" />
+      <Column Id="Condition" Description="Condition the Firewall Exception." Nullable="yes" Width="0" Category="condition" Modularize="Condition" Type="string" />
+      <Column Id="Profiles" Description="Firewall profiles to be configured." MaxValue="2147483647" MinValue="0" Width="4" Type="int" />
+      <Column Id="AppPath" Description="Process image path." Nullable="yes" Width="255" Category="text" Type="string" />
+      <Column Id="Port" Description="Network port." Nullable="yes" Width="100" Category="text" Type="string" />
+      <Column Id="Protocol" Description="Port protocol." Nullable="yes" Width="100" Category="text" Type="string" />
+      <Row>
+        <Data Column="FirewallException" Value="ABSSNMP" />
+        <Data Column="Direction" Value="1" />
+        <Data Column="Action" Value="1" />
+        <Data Column="DisplayName" Value="ABS SNMP HTTP" />
+        <Data Column="Enabled" Value="1" />
+        <Data Column="Scope" Value="*" />
+        <Data Column="Condition" Value="1" />
+        <Data Column="Profiles" Value="7" />
+        <Data Column="AppPath" Value="System" />
+        <Data Column="Port" Value="80" />
+        <Data Column="Protocol" Value="TCP" />
+      </Row>
+      <Row>
+        <Data Column="FirewallException" Value="ABSSNMPHTTPS" />
+        <Data Column="Direction" Value="1" />
+        <Data Column="Action" Value="1" />
+        <Data Column="DisplayName" Value="ABS SNMP HTTPS" />
+        <Data Column="Enabled" Value="1" />
+        <Data Column="Scope" Value="*" />
+        <Data Column="Condition" Value="1" />
+        <Data Column="Profiles" Value="7" />
+        <Data Column="AppPath" Value="System" />
+        <Data Column="Port" Value="443" />
+        <Data Column="Protocol" Value="TCP" />
+      </Row>
+    </CustomTable>
+    <UI>
+      <ProgressText Action="AI_ConfigFailActions" Message="Configure service failure actions" Template="Service: [1]" />
+      <ProgressText Action="AI_FwUninstall" Message="Generating actions to configure Windows Firewall" />
+      <ProgressText Action="AI_FwConfig" Message="Executing Windows Firewall configurations" Template="Configuring Windows Firewall rule: &quot;[1]&quot;" />
+      <ProgressText Action="AI_FwInstall" Message="Generating actions to configure Windows Firewall" />
+      <ProgressText Action="AI_FwRollback" Message="Rolling back Windows Firewall configurations." Template="Rolling back Windows Firewall configurations." />
+      <ProgressText Action="AI_FwRemove" Message="Executing Windows Firewall configurations" Template="Configuring Windows Firewall rule:  &quot;[1]&quot;" />
+      <ProgressText Action="AI_ProcessFailActions" Message="Generating actions to configure service failure actions" Template="Service: [1]" />
+    </UI>
+    <Property Id="AI_ModuleId" Value="7878B793_349A_43FC_AC3C_339D51B309BE" />
+    <Property Id="AI_CURRENT_YEAR" Value="2026" />
+    <Property Id="AI_BUILD_NAME" Value="DefaultBuild" />
+    <Property Id="AI_PACKAGING_TOOL" Value="Advanced Installer 24.2.1 build b54a792a" />
+    <Property Id="AI_PACKAGE_TYPE" Value="Intel" />
+    <Property Id="AI_MSM_TRIAL_MESSAGE_BODY" Value="This package contains a Merge Module which has been created with a trial version of Advanced Installer. You may use it for evaluation purposes only." />
+    <CustomAction Id="AI_ConfigFailActions" HideTarget="yes" Impersonate="no" Execute="deferred" BinaryRef="aicustact.dll" DllEntry="ConfigureServFailActions" />
+    <CustomAction Id="AI_FwUninstall" BinaryRef="NetFirewall.dll" DllEntry="OnFwUninstall" />
+    <CustomAction Id="AI_FwConfig" HideTarget="yes" Impersonate="no" Execute="deferred" BinaryRef="NetFirewall.dll" DllEntry="OnFwConfig" />
+    <CustomAction Id="AI_FwInstall" BinaryRef="NetFirewall.dll" DllEntry="OnFwInstall" />
+    <CustomAction Id="AI_FwRollback" HideTarget="yes" Impersonate="no" Execute="rollback" BinaryRef="NetFirewall.dll" DllEntry="OnFwRollback" />
+    <CustomAction Id="AI_FwRemove" HideTarget="yes" Impersonate="no" Execute="deferred" BinaryRef="NetFirewall.dll" DllEntry="OnFwRemove" />
+    <CustomAction Id="AI_ProcessFailActions" BinaryRef="aicustact.dll" DllEntry="ProcessFailActions" />
+    <CustomAction Id="AI_DATA_SETTER_4" Property="CustomActionData" Value="path=[APPDIR]SNMP;recursive=true" />
+    <CustomAction Id="ABS_StopService_Win_SNMP" BinaryRef="CustomActions.Comm" DllEntry="StopService" />
+    <CustomAction Id="ABS_StopService_ABS_SNMP" BinaryRef="CustomActions.Comm" DllEntry="StopService" />
+    <CustomAction Id="ABS_DeleteDirectory_ABSln" BinaryRef="CustomActions.Comm" DllEntry="DeleteDirectory" />
+    <CustomAction Id="ABS_SetServiceDisabled_Win_SNMP" BinaryRef="CustomActions.Comm" DllEntry="SetServiceDisabled" />
+    <CustomAction Id="ABS_DeleteDirectory_SNMP" BinaryRef="CustomActions.Comm" DllEntry="DeleteDirectory" />
+    <CustomAction Id="AI_DATA_SETTER_1" Property="CustomActionData" Value="[AI_ModuleId]" />
+    <CustomAction Id="ABS_SetServiceFailure_SNMP" Execute="commit" Return="ignore" BinaryRef="CustomActions.Comm" DllEntry="SetServiceFailure" />
+    <CustomAction Id="AI_DATA_SETTER_7" Property="ABS_SetServiceFailure_SNMP" Value="serviceName=ABS SNMP" />
+    <CustomAction Id="AI_DATA_SETTER" Property="CustomActionData" Value="[AI_ModuleId]" />
+    <CustomAction Id="AI_DATA_SETTER_2" Property="CustomActionData" Value="serviceName=ABS SNMP;processNameWaitForExit=ABS.SNMPServer.Host" />
+    <CustomAction Id="AI_DATA_SETTER_3" Property="CustomActionData" Value="serviceName=SNMP" />
+    <CustomAction Id="AI_DATA_SETTER_5" Property="CustomActionData" Value="path=[APPDIR];onlyIfEmpty=true" />
+    <CustomAction Id="AI_DATA_SETTER_6" Property="CustomActionData" Value="serviceName=SNMP" />
+    <CustomAction Id="AI_DATA_SETTER_AI_ProcessFailAction" Property="CustomActionData" Value="[AI_ModuleId]" />
+    <CustomAction Id="AI_POP_UP" Execute="firstSequence" BinaryRef="aicustact.dll" DllEntry="MsmTrialMessage" />
+    <CustomTable Id="AI_ServiceConfigFailureActions">
+      <Column Id="ServiceConfigFailureActions" Description="This is the primary key of this table that identifies a failure action." PrimaryKey="yes" Width="72" Category="identifier" Modularize="Column" Type="string" />
+      <Column Id="Name" Description="This column contains the name of a service that is a part of this package or that is already is installed." Localizable="yes" Width="255" Category="formatted" Modularize="Property" Type="string" />
+      <Column Id="Event" Description="This column specifies when to change the service's configuration." Width="4" Type="int" />
+      <Column Id="ResetPeriod" Description="The reset period in seconds of service's failure count." Nullable="yes" Width="4" Type="int" />
+      <Column Id="RebootMessage" Description="The message sent to users before restarting the computer in response to a SC_ACTION_REBOOT action specified in the Actions column." Nullable="yes" Width="255" Category="formatted" Modularize="Property" Type="string" />
+      <Column Id="Command" Description="The command line run by the process created by the CreateProcess function in response to a SC_ACTION_RUN_COMMAND action specified in the Actions column." Nullable="yes" Width="255" Category="formatted" Modularize="Property" Type="string" />
+      <Column Id="Actions" Description="This field contains an array of integer values that specify the actions taken by the SCM if the service fails." Nullable="yes" Width="255" Category="text" Type="string" />
+      <Column Id="DelayActions" Description="This field contains an array of integer values that specify the time in milliseconds to wait before performing the action specified in the Action column." Nullable="yes" Width="255" Category="text" Type="string" />
+      <Column Id="Component_" Description="External key to column one of the Component Table." KeyTable="Component" KeyColumn="1" Width="72" Category="identifier" Modularize="Column" Type="string" />
+      <Row>
+        <Data Column="ServiceConfigFailureActions" Value="ABSSNMPServer" />
+        <Data Column="Name" Value="ABS SNMP" />
+        <Data Column="Event" Value="5" />
+        <Data Column="ResetPeriod" Value="1" />
+        <Data Column="Command" Value="&quot;&quot;" />
+        <Data Column="Actions" Value="1[~]1[~]1" />
+        <Data Column="DelayActions" Value="0[~]0[~]0" />
+        <Data Column="Component_" Value="ABS.SNMPServer.Host.exe" />
+      </Row>
+    </CustomTable>
+    <SummaryInformation Description="Module_SNMP" Manufacturer="ABSln" Keywords="MergeModule, MSI, database" />
+    <Property Id="SNMP_INSTALLED">
+      <RegistrySearch Id="AppSearchSign_4" Key="SOFTWARE\[Manufacturer]\SNMP" Name="Path" Root="HKLM" Bitness="always64" Type="raw" />
+    </Property>
+    <InstallUISequence>
+      <Custom Action="AI_POP_UP" Before="PrepareDlg" />
+    </InstallUISequence>
+    <InstallExecuteSequence>
+      <Custom Action="AI_FwUninstall" Condition="(VersionNT &gt;= 501) AND (REMOVE=&quot;ALL&quot;)" After="UnpublishComponents" />
+      <Custom Action="AI_FwInstall" Condition="(VersionNT &gt;= 501) AND (REMOVE &lt;&gt; &quot;ALL&quot;)" After="InstallServices" />
+      <Custom Action="AI_ProcessFailActions" After="StartServices" />
+      <Custom Action="AI_DATA_SETTER_4" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="InstallFinalize" />
+      <Custom Action="ABS_StopService_Win_SNMP" After="AI_DATA_SETTER_6" />
+      <Custom Action="ABS_StopService_ABS_SNMP" After="AI_DATA_SETTER_2" />
+      <Custom Action="ABS_DeleteDirectory_ABSln" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="AI_DATA_SETTER_5" />
+      <Custom Action="ABS_SetServiceDisabled_Win_SNMP" After="AI_DATA_SETTER_3" />
+      <Custom Action="ABS_DeleteDirectory_SNMP" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="AI_DATA_SETTER_4" />
+      <Custom Action="AI_DATA_SETTER_1" Condition="(VersionNT &gt;= 501) AND (REMOVE=&quot;ALL&quot;)" Before="AI_FwUninstall" />
+      <Custom Action="ABS_SetServiceFailure_SNMP" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="AI_DATA_SETTER_7" />
+      <Custom Action="AI_DATA_SETTER_7" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="PublishProduct" />
+      <Custom Action="AI_DATA_SETTER" Condition="(VersionNT &gt;= 501) AND (REMOVE &lt;&gt; &quot;ALL&quot;)" Before="AI_FwInstall" />
+      <Custom Action="AI_DATA_SETTER_2" After="MigrateFeatureStates" />
+      <Custom Action="AI_DATA_SETTER_3" After="ABS_StopService_Win_SNMP" />
+      <Custom Action="AI_DATA_SETTER_5" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="ABS_DeleteDirectory_SNMP" />
+      <Custom Action="AI_DATA_SETTER_6" After="ABS_StopService_ABS_SNMP" />
+      <Custom Action="AI_DATA_SETTER_AI_ProcessFailAction" Before="AI_ProcessFailActions" />
+      <Custom Action="AI_POP_UP" Before="AppSearch" />
+    </InstallExecuteSequence>
+  </Module>
+</Wix>

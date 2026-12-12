@@ -24,3 +24,6 @@ CerFile/
 *.snk
 *.p12
 *.key
+
+# WiX installer projects: decompile scratch output
+Installer/**/extracted/

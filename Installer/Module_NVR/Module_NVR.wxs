@@ -1,0 +1,1095 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:fw="http://wixtoolset.org/schemas/v4/wxs/firewall" xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <Module Codepage="1252" Guid="{64651D1C-A572-451E-8E9F-EBB581E834D1}" Id="NVR_MergeModule" Language="1033" Version="$(var.ModuleVersion)" InstallerVersion="200">
+    <Directory Id="APPDIR">
+      <Directory Id="NVR_Dir" Name="NVR">
+        <Directory Id="x64_2_Dir" Name="x64">
+          <Component Id="SQLite.Interop.dll_2" Guid="{8564FA59-42CE-402C-8C39-0266FB815191}" Bitness="always64">
+            <File Id="SQLite.Interop.dll_2" Vital="no" ShortName="SQLITE~1.DLL" Name="SQLite.Interop.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\x64\SQLite.Interop.dll" />
+          </Component>
+        </Directory>
+        <Directory Id="Providers_Dir" ShortName="PROVID~1" Name="Providers">
+          <Directory Id="Device_Dir" Name="Device">
+            <Directory Id="VendorInformation_Dir" ShortName="VENDOR~1" Name="VendorInformation">
+              <Component Id="IQeyeModelData.xml" Guid="{61E63958-7432-4AF9-BDF7-7819A4F41242}" Bitness="always32">
+                <File Id="IQeyeModelData.xml" Vital="no" ShortName="IQEYEM~1.XML" Name="IQeyeModelData.xml" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Device\VendorInformation\IQeyeModelData.xml" />
+              </Component>
+            </Directory>
+          </Directory>
+          <Component Id="ABS.Onvif.Contract.ClientExtension." Guid="{B5959752-BC70-4BD1-855A-FB48297DEA4A}" Bitness="always32">
+            <File Id="ABS.Onvif.Contract.ClientExtensi" Vital="no" ShortName="ABSONV~1.DLL" Name="ABS.Onvif.Contract.ClientExtension.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Onvif.Contract.ClientExtension.dll" />
+            <File Id="ABS.Onvif.Contract.ClientExten_1" Vital="no" ShortName="ABSONV~1.PDB" Name="ABS.Onvif.Contract.ClientExtension.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Onvif.Contract.ClientExtension.pdb" />
+          </Component>
+          <Component Id="ABS.Configurations.dll" Guid="{E0A08610-BC4F-4A89-9AAB-F2C2BDBE08D1}" Bitness="always32">
+            <File Id="ABS.Configurations.dll" Vital="no" ShortName="ABSCON~1.DLL" Name="ABS.Configurations.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Configurations.dll" />
+            <File Id="ABS.Configurations.pdb" Vital="no" ShortName="ABSCON~1.PDB" Name="ABS.Configurations.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Configurations.pdb" />
+          </Component>
+          <Component Id="ABS.Common.dll" Guid="{F2223F55-8193-4B06-B864-D812AC17E7B2}" Bitness="always32">
+            <File Id="ABS.Common.dll" Vital="no" ShortName="ABSCOM~1.DLL" Name="ABS.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Common.dll" />
+            <File Id="ABS.Common.pdb" Vital="no" ShortName="ABSCOM~3.PDB" Name="ABS.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Common.pdb" />
+          </Component>
+          <Component Id="ABS.Common.Types.dll" Guid="{828C40D4-69CB-4966-AE5B-26BE80C1959E}" Bitness="always32">
+            <File Id="ABS.Common.Types.dll" Vital="no" ShortName="ABSCOM~4.DLL" Name="ABS.Common.Types.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Common.Types.dll" />
+            <File Id="ABS.Common.Types.pdb" Vital="no" ShortName="ABSCOM~4.PDB" Name="ABS.Common.Types.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Common.Types.pdb" />
+          </Component>
+          <Component Id="ABS.Common.Errors.dll" Guid="{908E4201-6B3F-4B97-B7B4-CC9B68CC78D0}" Bitness="always32">
+            <File Id="ABS.Common.Errors.dll" Vital="no" ShortName="ABSCOM~2.DLL" Name="ABS.Common.Errors.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Common.Errors.dll" />
+            <File Id="ABS.Common.Errors.pdb" Vital="no" ShortName="ABSCOM~1.PDB" Name="ABS.Common.Errors.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Common.Errors.pdb" />
+          </Component>
+          <Component Id="ABS.WebApi.Attributes.dll_1" Guid="{DCD46E0E-DC07-48DA-949B-2A429FE37FC0}" Bitness="always32">
+            <File Id="ABS.WebApi.Attributes.dll_1" Vital="no" ShortName="ABSWEB~1.DLL" Name="ABS.WebApi.Attributes.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.WebApi.Attributes.dll" />
+            <File Id="ABS.WebApi.Attributes.pdb_1" Vital="no" ShortName="ABSWEB~1.PDB" Name="ABS.WebApi.Attributes.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.WebApi.Attributes.pdb" />
+          </Component>
+          <Component Id="ABS.Common.Events.dll" Guid="{E3E46A4F-ECBD-45AF-8E02-B8420C5E55CB}" Bitness="always32">
+            <File Id="ABS.Common.Events.dll" Vital="no" ShortName="ABSCOM~3.DLL" Name="ABS.Common.Events.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Common.Events.dll" />
+            <File Id="ABS.Common.Events.pdb" Vital="no" ShortName="ABSCOM~2.PDB" Name="ABS.Common.Events.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Common.Events.pdb" />
+          </Component>
+          <Component Id="ABS.Log.dll" Guid="{1FE04AD5-EF2E-4CC9-894D-72BB5D918454}" Bitness="always32">
+            <File Id="ABS.Log.dll" Vital="no" ShortName="ABSLOG~1.DLL" Name="ABS.Log.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Log.dll" />
+            <File Id="ABS.Log.pdb" Vital="no" ShortName="ABSLOG~1.PDB" Name="ABS.Log.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Log.pdb" />
+          </Component>
+          <Component Id="ABS.NVR.Types.dll" Guid="{C2F6A826-0295-47CF-A4F5-7670214B0F6F}" Bitness="always32">
+            <File Id="ABS.NVR.Types.dll" Vital="no" ShortName="ABSNVR~2.DLL" Name="ABS.NVR.Types.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.NVR.Types.dll" />
+            <File Id="ABS.NVR.Types.pdb" Vital="no" ShortName="ABSNVR~3.PDB" Name="ABS.NVR.Types.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.NVR.Types.pdb" />
+          </Component>
+          <Component Id="ABS.Gateway.NVR.dll" Guid="{3B89BFEF-7577-4B85-A89B-01E22F2A3069}" Bitness="always32">
+            <File Id="ABS.Gateway.NVR.dll" Vital="no" ShortName="ABSGAT~1.DLL" Name="ABS.Gateway.NVR.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Gateway.NVR.dll" />
+            <File Id="ABS.Gateway.NVR.pdb" Vital="no" ShortName="ABSGAT~1.PDB" Name="ABS.Gateway.NVR.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Gateway.NVR.pdb" />
+          </Component>
+          <Component Id="ABS.Gateways.Providers.dll" Guid="{987ED722-F00F-4977-B34F-D030D028283F}" Bitness="always32">
+            <File Id="ABS.Gateways.Providers.dll" Vital="no" ShortName="ABSGAT~2.DLL" Name="ABS.Gateways.Providers.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Gateways.Providers.dll" />
+            <File Id="ABS.Gateways.Providers.pdb" Vital="no" ShortName="ABSGAT~2.PDB" Name="ABS.Gateways.Providers.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Gateways.Providers.pdb" />
+          </Component>
+          <Component Id="ABS.NVR.Types.Extensions.dll" Guid="{F31173F4-B585-465D-98EC-7869A6F8B127}" Bitness="always32">
+            <File Id="ABS.NVR.Types.Extensions.dll" Vital="no" ShortName="ABSNVR~3.DLL" Name="ABS.NVR.Types.Extensions.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.NVR.Types.Extensions.dll" />
+            <File Id="ABS.NVR.Types.Extensions.pdb" Vital="no" ShortName="ABSNVR~2.PDB" Name="ABS.NVR.Types.Extensions.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.NVR.Types.Extensions.pdb" />
+          </Component>
+          <Component Id="ABS.WCF.Common.dll" Guid="{62B0959A-F71E-4425-8F4D-4F758BD5295A}" Bitness="always32">
+            <File Id="ABS.WCF.Common.dll" Vital="no" ShortName="ABSWCF~1.DLL" Name="ABS.WCF.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.WCF.Common.dll" />
+            <File Id="ABS.WCF.Common.pdb" Vital="no" ShortName="ABSWCF~1.PDB" Name="ABS.WCF.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.WCF.Common.pdb" />
+          </Component>
+          <Component Id="ABS.NVR.dll" Guid="{50CE1D98-7223-4B6A-9F7B-FFF846F76F50}" Bitness="always32">
+            <File Id="ABS.NVR.dll" Vital="no" ShortName="ABSNVR~1.DLL" Name="ABS.NVR.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.NVR.dll" />
+            <File Id="ABS.NVR.pdb" Vital="no" ShortName="ABSNVR~1.PDB" Name="ABS.NVR.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.NVR.pdb" />
+          </Component>
+          <Component Id="ABS.Onvif.Contract.dll" Guid="{E19B1063-F0B2-4316-B8E4-820D7191D4CA}" Bitness="always32">
+            <File Id="ABS.Onvif.Contract.dll" Vital="no" ShortName="ABSONV~2.DLL" Name="ABS.Onvif.Contract.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Onvif.Contract.dll" />
+            <File Id="ABS.Onvif.Contract.pdb" Vital="no" ShortName="ABSONV~2.PDB" Name="ABS.Onvif.Contract.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Onvif.Contract.pdb" />
+          </Component>
+          <Component Id="ABS.Onvif.WCF.dll" Guid="{48ED56B1-6F70-4E84-9DFC-867852864160}" Bitness="always32">
+            <File Id="ABS.Onvif.WCF.dll" Vital="no" ShortName="ABSONV~3.DLL" Name="ABS.Onvif.WCF.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Onvif.WCF.dll" />
+            <File Id="ABS.Onvif.WCF.pdb" Vital="no" ShortName="ABSONV~3.PDB" Name="ABS.Onvif.WCF.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Onvif.WCF.pdb" />
+          </Component>
+          <Component Id="Quartz.dll" Guid="{728087AE-19CC-46E9-8E12-E8850FD574DF}" Bitness="always32">
+            <File Id="Quartz.dll" Vital="no" Name="Quartz.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Quartz.dll" />
+            <File Id="Quartz.pdb" Vital="no" Name="Quartz.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Quartz.pdb" />
+          </Component>
+          <Component Id="ABS.Provider.ADAM.dll" Guid="{6FE042EE-88ED-44B9-9D87-84BA826A19CA}" Bitness="always32">
+            <File Id="ABS.Provider.ADAM.dll" Vital="no" ShortName="ABSPRO~3.DLL" Name="ABS.Provider.ADAM.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.ADAM.dll" />
+            <File Id="ABS.Provider.ADAM.pdb" Vital="no" ShortName="ABSPRO~3.PDB" Name="ABS.Provider.ADAM.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.ADAM.pdb" />
+          </Component>
+          <Component Id="ABS.Provider.MultipartStream.dll" Guid="{F8BB6395-1CA2-4D91-AEFD-FAF87B061F1D}" Bitness="always32">
+            <File Id="ABS.Provider.MultipartStream.dll" Vital="no" ShortName="ABSPRO~2.DLL" Name="ABS.Provider.MultipartStream.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.MultipartStream.dll" />
+            <File Id="ABS.Provider.MultipartStream.pdb" Vital="no" ShortName="ABSPRO~2.PDB" Name="ABS.Provider.MultipartStream.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.MultipartStream.pdb" />
+          </Component>
+          <Component Id="ABS.Provider.ONVIF.dll" Guid="{07DC492C-F082-421A-B5DC-E4A949E34102}" Bitness="always32">
+            <File Id="ABS.Provider.ONVIF.dll" Vital="no" ShortName="ABSPRO~1.DLL" Name="ABS.Provider.ONVIF.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.ONVIF.dll" />
+            <File Id="ABS.Provider.ONVIF.pdb" Vital="no" ShortName="ABSPRO~1.PDB" Name="ABS.Provider.ONVIF.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.ONVIF.pdb" />
+          </Component>
+          <Component Id="ABS.Rules.dll" Guid="{6EC4CA93-6594-4435-944F-408B7C60DBDF}" Bitness="always32">
+            <File Id="ABS.Rules.dll" Vital="no" ShortName="ABSRUL~1.DLL" Name="ABS.Rules.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Rules.dll" />
+            <File Id="ABS.Rules.pdb" Vital="no" ShortName="ABSRUL~1.PDB" Name="ABS.Rules.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Rules.pdb" />
+          </Component>
+          <Component Id="System.Net.Http.Formatting.dll" Guid="{AF83DEC8-B3BD-4BC4-B930-57CE3AA195FC}" Bitness="always32">
+            <File Id="System.Net.Http.Formatting.dll" Vital="no" ShortName="SYSTEM~1.DLL" Name="System.Net.Http.Formatting.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\System.Net.Http.Formatting.dll" />
+          </Component>
+          <Component Id="ABS.Scheduling.dll" Guid="{10A9139B-3E95-4BE7-94BB-BBBD178E953A}" Bitness="always32">
+            <File Id="ABS.Scheduling.dll" Vital="no" ShortName="ABSSCH~1.DLL" Name="ABS.Scheduling.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Scheduling.dll" />
+            <File Id="ABS.Scheduling.pdb" Vital="no" ShortName="ABSSCH~1.PDB" Name="ABS.Scheduling.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Scheduling.pdb" />
+          </Component>
+          <Component Id="ABS.Tokens.dll" Guid="{BFF733DD-9F2C-45FD-8EE4-832E0CD1A07A}" Bitness="always32">
+            <File Id="ABS.Tokens.dll" Vital="no" ShortName="ABSTOK~1.DLL" Name="ABS.Tokens.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Tokens.dll" />
+            <File Id="ABS.Tokens.pdb" Vital="no" ShortName="ABSTOK~1.PDB" Name="ABS.Tokens.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Tokens.pdb" />
+          </Component>
+          <Component Id="ABS.Utilities.dll" Guid="{D6F72DEB-6F23-4F5C-B7AD-8A5CF98BF9E2}" Bitness="always32">
+            <File Id="ABS.Utilities.dll" Vital="no" ShortName="ABSUTI~1.DLL" Name="ABS.Utilities.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Utilities.dll" />
+            <File Id="ABS.Utilities.pdb" Vital="no" ShortName="ABSUTI~1.PDB" Name="ABS.Utilities.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Utilities.pdb" />
+          </Component>
+          <Component Id="Owin.dll_1" Guid="{63F3AE91-E8F6-404B-9758-97C83720C8B0}" Bitness="always32">
+            <File Id="Owin.dll_1" Vital="no" Name="Owin.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Owin.dll" />
+          </Component>
+          <Component Id="ABS.WebApi.Converters.dll" Guid="{55A47A56-D7E8-48BC-AB2B-028B81D2DE52}" Bitness="always32">
+            <File Id="ABS.WebApi.Converters.dll" Vital="no" ShortName="ABSWEB~2.DLL" Name="ABS.WebApi.Converters.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.WebApi.Converters.dll" />
+            <File Id="ABS.WebApi.Converters.pdb" Vital="no" ShortName="ABSWEB~2.PDB" Name="ABS.WebApi.Converters.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.WebApi.Converters.pdb" />
+          </Component>
+          <Component Id="Advantech.Common.dll" Guid="{F5D9E4C9-3791-489C-8B32-A556BA3C79E3}" Bitness="always32">
+            <File Id="Advantech.Common.dll" Vital="no" ShortName="ADVANT~2.DLL" Name="Advantech.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Advantech.Common.dll" />
+          </Component>
+          <Component Id="Advantech.Adam.DLL" Guid="{0A1BAB79-8E1D-4456-860A-CAB43D1E2C66}" Bitness="always32">
+            <File Id="Advantech.Adam.DLL" Vital="no" ShortName="ADVANT~1.DLL" Name="Advantech.Adam.DLL" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Advantech.Adam.DLL" />
+          </Component>
+          <Component Id="Advantech.Protocol.dll" Guid="{1267E5CB-276F-44E5-946C-3C62B6997E58}" Bitness="always32">
+            <File Id="Advantech.Protocol.dll" Vital="no" ShortName="ADVANT~3.DLL" Name="Advantech.Protocol.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Advantech.Protocol.dll" />
+          </Component>
+          <Component Id="Common.Logging.dll_1" Guid="{8D05CF70-DB46-43DC-819A-A12C00E98BF5}" Bitness="always32">
+            <File Id="Common.Logging.dll_1" Vital="no" ShortName="COMMON~1.DLL" Name="Common.Logging.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Common.Logging.dll" />
+          </Component>
+          <Component Id="Newtonsoft.Json.dll_1" Guid="{64D166C6-E067-4368-BB7F-50F8086C7FC0}" Bitness="always32">
+            <File Id="Newtonsoft.Json.dll_1" Vital="no" ShortName="NEWTON~1.DLL" Name="Newtonsoft.Json.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Newtonsoft.Json.dll" />
+          </Component>
+          <Component Id="Ionic.Zip.xml" Guid="{592E7E19-33B4-488E-B5E7-C0D75D32D866}" Bitness="always32">
+            <File Id="Advantech.Common.xml" Vital="no" ShortName="ADVANT~2.XML" Name="Advantech.Common.xml" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Advantech.Common.xml" />
+            <File Id="ABS.Provider.MultipartStream.dat" Vital="no" ShortName="ABSPRO~2.DAT" Name="ABS.Provider.MultipartStream.data" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.MultipartStream.data" />
+            <File Id="ABS.Gateways.Providers.dll.con_1" Vital="no" ShortName="ABSGAT~2.CON" Name="ABS.Gateways.Providers.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Gateways.Providers.dll.config" />
+            <File Id="Advantech.Adam.xml" Vital="no" ShortName="ADVANT~1.XML" Name="Advantech.Adam.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Advantech.Adam.xml" />
+            <File Id="System.Web.Http.xml" Vital="no" ShortName="SYSTEM~1.XML" Name="System.Web.Http.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\System.Web.Http.xml" />
+            <File Id="Advantech.Protocol.xml" Vital="no" ShortName="ADVANT~3.XML" Name="Advantech.Protocol.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Advantech.Protocol.xml" />
+            <File Id="ABS.Gateway.NVR.dll.config_1" Vital="no" ShortName="ABSGAT~1.CON" Name="ABS.Gateway.NVR.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Gateway.NVR.dll.config" />
+            <File Id="ABS.Provider.MultipartStream.d_1" Vital="no" ShortName="ABSPRO~3.CON" Name="ABS.Provider.MultipartStream.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.MultipartStream.dll.config" />
+            <File Id="ABS.Common.Types.dll.config_1" Vital="no" ShortName="ABSCOM~4.CON" Name="ABS.Common.Types.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Common.Types.dll.config" />
+            <File Id="ABS.NVR.Types.Extensions.dll.c_1" Vital="no" ShortName="ABSNVR~3.CON" Name="ABS.NVR.Types.Extensions.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.NVR.Types.Extensions.dll.config" />
+            <File Id="README.txt" Vital="no" Name="README.txt" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\README.txt" />
+            <File Id="ABS.Provider.ADAM.XML" Vital="no" ShortName="ABSPRO~2.XML" Name="ABS.Provider.ADAM.XML" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.ADAM.XML" />
+            <File Id="ABS.WCF.Common.dll.config_1" Vital="no" ShortName="ABSWCF~1.CON" Name="ABS.WCF.Common.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.WCF.Common.dll.config" />
+            <File Id="ABS.Utilities.dll.config_1" Vital="no" ShortName="ABSUTI~1.CON" Name="ABS.Utilities.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Utilities.dll.config" />
+            <File Id="Quartz.xml" Vital="no" Name="Quartz.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Quartz.xml" />
+            <File Id="ABS.Common.Errors.dll.config_1" Vital="no" ShortName="ABSCOM~2.CON" Name="ABS.Common.Errors.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Common.Errors.dll.config" />
+            <File Id="ABS.Provider.ADAM.data" Vital="no" ShortName="ABSPRO~3.DAT" Name="ABS.Provider.ADAM.data" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.ADAM.data" />
+            <File Id="ABS.Provider.ADAM.dll.config" Vital="no" ShortName="ABSPRO~2.CON" Name="ABS.Provider.ADAM.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.ADAM.dll.config" />
+            <File Id="ABS.Provider.ONVIF.XML" Vital="no" ShortName="ABSPRO~1.XML" Name="ABS.Provider.ONVIF.XML" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.ONVIF.XML" />
+            <File Id="ABS.Provider.ONVIF.data" Vital="no" ShortName="ABSPRO~1.DAT" Name="ABS.Provider.ONVIF.data" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.ONVIF.data" />
+            <File Id="ABS.Provider.ONVIF.dll.config" Vital="no" ShortName="ABSPRO~1.CON" Name="ABS.Provider.ONVIF.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Provider.ONVIF.dll.config" />
+            <File Id="NodaTime.xml_1" Vital="no" Name="NodaTime.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\NodaTime.xml" />
+            <File Id="ABS.NVR.Types.dll.config_1" Vital="no" ShortName="ABSNVR~2.CON" Name="ABS.NVR.Types.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.NVR.Types.dll.config" />
+            <File Id="ABS.NVR.dll.config_1" Vital="no" ShortName="ABSNVR~1.CON" Name="ABS.NVR.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.NVR.dll.config" />
+            <File Id="ABS.Common.dll.config_1" Vital="no" ShortName="ABSCOM~1.CON" Name="ABS.Common.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Common.dll.config" />
+            <File Id="ABS.Common.Events.dll.config_1" Vital="no" ShortName="ABSCOM~3.CON" Name="ABS.Common.Events.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Common.Events.dll.config" />
+            <File Id="ABS.Onvif.Contract.ClientExten_2" Vital="no" ShortName="ABSONV~1.CON" Name="ABS.Onvif.Contract.ClientExtension.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Onvif.Contract.ClientExtension.dll.config" />
+            <File Id="ABS.Onvif.WCF.dll.config_1" Vital="no" ShortName="ABSONV~3.CON" Name="ABS.Onvif.WCF.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Onvif.WCF.dll.config" />
+            <File Id="ABS.Onvif.Contract.dll.config_1" Vital="no" ShortName="ABSONV~2.CON" Name="ABS.Onvif.Contract.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Onvif.Contract.dll.config" />
+            <File Id="ABS.Rules.dll.config_1" Vital="no" ShortName="ABSRUL~1.CON" Name="ABS.Rules.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Rules.dll.config" />
+            <File Id="ABS.Scheduling.dll.config_1" Vital="no" ShortName="ABSSCH~1.CON" Name="ABS.Scheduling.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Scheduling.dll.config" />
+            <File Id="ABS.Tokens.dll.config_1" Vital="no" ShortName="ABSTOK~1.CON" Name="ABS.Tokens.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\ABS.Tokens.dll.config" />
+            <File Id="log4net.xml_1" Vital="no" Name="log4net.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\log4net.xml" />
+            <File Id="Microsoft.Owin.xml_1" Vital="no" ShortName="MICROS~1.XML" Name="Microsoft.Owin.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Microsoft.Owin.xml" />
+            <File Id="Newtonsoft.Json.xml_1" Vital="no" ShortName="NEWTON~1.XML" Name="Newtonsoft.Json.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Newtonsoft.Json.xml" />
+          </Component>
+          <Component Id="Microsoft.Owin.dll_1" Guid="{90FE8853-074C-4AEF-A0D9-D43F788B9593}" Bitness="always32">
+            <File Id="Microsoft.Owin.dll_1" Vital="no" ShortName="MICROS~1.DLL" Name="Microsoft.Owin.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\Microsoft.Owin.dll" />
+          </Component>
+          <Component Id="NodaTime.dll_1" Guid="{33578250-A5ED-4AF9-8C8F-0C267280A616}" Bitness="always32">
+            <File Id="NodaTime.dll_1" Vital="no" Name="NodaTime.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\NodaTime.dll" />
+          </Component>
+          <Component Id="System.Web.Http.dll" Guid="{6B1E56D6-AAE0-4E62-B0D6-60156AE0CA3D}" Bitness="always32">
+            <File Id="System.Web.Http.dll" Vital="no" ShortName="SYSTEM~2.DLL" Name="System.Web.Http.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\System.Web.Http.dll" />
+          </Component>
+          <Component Id="log4net.dll_1" Guid="{4437CE8E-D76D-4D7C-A1E1-DE3AEC6D78EB}" Bitness="always32">
+            <File Id="log4net.dll_1" Vital="no" Name="log4net.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Providers\log4net.dll" />
+          </Component>
+        </Directory>
+        <Directory Id="SysTrayApp_Dir" ShortName="SYSTRA~1" Name="SysTrayApp">
+          <Directory Id="x86_1_Dir" Name="x86">
+            <Component Id="SQLite.Interop.dll_1" Guid="{EA169965-DFF4-431F-9E9E-9BFA99872883}" Bitness="always32">
+              <File Id="SQLite.Interop.dll_1" Vital="no" ShortName="SQLITE~1.DLL" Name="SQLite.Interop.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\x86\SQLite.Interop.dll" />
+            </Component>
+          </Directory>
+          <Directory Id="x64_1_Dir" Name="x64">
+            <Component Id="SQLite.Interop.dll" Guid="{5FC1A7E6-BC64-478D-AAA3-620241BB404A}" Bitness="always64">
+              <File Id="SQLite.Interop.dll" Vital="no" ShortName="SQLITE~1.DLL" Name="SQLite.Interop.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\x64\SQLite.Interop.dll" />
+            </Component>
+          </Directory>
+          <Component Id="ABS.Configurations.dll_1" Guid="{1F10E54A-3635-4ACB-85A6-A1953C050FBA}" Bitness="always32">
+            <File Id="ABS.Configurations.dll_1" Vital="no" ShortName="ABSCON~1.DLL" Name="ABS.Configurations.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Configurations.dll" />
+            <File Id="ABS.Configurations.pdb_1" Vital="no" ShortName="ABSCON~1.PDB" Name="ABS.Configurations.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Configurations.pdb" />
+          </Component>
+          <Component Id="ABS.Common.dll_1" Guid="{A85C1777-5A48-4140-8596-865A613AECED}" Bitness="always32">
+            <File Id="ABS.Common.dll_1" Vital="no" ShortName="ABSCOM~1.DLL" Name="ABS.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Common.dll" />
+            <File Id="ABS.Common.pdb_1" Vital="no" ShortName="ABSCOM~3.PDB" Name="ABS.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Common.pdb" />
+          </Component>
+          <Component Id="ABS.Common.Types.dll_1" Guid="{766107EB-ACC1-4B26-9567-ACF75210A090}" Bitness="always32">
+            <File Id="ABS.Common.Types.dll_1" Vital="no" ShortName="ABSCOM~4.DLL" Name="ABS.Common.Types.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Common.Types.dll" />
+            <File Id="ABS.Common.Types.pdb_1" Vital="no" ShortName="ABSCOM~4.PDB" Name="ABS.Common.Types.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Common.Types.pdb" />
+          </Component>
+          <Component Id="ABS.Cryptography.dll" Guid="{0108FCD5-BF9B-4CA0-A4AE-C483A5B2D035}" Bitness="always32">
+            <File Id="ABS.Cryptography.dll" Vital="no" ShortName="ABSCRY~1.DLL" Name="ABS.Cryptography.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Cryptography.dll" />
+            <File Id="ABS.Cryptography.pdb" Vital="no" ShortName="ABSCRY~1.PDB" Name="ABS.Cryptography.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Cryptography.pdb" />
+          </Component>
+          <Component Id="ABS.Common.Events.dll_1" Guid="{D7759561-C7F6-49B2-91D0-91BB3B1D8441}" Bitness="always32">
+            <File Id="ABS.Common.Events.dll_1" Vital="no" ShortName="ABSCOM~3.DLL" Name="ABS.Common.Events.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Common.Events.dll" />
+            <File Id="ABS.Common.Events.pdb_1" Vital="no" ShortName="ABSCOM~2.PDB" Name="ABS.Common.Events.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Common.Events.pdb" />
+          </Component>
+          <Component Id="ABS.Log.dll_1" Guid="{62A2DAC2-6871-46BB-9376-6C37EBD3DBFB}" Bitness="always32">
+            <File Id="ABS.Log.dll_1" Vital="no" ShortName="ABSLOG~1.DLL" Name="ABS.Log.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Log.dll" />
+            <File Id="ABS.Log.pdb_1" Vital="no" ShortName="ABSLOG~1.PDB" Name="ABS.Log.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Log.pdb" />
+          </Component>
+          <Component Id="ABS.Common.Errors.dll_1" Guid="{1989A4BB-6F0F-478A-B6CE-50112E97B2FF}" Bitness="always32">
+            <File Id="ABS.Common.Errors.dll_1" Vital="no" ShortName="ABSCOM~2.DLL" Name="ABS.Common.Errors.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Common.Errors.dll" />
+            <File Id="ABS.Common.Errors.pdb_1" Vital="no" ShortName="ABSCOM~1.PDB" Name="ABS.Common.Errors.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Common.Errors.pdb" />
+          </Component>
+          <Component Id="ABS.NVR.DAL.dll.config_1" Guid="{06205108-A984-42B3-8D81-77A1E7083F97}" Bitness="always32">
+            <File Id="ABS.NVR.DAL.dll.config_1" Vital="no" ShortName="ABSNVD~2.CON" Name="ABS.NVR.DAL.dll.config" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.NVR.DAL.dll.config" />
+          </Component>
+          <Component Id="ABS.Application.dll" Guid="{A61F1CA6-B4BF-4DEC-93EB-19D606B19769}" Bitness="always32">
+            <File Id="ABS.Application.dll" Vital="no" ShortName="ABSAPP~1.DLL" Name="ABS.Application.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Application.dll" />
+            <File Id="ABS.Application.pdb" Vital="no" ShortName="ABSAPP~1.PDB" Name="ABS.Application.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Application.pdb" />
+          </Component>
+          <Component Id="ABS.DAL.Common.dll" Guid="{1728E109-5C65-4D01-AD84-1B773BD4ED32}" Bitness="always32">
+            <File Id="ABS.DAL.Common.dll" Vital="no" ShortName="ABSDAL~1.DLL" Name="ABS.DAL.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.DAL.Common.dll" />
+            <File Id="ABS.DAL.Common.pdb" Vital="no" ShortName="ABSDAL~1.PDB" Name="ABS.DAL.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.DAL.Common.pdb" />
+          </Component>
+          <Component Id="ABS.NVR.Systray.exe" Guid="{98EE21B6-1EBA-4425-A18A-C599F59B19FF}" Bitness="always32">
+            <Shortcut Id="NVRUtils" Directory="ABSln_Dir" Hotkey="0" IconIndex="0" WorkingDirectory="SysTrayApp_Dir" ShortName="NVRUTI~1" Name="NVR Utils" Show="normal" Target="[#ABS.NVR.Systray.exe]" />
+            <Shortcut Id="NVRUtils_Startup" Directory="StartupFolder" Hotkey="0" IconIndex="0" WorkingDirectory="SysTrayApp_Dir" ShortName="NVRUTI~1" Name="NVR Utils" Show="normal" Target="[#ABS.NVR.Systray.exe]" />
+            <File Id="ABS.NVR.Systray.exe" Vital="no" ShortName="ABSNVS~1.EXE" Name="ABS.NVR.Systray.exe" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.NVR.Systray.exe" />
+            <File Id="ABS.NVR.Systray.pdb" Vital="no" ShortName="ABSNVR~2.PDB" Name="ABS.NVR.Systray.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.NVR.Systray.pdb" />
+          </Component>
+          <Component Id="AutoMapper.xml" Guid="{45349E0B-A652-4273-A1FE-EAD484DBBDF4}" Bitness="always32">
+            <File Id="AutoMapper.xml_1" Vital="no" ShortName="AUTOMA~1.XML" Name="AutoMapper.xml" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\AutoMapper.xml" />
+            <File Id="FluentMigrator.xml_1" Vital="no" ShortName="FLUENT~1.XML" Name="FluentMigrator.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\FluentMigrator.xml" />
+            <File Id="EntityFramework.SqlServer.xml_1" Vital="no" ShortName="ENTITY~1.XML" Name="EntityFramework.SqlServer.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\EntityFramework.SqlServer.xml" />
+            <File Id="EntityFramework.xml_1" Vital="no" ShortName="ENTITY~2.XML" Name="EntityFramework.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\EntityFramework.xml" />
+            <File Id="Logger.config_1" Vital="no" ShortName="LOGGER~1.CON" Name="Logger.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Logger.config" />
+            <File Id="Microsoft.Owin.xml_2" Vital="no" ShortName="MICROS~1.XML" Name="Microsoft.Owin.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Microsoft.Owin.xml" />
+            <File Id="Newtonsoft.Json.xml_2" Vital="no" ShortName="NEWTON~1.XML" Name="Newtonsoft.Json.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Newtonsoft.Json.xml" />
+            <File Id="NodaTime.xml_2" Vital="no" Name="NodaTime.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\NodaTime.xml" />
+            <File Id="Quartz.xml_2" Vital="no" Name="Quartz.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Quartz.xml" />
+            <File Id="Security.Cryptography.xml_1" Vital="no" ShortName="SECURI~1.XML" Name="Security.Cryptography.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Security.Cryptography.xml" />
+            <File Id="ABS.Common.dll.config_2" Vital="no" ShortName="ABSCOM~1.CON" Name="ABS.Common.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Common.dll.config" />
+            <File Id="System.Data.SQLite.xml_1" Vital="no" ShortName="SYSTEM~1.XML" Name="System.Data.SQLite.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\System.Data.SQLite.xml" />
+            <File Id="ABS.Rules.dll.config_2" Vital="no" ShortName="ABSRUL~1.CON" Name="ABS.Rules.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Rules.dll.config" />
+            <File Id="System.Web.Http.xml_2" Vital="no" ShortName="SYSTEM~3.XML" Name="System.Web.Http.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\System.Web.Http.xml" />
+            <File Id="ABS.Application.dll.config_1" Vital="no" ShortName="ABSAPP~1.CON" Name="ABS.Application.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Application.dll.config" />
+            <File Id="ABS.Common.Types.dll.config_2" Vital="no" ShortName="ABSCOM~4.CON" Name="ABS.Common.Types.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Common.Types.dll.config" />
+            <File Id="log4net.xml_2" Vital="no" Name="log4net.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\log4net.xml" />
+            <File Id="ABS.Scheduling.dll.config_2" Vital="no" ShortName="ABSSCH~1.CON" Name="ABS.Scheduling.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Scheduling.dll.config" />
+            <File Id="ABS.NVR.Types.dll.config_2" Vital="no" ShortName="ABSNVR~1.CON" Name="ABS.NVR.Types.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.NVR.Types.dll.config" />
+            <File Id="ABS.Common.Errors.dll.config_2" Vital="no" ShortName="ABSCOM~2.CON" Name="ABS.Common.Errors.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Common.Errors.dll.config" />
+            <File Id="ABS.Common.Events.dll.config_2" Vital="no" ShortName="ABSCOM~3.CON" Name="ABS.Common.Events.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Common.Events.dll.config" />
+            <File Id="ABS.Cryptography.dll.config_1" Vital="no" ShortName="ABSCRY~1.CON" Name="ABS.Cryptography.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Cryptography.dll.config" />
+            <File Id="ABS.DAL.Common.dll.config_1" Vital="no" ShortName="ABSDAL~1.CON" Name="ABS.DAL.Common.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.DAL.Common.dll.config" />
+            <File Id="ABS.Tokens.dll.config_2" Vital="no" ShortName="ABSTOK~1.CON" Name="ABS.Tokens.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Tokens.dll.config" />
+            <File Id="ABS.Utilities.dll.config_2" Vital="no" ShortName="ABSUTI~1.CON" Name="ABS.Utilities.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Utilities.dll.config" />
+          </Component>
+          <Component Id="log4net.dll_2" Guid="{C6E69CCC-EAE6-446C-91E2-8801169028CA}" Bitness="always32">
+            <File Id="log4net.dll_2" Vital="no" Name="log4net.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\log4net.dll" />
+          </Component>
+          <Component Id="Microsoft.Web.Administration.dll_1" Guid="{7F7CAC75-4DCD-4155-810F-0626EAFFC182}" Bitness="always32">
+            <File Id="Microsoft.Web.Administration.d_1" Vital="no" ShortName="MICROS~2.DLL" Name="Microsoft.Web.Administration.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Microsoft.Web.Administration.dll" />
+          </Component>
+          <Component Id="ABS.NVR.DAL.dll_1" Guid="{A19D561A-D1BB-4B4C-BB81-DCDAC3EECCFD}" Bitness="always32">
+            <File Id="ABS.NVR.DAL.dll_1" Vital="no" ShortName="ABSNVD~2.DLL" Name="ABS.NVR.DAL.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.NVR.DAL.dll" />
+            <File Id="ABS.NVR.DAL.pdb_1" Vital="no" ShortName="ABSNVR~1.PDB" Name="ABS.NVR.DAL.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.NVR.DAL.pdb" />
+          </Component>
+          <Component Id="ABS.NVR.Systray.exe.config" Guid="{4F1BF31D-C213-49A9-8083-36BD914A136B}" Bitness="always32">
+            <File Id="ABS.NVR.Systray.exe.config" Vital="no" ShortName="ABSNVS~2.CON" Name="ABS.NVR.Systray.exe.config" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.NVR.Systray.exe.config" />
+          </Component>
+          <Component Id="ABS.NVR.Types.dll_1" Guid="{62B48461-1301-4F7F-88B0-7CDCE938C0F8}" Bitness="always32">
+            <File Id="ABS.NVR.Types.dll_1" Vital="no" ShortName="ABSNVR~2.DLL" Name="ABS.NVR.Types.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.NVR.Types.dll" />
+            <File Id="ABS.NVR.Types.pdb_1" Vital="no" ShortName="ABSNVR~3.PDB" Name="ABS.NVR.Types.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.NVR.Types.pdb" />
+          </Component>
+          <Component Id="ABS.Rules.dll_1" Guid="{232B03DA-7F92-4B26-9B49-BFEB8B8C2E1E}" Bitness="always32">
+            <File Id="ABS.Rules.dll_1" Vital="no" ShortName="ABSRUL~1.DLL" Name="ABS.Rules.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Rules.dll" />
+            <File Id="ABS.Rules.pdb_1" Vital="no" ShortName="ABSRUL~1.PDB" Name="ABS.Rules.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Rules.pdb" />
+          </Component>
+          <Component Id="AutoMapper.dll_1" Guid="{24531485-9FAF-47F6-9B27-EEC753DACE16}" Bitness="always32">
+            <File Id="AutoMapper.dll_1" Vital="no" ShortName="AUTOMA~1.DLL" Name="AutoMapper.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\AutoMapper.dll" />
+          </Component>
+          <Component Id="ABS.Scheduling.dll_1" Guid="{6903B1F0-14A9-445D-B8F9-D9DC6980C0B5}" Bitness="always32">
+            <File Id="ABS.Scheduling.dll_1" Vital="no" ShortName="ABSSCH~1.DLL" Name="ABS.Scheduling.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Scheduling.dll" />
+            <File Id="ABS.Scheduling.pdb_1" Vital="no" ShortName="ABSSCH~1.PDB" Name="ABS.Scheduling.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Scheduling.pdb" />
+          </Component>
+          <Component Id="ABS.Tokens.dll_1" Guid="{BAF3D782-21B3-45E9-957F-C5C05D1DC511}" Bitness="always32">
+            <File Id="ABS.Tokens.dll_1" Vital="no" ShortName="ABSTOK~1.DLL" Name="ABS.Tokens.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Tokens.dll" />
+            <File Id="ABS.Tokens.pdb_1" Vital="no" ShortName="ABSTOK~1.PDB" Name="ABS.Tokens.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Tokens.pdb" />
+          </Component>
+          <Component Id="ABS.Utilities.dll_1" Guid="{09E7B3F6-8B1E-490C-BAC4-F6863D59DF9F}" Bitness="always32">
+            <File Id="ABS.Utilities.dll_1" Vital="no" ShortName="ABSUTI~1.DLL" Name="ABS.Utilities.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Utilities.dll" />
+            <File Id="ABS.Utilities.pdb_1" Vital="no" ShortName="ABSUTI~1.PDB" Name="ABS.Utilities.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.Utilities.pdb" />
+          </Component>
+          <Component Id="ABS.WebApi.Attributes.dll_2" Guid="{8E255611-6D8E-480D-8546-41E5D5B75567}" Bitness="always32">
+            <File Id="ABS.WebApi.Attributes.dll_2" Vital="no" ShortName="ABSWEB~2.DLL" Name="ABS.WebApi.Attributes.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.WebApi.Attributes.dll" />
+            <File Id="ABS.WebApi.Attributes.pdb_2" Vital="no" ShortName="ABSWEB~2.PDB" Name="ABS.WebApi.Attributes.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.WebApi.Attributes.pdb" />
+          </Component>
+          <Component Id="ABS.WebApi.Converters.dll_1" Guid="{A3DDD52B-3F3C-4128-9F4E-826B122BCCEF}" Bitness="always32">
+            <File Id="ABS.WebApi.Converters.dll_1" Vital="no" ShortName="ABSWEB~1.DLL" Name="ABS.WebApi.Converters.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.WebApi.Converters.dll" />
+            <File Id="ABS.WebApi.Converters.pdb_1" Vital="no" ShortName="ABSWEB~1.PDB" Name="ABS.WebApi.Converters.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.WebApi.Converters.pdb" />
+          </Component>
+          <Component Id="BouncyCastle.Crypto.dll_1" Guid="{2ABA41B4-5C8B-486E-B388-C3FF4028FBA2}" Bitness="always32">
+            <File Id="BouncyCastle.Crypto.dll_1" Vital="no" ShortName="BOUNCY~1.DLL" Name="BouncyCastle.Crypto.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\BouncyCastle.Crypto.dll" />
+            <File Id="BouncyCastle.Crypto.pdb_1" Vital="no" ShortName="BOUNCY~1.PDB" Name="BouncyCastle.Crypto.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\BouncyCastle.Crypto.pdb" />
+          </Component>
+          <Component Id="Common.Logging.dll_2" Guid="{76DBB097-53D9-4ED7-86DA-275B2B515B4B}" Bitness="always32">
+            <File Id="Common.Logging.dll_2" Vital="no" ShortName="COMMON~1.DLL" Name="Common.Logging.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Common.Logging.dll" />
+          </Component>
+          <Component Id="EntityFramework.SqlServer.dll_1" Guid="{C5998EE4-BDDE-4F7B-9EBC-FCBCC436ACFD}" Bitness="always32">
+            <File Id="EntityFramework.SqlServer.dll_1" Vital="no" ShortName="ENTITY~2.DLL" Name="EntityFramework.SqlServer.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\EntityFramework.SqlServer.dll" />
+          </Component>
+          <Component Id="EntityFramework.dll_1" Guid="{80ABD6F7-C746-48ED-85A1-700916E0C7CB}" Bitness="always32">
+            <File Id="EntityFramework.dll_1" Vital="no" ShortName="ENTITY~1.DLL" Name="EntityFramework.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\EntityFramework.dll" />
+          </Component>
+          <Component Id="FluentMigrator.Runner.dll_1" Guid="{C93DD5E0-1194-4905-849F-C5356ACC3D91}" Bitness="always32">
+            <File Id="FluentMigrator.Runner.dll_1" Vital="no" ShortName="FLUENT~2.DLL" Name="FluentMigrator.Runner.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\FluentMigrator.Runner.dll" />
+            <File Id="FluentMigrator.Runner.pdb_1" Vital="no" ShortName="FLUENT~2.PDB" Name="FluentMigrator.Runner.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\FluentMigrator.Runner.pdb" />
+          </Component>
+          <Component Id="FluentMigrator.dll_1" Guid="{07EC8A0C-F1FA-4483-B18F-BE2B0CA4AB96}" Bitness="always32">
+            <File Id="FluentMigrator.dll_1" Vital="no" ShortName="FLUENT~1.DLL" Name="FluentMigrator.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\FluentMigrator.dll" />
+            <File Id="FluentMigrator.pdb_1" Vital="no" ShortName="FLUENT~1.PDB" Name="FluentMigrator.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\FluentMigrator.pdb" />
+          </Component>
+          <Component Id="Microsoft.Owin.dll_2" Guid="{BA686836-53E8-4A22-AE46-BEF97CC5D1B9}" Bitness="always32">
+            <File Id="Microsoft.Owin.dll_2" Vital="no" ShortName="MICROS~1.DLL" Name="Microsoft.Owin.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Microsoft.Owin.dll" />
+          </Component>
+          <Component Id="Newtonsoft.Json.dll_2" Guid="{EB8BAF3E-D01A-4C4D-B401-E08F80B6E420}" Bitness="always32">
+            <File Id="Newtonsoft.Json.dll_2" Vital="no" ShortName="NEWTON~1.DLL" Name="Newtonsoft.Json.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Newtonsoft.Json.dll" />
+          </Component>
+          <Component Id="NodaTime.dll_2" Guid="{B392563F-E29E-471D-9E58-F489E6F70A76}" Bitness="always32">
+            <File Id="NodaTime.dll_2" Vital="no" Name="NodaTime.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\NodaTime.dll" />
+          </Component>
+          <Component Id="Owin.dll_2" Guid="{EAFE688B-7D15-4AC6-98F0-F257F4CB4928}" Bitness="always32">
+            <File Id="Owin.dll_2" Vital="no" Name="Owin.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Owin.dll" />
+          </Component>
+          <Component Id="Quartz.dll_2" Guid="{5E343E4B-0927-4087-B3A8-3FFC4A1629F1}" Bitness="always32">
+            <File Id="Quartz.dll_2" Vital="no" Name="Quartz.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Quartz.dll" />
+            <File Id="Quartz.pdb_2" Vital="no" Name="Quartz.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Quartz.pdb" />
+          </Component>
+          <Component Id="Security.Cryptography.dll_1" Guid="{27C886E3-7504-42E2-B8A4-B2D32FE4134C}" Bitness="always32">
+            <File Id="Security.Cryptography.dll_1" Vital="no" ShortName="SECURI~1.DLL" Name="Security.Cryptography.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Security.Cryptography.dll" />
+            <File Id="Security.Cryptography.pdb_1" Vital="no" ShortName="SECURI~1.PDB" Name="Security.Cryptography.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\Security.Cryptography.pdb" />
+          </Component>
+          <Component Id="System.Web.Http.dll_2" Guid="{2601115B-0FCB-4D15-9A47-79298F3419CE}" Bitness="always32">
+            <File Id="System.Web.Http.dll_2" Vital="no" ShortName="SYSTEM~4.DLL" Name="System.Web.Http.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\System.Web.Http.dll" />
+          </Component>
+          <Component Id="System.Data.SQLite.EF6.dll_1" Guid="{DB88033C-2180-43A9-9FC3-9549F8509843}" Bitness="always32">
+            <File Id="System.Data.SQLite.EF6.dll_1" Vital="no" ShortName="SYSTEM~2.DLL" Name="System.Data.SQLite.EF6.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\System.Data.SQLite.EF6.dll" />
+          </Component>
+          <Component Id="System.Data.SQLite.dll_1" Guid="{3AEA880E-DF62-46F3-94B9-2AAEDFB0E399}" Bitness="always32">
+            <File Id="System.Data.SQLite.dll_1" Vital="no" ShortName="SYSTEM~1.DLL" Name="System.Data.SQLite.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\System.Data.SQLite.dll" />
+          </Component>
+          <Component Id="System.Net.Http.Formatting.dll_2" Guid="{0AA8A5AD-3B56-4923-A6EB-4B3B381C0B9C}" Bitness="always32">
+            <File Id="System.Net.Http.Formatting.dll_2" Vital="no" ShortName="SYSTEM~3.DLL" Name="System.Net.Http.Formatting.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\System.Net.Http.Formatting.dll" />
+          </Component>
+        </Directory>
+        <Directory Id="ExportMedia_Dir" ShortName="EXPORT~1" Name="ExportMedia">
+          <Directory Id="x64_Dir" Name="x64">
+            <Component Id="swscale3.dll" Guid="{2E5C6AC3-3325-4DD5-99BB-C0B27D7BA2AB}" Bitness="always64">
+              <File Id="swscale3.dll" Vital="no" ShortName="SWSCAL~1.DLL" Name="swscale-3.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\swscale-3.dll" />
+            </Component>
+            <Component Id="avfilter.dll" Guid="{B0958E0D-F242-41E1-AF4F-BD3C5D200A4A}" Bitness="always64">
+              <File Id="avfilter.dll" Vital="no" Name="avfilter.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\avfilter.dll" />
+            </Component>
+            <Component Id="ExportDll.dll" Guid="{293B1CE9-32C3-4C93-A377-E2E257BA8836}" Bitness="always64">
+              <File Id="ExportDll.dll" Vital="no" ShortName="EXPORT~1.DLL" Name="ExportDll.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\ExportDll.dll" />
+            </Component>
+            <Component Id="ExportDllExitCodes.xml" Guid="{2B2A9E56-9C41-4A6B-9522-BBF0BD9FBDD3}" Bitness="always32">
+              <File Id="ExportDllExitCodes.xml" Vital="no" ShortName="EXPORT~1.XML" Name="ExportDllExitCodes.xml" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\ExportDllExitCodes.xml" />
+            </Component>
+            <Component Id="avformat56.dll" Guid="{D5DA85A0-5B7A-47FD-A764-4BFEBF066786}" Bitness="always64">
+              <File Id="avformat56.dll" Vital="no" ShortName="AVFORM~1.DLL" Name="avformat-56.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\avformat-56.dll" />
+            </Component>
+            <Component Id="avfilter5.dll" Guid="{06D9ABBD-6555-4254-8C90-BD6EBD9DF2AA}" Bitness="always64">
+              <File Id="avfilter5.dll" Vital="no" ShortName="AVFILT~1.DLL" Name="avfilter-5.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\avfilter-5.dll" />
+            </Component>
+            <Component Id="avcodec.dll" Guid="{BEA752EE-0165-44CF-AD20-9788D79420C8}" Bitness="always64">
+              <File Id="avcodec.dll" Vital="no" Name="avcodec.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\avcodec.dll" />
+            </Component>
+            <Component Id="avcodec56.dll" Guid="{CBEED447-D216-4313-9EB1-4E9DE6F65CEE}" Bitness="always64">
+              <File Id="avcodec56.dll" Vital="no" ShortName="AVCODE~1.DLL" Name="avcodec-56.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\avcodec-56.dll" />
+            </Component>
+            <Component Id="avformat.dll" Guid="{840E5195-32F0-4DAC-9678-43C112CF4A30}" Bitness="always64">
+              <File Id="avformat.dll" Vital="no" Name="avformat.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\avformat.dll" />
+            </Component>
+            <Component Id="avutil.dll" Guid="{27562766-1B9C-4249-8BC0-880F31CB94D2}" Bitness="always64">
+              <File Id="avutil.dll" Vital="no" Name="avutil.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\avutil.dll" />
+            </Component>
+            <Component Id="avutil54.dll" Guid="{AAAFA587-CF27-4BC8-B475-CD1ECB0797F2}" Bitness="always64">
+              <File Id="avutil54.dll" Vital="no" ShortName="AVUTIL~1.DLL" Name="avutil-54.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\avutil-54.dll" />
+            </Component>
+            <Component Id="ffmpeg.exe" Guid="{65A6BA2A-E307-441D-8A7D-D1A042FECF75}" Bitness="always64">
+              <File Id="ffmpeg.exe" Vital="no" Name="ffmpeg.exe" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\ffmpeg.exe" />
+            </Component>
+            <Component Id="libeay32.dll" Guid="{5C61EEF2-5123-467D-973F-A4FAB8F58E68}" Bitness="always64">
+              <File Id="libeay32.dll" Vital="no" Name="libeay32.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\libeay32.dll" />
+            </Component>
+            <Component Id="ssleay32.dll" Guid="{0B080F82-8DC5-4109-842D-CEC9205121A3}" Bitness="always64">
+              <File Id="ssleay32.dll" Vital="no" Name="ssleay32.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\ssleay32.dll" />
+            </Component>
+            <Component Id="swresample.dll" Guid="{FA7A2EF0-2DE6-4116-8A6E-263450DBBB78}" Bitness="always64">
+              <File Id="swresample.dll" Vital="no" ShortName="SWRESA~2.DLL" Name="swresample.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\swresample.dll" />
+            </Component>
+            <Component Id="swresample1.dll" Guid="{8AE05043-7C28-423B-9F3B-869D7E4A6AD6}" Bitness="always64">
+              <File Id="swresample1.dll" Vital="no" ShortName="SWRESA~1.DLL" Name="swresample-1.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\swresample-1.dll" />
+            </Component>
+            <Component Id="swscale.dll" Guid="{4B560BDC-179E-4D4E-9CC2-FAD5970AA1D8}" Bitness="always64">
+              <File Id="swscale.dll" Vital="no" Name="swscale.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x64\swscale.dll" />
+            </Component>
+          </Directory>
+          <Directory Id="x86_Dir" Name="x86">
+            <Component Id="libeay32.dll_1" Guid="{A30D5627-62F3-4E1B-B87D-DFCA4E26F2E8}" Bitness="always32">
+              <File Id="libeay32.dll_1" Vital="no" Name="libeay32.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\libeay32.dll" />
+            </Component>
+            <Component Id="avcodec.lib" Guid="{90BC50A6-9F3D-4E00-879E-BBB7D36FC780}" Bitness="always32">
+              <File Id="avcodec.lib" Vital="no" Name="avcodec.lib" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\avcodec.lib" />
+              <File Id="ExportDllExitCodes.xml_1" Vital="no" ShortName="EXPORT~1.XML" Name="ExportDllExitCodes.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\ExportDllExitCodes.xml" />
+              <File Id="swscale.lib" Vital="no" Name="swscale.lib" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\swscale.lib" />
+              <File Id="swresample.lib" Vital="no" ShortName="SWRESA~1.LIB" Name="swresample.lib" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\swresample.lib" />
+              <File Id="avfilter.lib" Vital="no" Name="avfilter.lib" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\avfilter.lib" />
+              <File Id="avformat.lib" Vital="no" Name="avformat.lib" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\avformat.lib" />
+              <File Id="avutil.lib" Vital="no" Name="avutil.lib" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\avutil.lib" />
+            </Component>
+            <Component Id="ExportDll.dll_1" Guid="{D220C0F0-82BE-4454-BC4A-E344A8E116E5}" Bitness="always32">
+              <File Id="ExportDll.dll_1" Vital="no" ShortName="EXPORT~1.DLL" Name="ExportDll.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\ExportDll.dll" />
+            </Component>
+            <Component Id="swresample1.dll_1" Guid="{67041087-C90C-4666-8601-46F97555F546}" Bitness="always32">
+              <File Id="swresample1.dll_1" Vital="no" ShortName="SWRESA~1.DLL" Name="swresample-1.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\swresample-1.dll" />
+            </Component>
+            <Component Id="avcodec56.dll_1" Guid="{094DF1CD-4816-4A3E-B0F6-0A893412DC07}" Bitness="always32">
+              <File Id="avcodec56.dll_1" Vital="no" ShortName="AVCODE~1.DLL" Name="avcodec-56.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\avcodec-56.dll" />
+            </Component>
+            <Component Id="avfilter5.dll_1" Guid="{6FEF96F5-29AE-46D9-A7F3-5BEC6A580A23}" Bitness="always32">
+              <File Id="avfilter5.dll_1" Vital="no" ShortName="AVFILT~1.DLL" Name="avfilter-5.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\avfilter-5.dll" />
+            </Component>
+            <Component Id="avformat56.dll_1" Guid="{814246C5-0FA5-4F45-AF93-54D1C7B2DB5D}" Bitness="always32">
+              <File Id="avformat56.dll_1" Vital="no" ShortName="AVFORM~1.DLL" Name="avformat-56.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\avformat-56.dll" />
+            </Component>
+            <Component Id="avutil54.dll_1" Guid="{391DBBAF-413C-4C78-8157-60C82CD5C407}" Bitness="always32">
+              <File Id="avutil54.dll_1" Vital="no" ShortName="AVUTIL~1.DLL" Name="avutil-54.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\avutil-54.dll" />
+            </Component>
+            <Component Id="ssleay32.dll_1" Guid="{465043F9-559D-4825-8CC5-05D3B8CBA8D2}" Bitness="always32">
+              <File Id="ssleay32.dll_1" Vital="no" Name="ssleay32.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\ssleay32.dll" />
+            </Component>
+            <Component Id="swscale3.dll_1" Guid="{2AACAE79-97EB-4AC8-A3A9-F8DE3CBFFDF0}" Bitness="always32">
+              <File Id="swscale3.dll_1" Vital="no" ShortName="SWSCAL~1.DLL" Name="swscale-3.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\x86\swscale-3.dll" />
+            </Component>
+          </Directory>
+          <Component Id="ExportExample.json" Guid="{97A59594-5051-46EA-A153-83EDBA83A0CF}" Bitness="always32">
+            <File Id="ExportExample.json" Vital="no" ShortName="EXPORT~1.JSO" Name="ExportExample.json" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\ExportExample.json" />
+          </Component>
+          <Component Id="PFSDK64.dll" Guid="{A7C7076B-ABFB-4A81-8EE5-90560524D648}" Bitness="always64">
+            <File Id="PFSDK64.dll" Vital="no" Name="PFSDK64.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ExportMedia\PFSDK64.dll" />
+          </Component>
+        </Directory>
+        <Directory Id="x86_2_Dir" Name="x86">
+          <Component Id="SQLite.Interop.dll_3" Guid="{4DD05607-BF6A-472D-90BB-70F311A8BB9F}" Bitness="always32">
+            <File Id="SQLite.Interop.dll_3" Vital="no" ShortName="SQLITE~1.DLL" Name="SQLite.Interop.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\x86\SQLite.Interop.dll" />
+          </Component>
+        </Directory>
+        <Directory Id="TechnicalTable_Dir" ShortName="TECHNI~1" Name="TechnicalTable">
+          <Component Id="VendorsTechnicalTable.xml" Guid="{CF3250F0-F804-4B97-8EE1-397681BE0EAC}" Bitness="always32">
+            <File Id="VendorsTechnicalTable.xml" Vital="no" ShortName="VENDOR~1.XML" Name="VendorsTechnicalTable.xml" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\TechnicalTable\VendorsTechnicalTable.xml" />
+          </Component>
+        </Directory>
+        <Directory Id="help_Dir" Name="help">
+          <Directory Id="images_Dir" Name="images">
+            <Component Id="AuthorizationNotRequired.png" Guid="{481CF3F3-C979-4D0D-AFF4-82716FE2D161}" Bitness="always32">
+              <File Id="AuthorizationNotRequired.png" Vital="no" ShortName="AUTHOR~1.PNG" Name="AuthorizationNotRequired.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Help\Images\AuthorizationNotRequired.png" />
+              <File Id="Warn.png" Vital="no" Name="Warn.png" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Help\Images\Warn.png" />
+              <File Id="FormDataAuthorization.png" Vital="no" ShortName="FORMDA~1.PNG" Name="FormDataAuthorization.png" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Help\Images\FormDataAuthorization.png" />
+              <File Id="QueryStringAuthorization.png" Vital="no" ShortName="QUERYS~1.PNG" Name="QueryStringAuthorization.png" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Help\Images\QueryStringAuthorization.png" />
+              <File Id="TrashRed.png" Vital="no" Name="TrashRed.png" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Help\Images\TrashRed.png" />
+            </Component>
+          </Directory>
+        </Directory>
+        <Component Id="ABS.NVR.Host.exe" Guid="{95294E0C-8DBC-4057-8B87-EB9E09952C74}" Bitness="always32">
+          <ServiceControl Id="ABSNVR" Name="ABS NVR" Start="install" Remove="uninstall" Wait="no" />
+          <ServiceInstall Id="ABSNVR" Name="ABS NVR" DisplayName="ABS NVR" Description="ABSln NVR program" Type="ownProcess" Start="auto" ErrorControl="ignore">
+            <ServiceDependency Id="Winmgmt" />
+            <util:ServiceConfig FirstFailureActionType="restart" SecondFailureActionType="restart" ThirdFailureActionType="restart" ResetPeriodInDays="1" RestartServiceDelayInSeconds="0" />
+          </ServiceInstall>
+          <File Id="ABS.NVR.Host.exe" Vital="no" ShortName="ABSNVH~1.EXE" Name="ABS.NVR.Host.exe" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Host.exe" />
+          <File Id="ABS.NVR.Host.pdb" Vital="no" ShortName="ABSNVR~4.PDB" Name="ABS.NVR.Host.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Host.pdb" />
+          <fw:FirewallException Id="ABSHTTP" Name="ABS NVR HTTP" Port="80" Protocol="tcp" Scope="any" Profile="all" />
+          <fw:FirewallException Id="ABSNVR" Name="ABS NVR" Scope="any" Profile="all" Program="[#ABS.NVR.Host.exe]" />
+          <fw:FirewallException Id="ABSNVRHTTPS" Name="ABS NVR HTTPS" Port="443" Protocol="tcp" Scope="any" Profile="all" />
+        </Component>
+        <Component Id="ABS.Cryptography.dll_1" Guid="{CD909A46-6A27-48BC-824C-7931EFA4BAA5}" Bitness="always32">
+          <File Id="ABS.Cryptography.dll_1" Vital="no" ShortName="ABSCRY~1.DLL" Name="ABS.Cryptography.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Cryptography.dll" />
+          <File Id="ABS.Cryptography.pdb_1" Vital="no" ShortName="ABSCRY~1.PDB" Name="ABS.Cryptography.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Cryptography.pdb" />
+        </Component>
+        <Component Id="ABS.Configurations.dll_2" Guid="{CB7428B6-7FCC-477C-9B4E-7000ACACCAB8}" Bitness="always32">
+          <File Id="ABS.Configurations.dll_2" Vital="no" ShortName="ABSCON~1.DLL" Name="ABS.Configurations.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Configurations.dll" />
+          <File Id="ABS.Configurations.pdb_2" Vital="no" ShortName="ABSCON~1.PDB" Name="ABS.Configurations.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Configurations.pdb" />
+        </Component>
+        <Component Id="ABS.ExternalDllsWrap.dll" Guid="{50701C2C-392D-4E83-AA64-DD3DD63CB060}" Bitness="always32">
+          <File Id="ABS.ExternalDllsWrap.dll" Vital="no" ShortName="ABSEXT~1.DLL" Name="ABS.ExternalDllsWrap.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.ExternalDllsWrap.dll" />
+          <File Id="ABS.ExternalDllsWrap.pdb" Vital="no" ShortName="ABSEXT~1.PDB" Name="ABS.ExternalDllsWrap.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.ExternalDllsWrap.pdb" />
+        </Component>
+        <Component Id="Microsoft.Owin.Hosting.dll" Guid="{90744E5C-2653-447D-AE7F-A2F183F798F9}" Bitness="always32">
+          <File Id="Microsoft.Owin.Hosting.dll" Vital="no" ShortName="MICROS~5.DLL" Name="Microsoft.Owin.Hosting.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Microsoft.Owin.Hosting.dll" />
+        </Component>
+        <Component Id="ABS.DeviceIO.Service.dll" Guid="{E9FB17B8-5A61-4899-96DA-BCBB5CDFF1C2}" Bitness="always32">
+          <File Id="ABS.DeviceIO.Service.dll" Vital="no" ShortName="ABSDEV~2.DLL" Name="ABS.DeviceIO.Service.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.DeviceIO.Service.dll" />
+          <File Id="ABS.DeviceIO.Service.pdb" Vital="no" ShortName="ABSDEV~2.PDB" Name="ABS.DeviceIO.Service.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.DeviceIO.Service.pdb" />
+        </Component>
+        <Component Id="ABS.Common.dll_2" Guid="{E5D1A113-F6CF-42BE-AC7B-32F8CAF23A13}" Bitness="always32">
+          <File Id="ABS.Common.dll_2" Vital="no" ShortName="ABSCOM~1.DLL" Name="ABS.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.dll" />
+          <File Id="ABS.Common.pdb_2" Vital="no" ShortName="ABSCOM~3.PDB" Name="ABS.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.pdb" />
+        </Component>
+        <Component Id="ABS.Device.Service.dll" Guid="{845C63FF-678D-4A94-8381-F556CEFBC31F}" Bitness="always32">
+          <File Id="ABS.Device.Service.dll" Vital="no" ShortName="ABSDEV~1.DLL" Name="ABS.Device.Service.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Device.Service.dll" />
+          <File Id="ABS.Device.Service.pdb" Vital="no" ShortName="ABSDEV~1.PDB" Name="ABS.Device.Service.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Device.Service.pdb" />
+        </Component>
+        <Component Id="ABS.Common.Win32.dll" Guid="{0ACCD015-22D6-49AF-B57A-FCBE19630EB6}" Bitness="always32">
+          <File Id="ABS.Common.Win32.dll" Vital="no" ShortName="ABSCOM~6.DLL" Name="ABS.Common.Win32.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Win32.dll" />
+          <File Id="ABS.Common.Win32.pdb" Vital="no" ShortName="ABSCOM~6.PDB" Name="ABS.Common.Win32.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Win32.pdb" />
+        </Component>
+        <Component Id="ABS.Common.Types.dll_2" Guid="{0F5C4E40-13CE-44A9-A8E4-B3B21874D528}" Bitness="always32">
+          <File Id="ABS.Common.Types.dll_2" Vital="no" ShortName="ABSCOM~4.DLL" Name="ABS.Common.Types.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Types.dll" />
+          <File Id="ABS.Common.Types.pdb_2" Vital="no" ShortName="ABSCOM~5.PDB" Name="ABS.Common.Types.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Types.pdb" />
+        </Component>
+        <Component Id="ABS.NVR.Types.Extensions.dll_1" Guid="{F497FAFE-3182-4D7C-A1B6-36542654315F}" Bitness="always32">
+          <File Id="ABS.NVR.Types.Extensions.dll_1" Vital="no" ShortName="ABSNVR~7.DLL" Name="ABS.NVR.Types.Extensions.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Types.Extensions.dll" />
+          <File Id="ABS.NVR.Types.Extensions.pdb_1" Vital="no" ShortName="ABSNVR~7.PDB" Name="ABS.NVR.Types.Extensions.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Types.Extensions.pdb" />
+        </Component>
+        <Component Id="Microsoft.Owin.Cors.dll" Guid="{FDCF540D-EB83-46E7-A70D-E324384AC312}" Bitness="always32">
+          <File Id="Microsoft.Owin.Cors.dll" Vital="no" ShortName="MICROS~2.DLL" Name="Microsoft.Owin.Cors.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Microsoft.Owin.Cors.dll" />
+        </Component>
+        <Component Id="ABS.Common.Events.dll_2" Guid="{5C18E613-0997-45EE-9217-FB0F20648137}" Bitness="always32">
+          <File Id="ABS.Common.Events.dll_2" Vital="no" ShortName="ABSCOM~3.DLL" Name="ABS.Common.Events.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Events.dll" />
+          <File Id="ABS.Common.Events.pdb_2" Vital="no" ShortName="ABSCOM~2.PDB" Name="ABS.Common.Events.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Events.pdb" />
+        </Component>
+        <Component Id="ABS.Event.Manager.dll" Guid="{A5598888-46E1-4621-A506-A54BCED3EA74}" Bitness="always32">
+          <File Id="ABS.Event.Manager.dll" Vital="no" ShortName="ABSEVE~1.DLL" Name="ABS.Event.Manager.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Event.Manager.dll" />
+          <File Id="ABS.Event.Manager.pdb" Vital="no" ShortName="ABSEVE~1.PDB" Name="ABS.Event.Manager.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Event.Manager.pdb" />
+        </Component>
+        <Component Id="ABS.Log.dll_2" Guid="{692941FF-9579-4126-869C-6BF8D7A46D25}" Bitness="always32">
+          <File Id="ABS.Log.dll_2" Vital="no" ShortName="ABSLOG~1.DLL" Name="ABS.Log.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Log.dll" />
+          <File Id="ABS.Log.pdb_2" Vital="no" ShortName="ABSLOG~1.PDB" Name="ABS.Log.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Log.pdb" />
+        </Component>
+        <Component Id="ABS.Streaming.Manager.dll" Guid="{C9FBEB5F-0C8F-4181-80F3-7660A17C1229}" Bitness="always32">
+          <File Id="ABS.Streaming.Manager.dll" Vital="no" ShortName="ABSSTR~1.DLL" Name="ABS.Streaming.Manager.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Streaming.Manager.dll" />
+          <File Id="ABS.Streaming.Manager.pdb" Vital="no" ShortName="ABSSTR~1.PDB" Name="ABS.Streaming.Manager.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Streaming.Manager.pdb" />
+        </Component>
+        <Component Id="ABS.NVR.Common.dll" Guid="{E95EF020-F935-4DA6-A36E-DFC2500A0A01}" Bitness="always32">
+          <File Id="ABS.NVR.Common.dll" Vital="no" ShortName="ABSNVR~1.DLL" Name="ABS.NVR.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Common.dll" />
+          <File Id="ABS.NVR.Common.pdb" Vital="no" ShortName="ABSNVR~1.PDB" Name="ABS.NVR.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Common.pdb" />
+        </Component>
+        <Component Id="Quartz.dll_1" Guid="{E7BCB43E-5ADC-4401-98E1-B38469607A54}" Bitness="always32">
+          <File Id="Quartz.dll_1" Vital="no" Name="Quartz.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Quartz.dll" />
+          <File Id="Quartz.pdb_1" Vital="no" Name="Quartz.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Quartz.pdb" />
+        </Component>
+        <Component Id="System.Web.Http.Owin.dll" Guid="{5C409408-63E0-4482-9B56-98116D895D00}" Bitness="always32">
+          <File Id="System.Web.Http.Owin.dll" Vital="no" ShortName="SYSTE~10.DLL" Name="System.Web.Http.Owin.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Web.Http.Owin.dll" />
+        </Component>
+        <Component Id="ABS.Common.Errors.dll_2" Guid="{06FD872E-34E7-41A3-B14D-806DA0864EA6}" Bitness="always32">
+          <File Id="ABS.Common.Errors.dll_2" Vital="no" ShortName="ABSCOM~2.DLL" Name="ABS.Common.Errors.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Errors.dll" />
+          <File Id="ABS.Common.Errors.pdb_2" Vital="no" ShortName="ABSCOM~1.PDB" Name="ABS.Common.Errors.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Errors.pdb" />
+        </Component>
+        <Component Id="ABS.NVR.DAL.dll" Guid="{3C5F241F-AB66-4528-99EC-3D93F98E2F7E}" Bitness="always32">
+          <File Id="ABS.NVR.DAL.dll" Vital="no" ShortName="ABSNVD~1.DLL" Name="ABS.NVR.DAL.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.DAL.dll" />
+          <File Id="ABS.NVR.DAL.pdb" Vital="no" ShortName="ABSNVR~3.PDB" Name="ABS.NVR.DAL.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.DAL.pdb" />
+        </Component>
+        <Component Id="ABS.ClusterAgent.Notifications.dll" Guid="{8F882D22-C3BC-4631-BA86-2F478C4B25DF}" Bitness="always32">
+          <File Id="ABS.ClusterAgent.Notifications.d" Vital="no" ShortName="ABSCLU~2.DLL" Name="ABS.ClusterAgent.Notifications.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.ClusterAgent.Notifications.dll" />
+          <File Id="ABS.ClusterAgent.Notifications.p" Vital="no" ShortName="ABSCLU~2.PDB" Name="ABS.ClusterAgent.Notifications.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.ClusterAgent.Notifications.pdb" />
+        </Component>
+        <Component Id="ABS.ClusterAgent.NVR.dll" Guid="{DE79557B-DEF5-4AA4-B44C-042F6E44498E}" Bitness="always32">
+          <File Id="ABS.ClusterAgent.NVR.dll" Vital="no" ShortName="ABSCLU~3.DLL" Name="ABS.ClusterAgent.NVR.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.ClusterAgent.NVR.dll" />
+          <File Id="ABS.ClusterAgent.NVR.pdb" Vital="no" ShortName="ABSCLU~3.PDB" Name="ABS.ClusterAgent.NVR.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.ClusterAgent.NVR.pdb" />
+        </Component>
+        <Component Id="ABS.Media.Service.dll" Guid="{9D53AE90-B8ED-4F9D-A86B-1478179BD7EF}" Bitness="always32">
+          <File Id="ABS.Media.Service.dll" Vital="no" ShortName="ABSMED~1.DLL" Name="ABS.Media.Service.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Media.Service.dll" />
+          <File Id="ABS.Media.Service.pdb" Vital="no" ShortName="ABSMED~1.PDB" Name="ABS.Media.Service.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Media.Service.pdb" />
+        </Component>
+        <Component Id="Newtonsoft.Json.dll" Guid="{1B439731-B996-4EF1-A606-B86DB1B4E1F7}" Bitness="always32">
+          <File Id="Newtonsoft.Json.dll" Vital="no" ShortName="NEWTON~1.DLL" Name="Newtonsoft.Json.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Newtonsoft.Json.dll" />
+        </Component>
+        <Component Id="ABS.Application.dll_1" Guid="{CDC8A699-B1E4-4913-B7B1-36B2C1460A22}" Bitness="always32">
+          <File Id="ABS.Application.dll_1" Vital="no" ShortName="ABSAPP~1.DLL" Name="ABS.Application.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Application.dll" />
+          <File Id="ABS.Application.pdb_1" Vital="no" ShortName="ABSAPP~1.PDB" Name="ABS.Application.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Application.pdb" />
+        </Component>
+        <Component Id="ABS.DAL.Common.dll_1" Guid="{E2A02815-ACD9-475B-AACB-9285897D146C}" Bitness="always32">
+          <File Id="ABS.DAL.Common.dll_1" Vital="no" ShortName="ABSDAL~1.DLL" Name="ABS.DAL.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.DAL.Common.dll" />
+          <File Id="ABS.DAL.Common.pdb_1" Vital="no" ShortName="ABSDAL~1.PDB" Name="ABS.DAL.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.DAL.Common.pdb" />
+        </Component>
+        <Component Id="ABS.Analytics.Service.dll" Guid="{3BEA7B54-88EE-41CE-87E1-01153DBC136D}" Bitness="always32">
+          <File Id="ABS.Analytics.Service.dll" Vital="no" ShortName="ABSANA~1.DLL" Name="ABS.Analytics.Service.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Analytics.Service.dll" />
+          <File Id="ABS.Analytics.Service.pdb" Vital="no" ShortName="ABSANA~1.PDB" Name="ABS.Analytics.Service.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Analytics.Service.pdb" />
+        </Component>
+        <Component Id="ABS.ClusterAgent.Host.dll" Guid="{5908925D-F36A-41A9-8061-A59C77F6C44A}" Bitness="always32">
+          <File Id="ABS.ClusterAgent.Host.dll" Vital="no" ShortName="ABSCLU~1.DLL" Name="ABS.ClusterAgent.Host.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.ClusterAgent.Host.dll" />
+          <File Id="ABS.ClusterAgent.Host.pdb" Vital="no" ShortName="ABSCLU~1.PDB" Name="ABS.ClusterAgent.Host.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.ClusterAgent.Host.pdb" />
+        </Component>
+        <Component Id="ABS.Common.Notifications.dll" Guid="{4163862C-B0C4-4DA2-9096-936676789ACA}" Bitness="always32">
+          <File Id="ABS.Common.Notifications.dll" Vital="no" ShortName="ABSCOM~7.DLL" Name="ABS.Common.Notifications.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Notifications.dll" />
+          <File Id="ABS.Common.Notifications.pdb" Vital="no" ShortName="ABSCOM~7.PDB" Name="ABS.Common.Notifications.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Notifications.pdb" />
+        </Component>
+        <Component Id="ABS.Dashboard.Sampling.dll" Guid="{8949A5EE-05EB-44A4-A2C5-C0C33F45DE61}" Bitness="always32">
+          <File Id="ABS.Dashboard.Sampling.dll" Vital="no" ShortName="ABSDAS~1.DLL" Name="ABS.Dashboard.Sampling.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Dashboard.Sampling.dll" />
+          <File Id="ABS.Dashboard.Sampling.pdb" Vital="no" ShortName="ABSDAS~1.PDB" Name="ABS.Dashboard.Sampling.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Dashboard.Sampling.pdb" />
+        </Component>
+        <Component Id="ABS.Imaging.Service.dll" Guid="{D0F6BB05-AF89-4E4A-A8EE-DF339F37024F}" Bitness="always32">
+          <File Id="ABS.Imaging.Service.dll" Vital="no" ShortName="ABSIMA~1.DLL" Name="ABS.Imaging.Service.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Imaging.Service.dll" />
+          <File Id="ABS.Imaging.Service.pdb" Vital="no" ShortName="ABSIMA~1.PDB" Name="ABS.Imaging.Service.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Imaging.Service.pdb" />
+        </Component>
+        <Component Id="ABS.Event.Service.dll" Guid="{590FF41B-DD20-42D3-A4A9-9A4FAD3FCD6F}" Bitness="always32">
+          <File Id="ABS.Event.Service.dll" Vital="no" ShortName="ABSEVE~2.DLL" Name="ABS.Event.Service.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Event.Service.dll" />
+          <File Id="ABS.Event.Service.pdb" Vital="no" ShortName="ABSEVE~2.PDB" Name="ABS.Event.Service.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Event.Service.pdb" />
+        </Component>
+        <Component Id="ABS.Exec.exe" Guid="{0E43E29E-74E3-4AEA-962D-EA385E0C2C54}" Bitness="always32">
+          <File Id="ABS.Exec.exe" Vital="no" ShortName="ABSEXE~1.EXE" Name="ABS.Exec.exe" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Exec.exe" />
+          <File Id="ABS.Exec.pdb" Vital="no" ShortName="ABSEXE~1.PDB" Name="ABS.Exec.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Exec.pdb" />
+        </Component>
+        <Component Id="Owin.WebSocket.dll" Guid="{4890127D-1F82-40B3-852D-B81A7F28FF35}" Bitness="always32">
+          <File Id="Owin.WebSocket.dll" Vital="no" ShortName="OWINWE~1.DLL" Name="Owin.WebSocket.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Owin.WebSocket.dll" />
+        </Component>
+        <Component Id="ABS.NVR.Rules.Common.dll" Guid="{6F88E244-B68E-4874-A30B-BA5EDB95B9BB}" Bitness="always32">
+          <File Id="ABS.NVR.Rules.Common.dll" Vital="no" ShortName="ABSNVR~5.DLL" Name="ABS.NVR.Rules.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Rules.Common.dll" />
+          <File Id="ABS.NVR.Rules.Common.pdb" Vital="no" ShortName="ABSNVR~6.PDB" Name="ABS.NVR.Rules.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Rules.Common.pdb" />
+        </Component>
+        <Component Id="ABS.Gateway.NVR.dll_1" Guid="{CE44AFF8-84B6-4475-88E8-800752CCF8DA}" Bitness="always32">
+          <File Id="ABS.Gateway.NVR.dll_1" Vital="no" ShortName="ABSGAT~1.DLL" Name="ABS.Gateway.NVR.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Gateway.NVR.dll" />
+          <File Id="ABS.Gateway.NVR.pdb_1" Vital="no" ShortName="ABSGAT~1.PDB" Name="ABS.Gateway.NVR.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Gateway.NVR.pdb" />
+        </Component>
+        <Component Id="ABS.Gateway.Services.dll" Guid="{C8F58832-5B9A-45D4-A6AF-72503DFE466D}" Bitness="always32">
+          <File Id="ABS.Gateway.Services.dll" Vital="no" ShortName="ABSGAT~2.DLL" Name="ABS.Gateway.Services.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Gateway.Services.dll" />
+          <File Id="ABS.Gateway.Services.pdb" Vital="no" ShortName="ABSGAT~2.PDB" Name="ABS.Gateway.Services.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Gateway.Services.pdb" />
+        </Component>
+        <Component Id="ABS.Gateways.Providers.dll_1" Guid="{B240160A-7D6E-4787-A033-A4710FA97CBC}" Bitness="always32">
+          <File Id="ABS.Gateways.Providers.dll_1" Vital="no" ShortName="ABSGAT~3.DLL" Name="ABS.Gateways.Providers.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Gateways.Providers.dll" />
+          <File Id="ABS.Gateways.Providers.pdb_1" Vital="no" ShortName="ABSGAT~3.PDB" Name="ABS.Gateways.Providers.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Gateways.Providers.pdb" />
+        </Component>
+        <Component Id="ABS.NVR.Configurations.dll" Guid="{692CC3A6-1DC2-4E9D-A8F6-E394C2425992}" Bitness="always32">
+          <File Id="ABS.NVR.Configurations.dll" Vital="no" ShortName="ABSNVR~2.DLL" Name="ABS.NVR.Configurations.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Configurations.dll" />
+          <File Id="ABS.NVR.Configurations.pdb" Vital="no" ShortName="ABSNVR~2.PDB" Name="ABS.NVR.Configurations.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Configurations.pdb" />
+        </Component>
+        <Component Id="ABS.NVR.DAL.dll.config" Guid="{49BD668D-B037-4C50-BB78-40610349523A}" Bitness="always32">
+          <File Id="ABS.NVR.DAL.dll.config" Vital="no" ShortName="ABSNVD~1.CON" Name="ABS.NVR.DAL.dll.config" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.DAL.dll.config" />
+        </Component>
+        <Component Id="ABS.NVR.Host.exe.config" Guid="{6583FEA3-5503-43C3-9992-EDB604B9113B}" Bitness="always32">
+          <File Id="ABS.NVR.Host.exe.config" Vital="no" ShortName="ABSNVH~2.CON" Name="ABS.NVR.Host.exe.config" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Host.exe.config" />
+        </Component>
+        <Component Id="ABS.Setup.Package.dll" Guid="{449A87CA-49D3-42BD-A6DB-C3FAB2731F28}" Bitness="always32">
+          <File Id="ABS.Setup.Package.dll" Vital="no" ShortName="ABSSET~1.DLL" Name="ABS.Setup.Package.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Setup.Package.dll" />
+          <File Id="ABS.Setup.Package.pdb" Vital="no" ShortName="ABSSET~1.PDB" Name="ABS.Setup.Package.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Setup.Package.pdb" />
+        </Component>
+        <Component Id="Owin.dll" Guid="{6C9FAE55-905B-4625-968E-9D3493426F22}" Bitness="always32">
+          <File Id="Owin.dll" Vital="no" Name="Owin.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Owin.dll" />
+        </Component>
+        <Component Id="ABS.NVR.Types.dll_2" Guid="{0EF45F90-E696-419B-B8A6-3395FC6CD239}" Bitness="always32">
+          <File Id="ABS.NVR.Types.dll_2" Vital="no" ShortName="ABSNVR~6.DLL" Name="ABS.NVR.Types.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Types.dll" />
+          <File Id="ABS.NVR.Types.pdb_2" Vital="no" ShortName="ABSNVR~8.PDB" Name="ABS.NVR.Types.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Types.pdb" />
+        </Component>
+        <Component Id="ABS.NVR.WebAPI.dll" Guid="{44C11650-DA83-4F44-AD7C-3BFDC6909DE5}" Bitness="always32">
+          <File Id="ABS.NVR.WebAPI.dll" Vital="no" ShortName="ABSNVR~3.DLL" Name="ABS.NVR.WebAPI.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.WebAPI.dll" />
+          <File Id="ABS.NVR.WebAPI.pdb" Vital="no" ShortName="ABSNVR~9.PDB" Name="ABS.NVR.WebAPI.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.WebAPI.pdb" />
+        </Component>
+        <Component Id="ABS.NVR.dll_1" Guid="{6A1C5C28-801E-4A0F-AF08-57CA2175F200}" Bitness="always32">
+          <File Id="ABS.NVR.dll_1" Vital="no" ShortName="ABSNVR~4.DLL" Name="ABS.NVR.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.dll" />
+          <File Id="ABS.NVR.pdb_1" Vital="no" ShortName="ABSNVR~5.PDB" Name="ABS.NVR.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.pdb" />
+        </Component>
+        <Component Id="ABS.Onvif.Contract.dll_1" Guid="{1582C549-ACFE-4DE9-8276-829D2CAE0A89}" Bitness="always32">
+          <File Id="ABS.Onvif.Contract.dll_1" Vital="no" ShortName="ABSONV~1.DLL" Name="ABS.Onvif.Contract.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Onvif.Contract.dll" />
+          <File Id="ABS.Onvif.Contract.pdb_1" Vital="no" ShortName="ABSONV~1.PDB" Name="ABS.Onvif.Contract.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Onvif.Contract.pdb" />
+        </Component>
+        <Component Id="ABS.Onvif.WCF.dll_1" Guid="{8F47701B-5463-4CB8-A036-E989F5DF2800}" Bitness="always32">
+          <File Id="ABS.Onvif.WCF.dll_1" Vital="no" ShortName="ABSONV~2.DLL" Name="ABS.Onvif.WCF.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Onvif.WCF.dll" />
+          <File Id="ABS.Onvif.WCF.pdb_1" Vital="no" ShortName="ABSONV~2.PDB" Name="ABS.Onvif.WCF.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Onvif.WCF.pdb" />
+        </Component>
+        <Component Id="ABS.PTZ.Service.dll" Guid="{97E164D2-5163-44A3-98E4-0DF133CBBA07}" Bitness="always32">
+          <File Id="ABS.PTZ.Service.dll" Vital="no" ShortName="ABSPTZ~1.DLL" Name="ABS.PTZ.Service.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.PTZ.Service.dll" />
+          <File Id="ABS.PTZ.Service.pdb" Vital="no" ShortName="ABSPTZ~1.PDB" Name="ABS.PTZ.Service.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.PTZ.Service.pdb" />
+        </Component>
+        <Component Id="ABS.Playback.Common.dll" Guid="{CC6F09A3-BF8F-4791-B14F-765B35E4102C}" Bitness="always32">
+          <File Id="ABS.Playback.Common.dll" Vital="no" ShortName="ABSPLA~1.DLL" Name="ABS.Playback.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Playback.Common.dll" />
+          <File Id="ABS.Playback.Common.pdb" Vital="no" ShortName="ABSPLA~1.PDB" Name="ABS.Playback.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Playback.Common.pdb" />
+        </Component>
+        <Component Id="ABS.Playback.Manager.dll" Guid="{9BCA707E-C655-4718-963F-4DA6D96D215D}" Bitness="always32">
+          <File Id="ABS.Playback.Manager.dll" Vital="no" ShortName="ABSPLA~2.DLL" Name="ABS.Playback.Manager.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Playback.Manager.dll" />
+          <File Id="ABS.Playback.Manager.pdb" Vital="no" ShortName="ABSPLA~2.PDB" Name="ABS.Playback.Manager.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Playback.Manager.pdb" />
+        </Component>
+        <Component Id="ABS.Playback.Search.dll" Guid="{BB242DBF-CFB1-43F2-A807-E8370C7FB4B8}" Bitness="always32">
+          <File Id="ABS.Playback.Search.dll" Vital="no" ShortName="ABSPLA~3.DLL" Name="ABS.Playback.Search.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Playback.Search.dll" />
+          <File Id="ABS.Playback.Search.pdb" Vital="no" ShortName="ABSPLA~3.PDB" Name="ABS.Playback.Search.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Playback.Search.pdb" />
+        </Component>
+        <Component Id="ABS.Playback.Service.dll" Guid="{D2FB68D5-8934-4FA0-BC69-4AF5CA82EEE0}" Bitness="always32">
+          <File Id="ABS.Playback.Service.dll" Vital="no" ShortName="ABSPLA~4.DLL" Name="ABS.Playback.Service.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Playback.Service.dll" />
+          <File Id="ABS.Playback.Service.pdb" Vital="no" ShortName="ABSPLA~4.PDB" Name="ABS.Playback.Service.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Playback.Service.pdb" />
+        </Component>
+        <Component Id="ABS.PlayerServices.exe" Guid="{C1FCBF5C-3A51-4142-A894-66EE2B109AB3}" Bitness="always32">
+          <File Id="ABS.PlayerServices.exe" Vital="no" ShortName="ABSPLA~1.EXE" Name="ABS.PlayerServices.exe" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.PlayerServices.exe" />
+          <File Id="ABS.PlayerServices.pdb" Vital="no" ShortName="ABSPLA~5.PDB" Name="ABS.PlayerServices.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.PlayerServices.pdb" />
+        </Component>
+        <Component Id="ABS.PlayerServicesClient.dll" Guid="{789D585F-AD2B-4029-935B-3058E17E74DF}" Bitness="always32">
+          <File Id="ABS.PlayerServicesClient.dll" Vital="no" ShortName="ABSPLA~5.DLL" Name="ABS.PlayerServicesClient.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.PlayerServicesClient.dll" />
+          <File Id="ABS.PlayerServicesClient.pdb" Vital="no" ShortName="ABSPLA~6.PDB" Name="ABS.PlayerServicesClient.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.PlayerServicesClient.pdb" />
+        </Component>
+        <Component Id="ABS.Recording.Common.dll" Guid="{C9F68473-EC61-4806-B2A7-35F53F06DBB3}" Bitness="always32">
+          <File Id="ABS.Recording.Common.dll" Vital="no" ShortName="ABSREC~1.DLL" Name="ABS.Recording.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Recording.Common.dll" />
+          <File Id="ABS.Recording.Common.pdb" Vital="no" ShortName="ABSREC~1.PDB" Name="ABS.Recording.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Recording.Common.pdb" />
+        </Component>
+        <Component Id="ABS.Recording.Manager.dll" Guid="{E35AB21F-3A3C-46B4-B8EE-23F0B8382278}" Bitness="always32">
+          <File Id="ABS.Recording.Manager.dll" Vital="no" ShortName="ABSREC~2.DLL" Name="ABS.Recording.Manager.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Recording.Manager.dll" />
+          <File Id="ABS.Recording.Manager.pdb" Vital="no" ShortName="ABSREC~2.PDB" Name="ABS.Recording.Manager.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Recording.Manager.pdb" />
+        </Component>
+        <Component Id="ABS.Recording.Service.dll" Guid="{35CCF67B-8B57-468E-81F7-26482553EB1D}" Bitness="always32">
+          <File Id="ABS.Recording.Service.dll" Vital="no" ShortName="ABSREC~3.DLL" Name="ABS.Recording.Service.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Recording.Service.dll" />
+          <File Id="ABS.Recording.Service.pdb" Vital="no" ShortName="ABSREC~3.PDB" Name="ABS.Recording.Service.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Recording.Service.pdb" />
+        </Component>
+        <Component Id="ABS.WebApi.Converters.dll_2" Guid="{49BBBA17-B85E-4073-BAE1-F9E98D40D014}" Bitness="always32">
+          <File Id="ABS.WebApi.Converters.dll_2" Vital="no" ShortName="ABSWEB~3.DLL" Name="ABS.WebApi.Converters.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.Converters.dll" />
+          <File Id="ABS.WebApi.Converters.pdb_2" Vital="no" ShortName="ABSWEB~3.PDB" Name="ABS.WebApi.Converters.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.Converters.pdb" />
+        </Component>
+        <Component Id="ABS.Rules.Manager.dll" Guid="{95D117B8-80C6-433B-AB6C-0FCCAA8739E6}" Bitness="always32">
+          <File Id="ABS.Rules.Manager.dll" Vital="no" ShortName="ABSRUL~2.DLL" Name="ABS.Rules.Manager.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Rules.Manager.dll" />
+          <File Id="ABS.Rules.Manager.pdb" Vital="no" ShortName="ABSRUL~1.PDB" Name="ABS.Rules.Manager.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Rules.Manager.pdb" />
+        </Component>
+        <Component Id="ABS.Rules.Service.dll" Guid="{9FA5ED68-54B9-40C6-8460-CA8B4186B24D}" Bitness="always32">
+          <File Id="ABS.Rules.Service.dll" Vital="no" ShortName="ABSRUL~3.DLL" Name="ABS.Rules.Service.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Rules.Service.dll" />
+          <File Id="ABS.Rules.Service.pdb" Vital="no" ShortName="ABSRUL~3.PDB" Name="ABS.Rules.Service.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Rules.Service.pdb" />
+        </Component>
+        <Component Id="ABS.Rules.dll_2" Guid="{86ED0F13-7D04-41CF-B1C7-73D7DE49E94C}" Bitness="always32">
+          <File Id="ABS.Rules.dll_2" Vital="no" ShortName="ABSRUL~1.DLL" Name="ABS.Rules.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Rules.dll" />
+          <File Id="ABS.Rules.pdb_2" Vital="no" ShortName="ABSRUL~2.PDB" Name="ABS.Rules.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Rules.pdb" />
+        </Component>
+        <Component Id="ABS.SNMP.Common.dll" Guid="{D5DA068D-94FC-4E53-8604-F99AFF23CB71}" Bitness="always32">
+          <File Id="ABS.SNMP.Common.dll" Vital="no" ShortName="ABSSNM~1.DLL" Name="ABS.SNMP.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.SNMP.Common.dll" />
+          <File Id="ABS.SNMP.Common.pdb" Vital="no" ShortName="ABSSNM~1.PDB" Name="ABS.SNMP.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.SNMP.Common.pdb" />
+        </Component>
+        <Component Id="ABS.SNMP.NVR.dll" Guid="{0F02D03A-F28D-4A87-ACAE-99F43FF8DBD6}" Bitness="always32">
+          <File Id="ABS.SNMP.NVR.dll" Vital="no" ShortName="ABSSNM~2.DLL" Name="ABS.SNMP.NVR.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.SNMP.NVR.dll" />
+          <File Id="ABS.SNMP.NVR.pdb" Vital="no" ShortName="ABSSNM~2.PDB" Name="ABS.SNMP.NVR.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.SNMP.NVR.pdb" />
+        </Component>
+        <Component Id="ABS.Scheduling.Manager.dll" Guid="{0D4EA2DD-EE47-428E-97F8-A91795E50BDB}" Bitness="always32">
+          <File Id="ABS.Scheduling.Manager.dll" Vital="no" ShortName="ABSSCH~2.DLL" Name="ABS.Scheduling.Manager.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Scheduling.Manager.dll" />
+          <File Id="ABS.Scheduling.Manager.pdb" Vital="no" ShortName="ABSSCH~1.PDB" Name="ABS.Scheduling.Manager.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Scheduling.Manager.pdb" />
+        </Component>
+        <Component Id="ABS.Scheduling.Service.dll" Guid="{3F340F26-39A4-4996-BFE3-54699A7DA274}" Bitness="always32">
+          <File Id="ABS.Scheduling.Service.dll" Vital="no" ShortName="ABSSCH~3.DLL" Name="ABS.Scheduling.Service.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Scheduling.Service.dll" />
+          <File Id="ABS.Scheduling.Service.pdb" Vital="no" ShortName="ABSSCH~3.PDB" Name="ABS.Scheduling.Service.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Scheduling.Service.pdb" />
+        </Component>
+        <Component Id="ABS.Scheduling.dll_2" Guid="{2608CCA3-6CEF-40DA-A025-4EF40F275D13}" Bitness="always32">
+          <File Id="ABS.Scheduling.dll_2" Vital="no" ShortName="ABSSCH~1.DLL" Name="ABS.Scheduling.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Scheduling.dll" />
+          <File Id="ABS.Scheduling.pdb_2" Vital="no" ShortName="ABSSCH~2.PDB" Name="ABS.Scheduling.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Scheduling.pdb" />
+        </Component>
+        <Component Id="ABS.Streaming.RTSP.dll" Guid="{B850D67A-8CC4-4AA5-AE25-830196727F45}" Bitness="always32">
+          <File Id="ABS.Streaming.RTSP.dll" Vital="no" ShortName="ABSSTR~2.DLL" Name="ABS.Streaming.RTSP.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Streaming.RTSP.dll" />
+          <File Id="ABS.Streaming.RTSP.pdb" Vital="no" ShortName="ABSSTR~2.PDB" Name="ABS.Streaming.RTSP.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Streaming.RTSP.pdb" />
+        </Component>
+        <Component Id="ABS.Streaming.Streamer.dll" Guid="{5B7C040E-7598-41FF-B2FF-51FE899A5A76}" Bitness="always32">
+          <File Id="ABS.Streaming.Streamer.dll" Vital="no" ShortName="ABSSTR~3.DLL" Name="ABS.Streaming.Streamer.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Streaming.Streamer.dll" />
+          <File Id="ABS.Streaming.Streamer.pdb" Vital="no" ShortName="ABSSTR~3.PDB" Name="ABS.Streaming.Streamer.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Streaming.Streamer.pdb" />
+        </Component>
+        <Component Id="ABS.Streaming.Utilities.dll" Guid="{6721F17E-9485-4B4A-9987-9CD76C752F52}" Bitness="always32">
+          <File Id="ABS.Streaming.Utilities.dll" Vital="no" ShortName="ABSSTR~4.DLL" Name="ABS.Streaming.Utilities.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Streaming.Utilities.dll" />
+          <File Id="ABS.Streaming.Utilities.pdb" Vital="no" ShortName="ABSSTR~4.PDB" Name="ABS.Streaming.Utilities.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Streaming.Utilities.pdb" />
+        </Component>
+        <Component Id="System.Net.Http.dll" Guid="{9FEFB554-5029-4566-81D1-D5366BDEB475}" Bitness="always32">
+          <File Id="System.Net.Http.dll" Vital="no" ShortName="SYSTEM~4.DLL" Name="System.Net.Http.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Net.Http.dll" />
+        </Component>
+        <Component Id="ABS.SyncManager.dll" Guid="{1728E73B-0CD4-496D-8B06-1AC11251ADE4}" Bitness="always32">
+          <File Id="ABS.SyncManager.dll" Vital="no" ShortName="ABSSYN~1.DLL" Name="ABS.SyncManager.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.SyncManager.dll" />
+          <File Id="ABS.SyncManager.pdb" Vital="no" ShortName="ABSSYN~1.PDB" Name="ABS.SyncManager.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.SyncManager.pdb" />
+        </Component>
+        <Component Id="ABS.Tokens.dll_2" Guid="{1CCFCD92-52DD-427E-8140-CAF068F0653B}" Bitness="always32">
+          <File Id="ABS.Tokens.dll_2" Vital="no" ShortName="ABSTOK~1.DLL" Name="ABS.Tokens.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Tokens.dll" />
+          <File Id="ABS.Tokens.pdb_2" Vital="no" ShortName="ABSTOK~1.PDB" Name="ABS.Tokens.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Tokens.pdb" />
+        </Component>
+        <Component Id="ABS.Utilities.dll_2" Guid="{7949E2D3-1F98-4108-9DA3-EE4ED37002FA}" Bitness="always32">
+          <File Id="ABS.Utilities.dll_2" Vital="no" ShortName="ABSUTI~1.DLL" Name="ABS.Utilities.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Utilities.dll" />
+          <File Id="ABS.Utilities.pdb_2" Vital="no" ShortName="ABSUTI~1.PDB" Name="ABS.Utilities.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Utilities.pdb" />
+        </Component>
+        <Component Id="ABS.WCF.Common.dll_1" Guid="{1679C8DC-FC2C-4F28-9776-B1A182D6A4D1}" Bitness="always32">
+          <File Id="ABS.WCF.Common.dll_1" Vital="no" ShortName="ABSWCF~1.DLL" Name="ABS.WCF.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WCF.Common.dll" />
+          <File Id="ABS.WCF.Common.pdb_1" Vital="no" ShortName="ABSWCF~1.PDB" Name="ABS.WCF.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WCF.Common.pdb" />
+        </Component>
+        <Component Id="ABS.WMI.dll" Guid="{A4508BB3-1EDC-438F-BD6B-62A76E858126}" Bitness="always32">
+          <File Id="ABS.WMI.dll" Vital="no" ShortName="ABSWMI~1.DLL" Name="ABS.WMI.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WMI.dll" />
+          <File Id="ABS.WMI.pdb" Vital="no" ShortName="ABSWMI~1.PDB" Name="ABS.WMI.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WMI.pdb" />
+        </Component>
+        <Component Id="ABS.WebApi.Attributes.dll" Guid="{1D23D9E9-0A55-4364-829B-B312EC215029}" Bitness="always32">
+          <File Id="ABS.WebApi.Attributes.dll" Vital="no" ShortName="ABSWEB~1.DLL" Name="ABS.WebApi.Attributes.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.Attributes.dll" />
+          <File Id="ABS.WebApi.Attributes.pdb" Vital="no" ShortName="ABSWEB~1.PDB" Name="ABS.WebApi.Attributes.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.Attributes.pdb" />
+        </Component>
+        <Component Id="ABS.WebApi.Common.dll" Guid="{DC0185C8-7E2C-4A42-A126-912392E3538C}" Bitness="always32">
+          <File Id="ABS.WebApi.Common.dll" Vital="no" ShortName="ABSWEB~2.DLL" Name="ABS.WebApi.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.Common.dll" />
+          <File Id="ABS.WebApi.Common.pdb" Vital="no" ShortName="ABSWEB~2.PDB" Name="ABS.WebApi.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.Common.pdb" />
+        </Component>
+        <Component Id="ABS.WebApi.HelpPage.dll" Guid="{4D588BEB-6141-4685-ACF2-365444964A83}" Bitness="always32">
+          <File Id="ABS.WebApi.HelpPage.dll" Vital="no" ShortName="ABSWEB~4.DLL" Name="ABS.WebApi.HelpPage.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.HelpPage.dll" />
+          <File Id="ABS.WebApi.HelpPage.pdb" Vital="no" ShortName="ABSWEB~4.PDB" Name="ABS.WebApi.HelpPage.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.HelpPage.pdb" />
+        </Component>
+        <Component Id="ABS.WebApi.NVRClient.dll" Guid="{4A93EEA6-C3B3-47F1-BBC7-75B169F7E2A4}" Bitness="always32">
+          <File Id="ABS.WebApi.NVRClient.dll" Vital="no" ShortName="ABSWEB~6.DLL" Name="ABS.WebApi.NVRClient.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.NVRClient.dll" />
+          <File Id="ABS.WebApi.NVRClient.pdb" Vital="no" ShortName="ABSWEB~6.PDB" Name="ABS.WebApi.NVRClient.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.NVRClient.pdb" />
+        </Component>
+        <Component Id="ABS.WebApi.Server.dll" Guid="{9A93E63C-181C-4081-8753-9A1F6C03AD2C}" Bitness="always32">
+          <File Id="ABS.WebApi.Server.dll" Vital="no" ShortName="ABSWEB~5.DLL" Name="ABS.WebApi.Server.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.Server.dll" />
+          <File Id="ABS.WebApi.Server.pdb" Vital="no" ShortName="ABSWEB~5.PDB" Name="ABS.WebApi.Server.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.Server.pdb" />
+        </Component>
+        <Component Id="App.config" Guid="{99BF172D-388B-42AB-A1D5-947674EEAE4A}" Bitness="always32">
+          <File Id="AutoMapper.xml" Vital="no" ShortName="AUTOMA~1.XML" Name="AutoMapper.xml" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\AutoMapper.xml" />
+          <File Id="ABS.PlayerServicesClient.dll.con" Vital="no" ShortName="ABSPLA~6.CON" Name="ABS.PlayerServicesClient.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.PlayerServicesClient.dll.config" />
+          <File Id="Microsoft.Practices.ServiceLoc_2" Vital="no" ShortName="MICROS~5.XML" Name="Microsoft.Practices.ServiceLocation.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Microsoft.Practices.ServiceLocation.xml" />
+          <File Id="EntityFramework.SqlServer.xml" Vital="no" ShortName="ENTITY~1.XML" Name="EntityFramework.SqlServer.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\EntityFramework.SqlServer.xml" />
+          <File Id="FluentMigrator.xml" Vital="no" ShortName="FLUENT~1.XML" Name="FluentMigrator.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\FluentMigrator.xml" />
+          <File Id="Newtonsoft.Json.xml" Vital="no" ShortName="NEWTON~1.XML" Name="Newtonsoft.Json.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Newtonsoft.Json.xml" />
+          <File Id="EntityFramework.xml" Vital="no" ShortName="ENTITY~2.XML" Name="EntityFramework.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\EntityFramework.xml" />
+          <File Id="ABS.ExternalDllsWrap.dll.config" Vital="no" ShortName="ABSEXT~1.CON" Name="ABS.ExternalDllsWrap.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.ExternalDllsWrap.dll.config" />
+          <File Id="ABS.Provider.MultipartStream.d_2" Vital="no" ShortName="ABSPRO~2.DAT" Name="ABS.Provider.MultipartStream.data" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Provider.MultipartStream.data" />
+          <File Id="Microsoft.Owin.Hosting.xml" Vital="no" ShortName="MICROS~3.XML" Name="Microsoft.Owin.Hosting.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Microsoft.Owin.Hosting.xml" />
+          <File Id="ABS.Media.Service.dll.config" Vital="no" ShortName="ABSMED~1.CON" Name="ABS.Media.Service.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Media.Service.dll.config" />
+          <File Id="ABS.Common.Types.dll.config" Vital="no" ShortName="ABSCOM~5.CON" Name="ABS.Common.Types.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Types.dll.config" />
+          <File Id="Logger.config" Vital="no" ShortName="LOGGER~1.CON" Name="Logger.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Logger.config" />
+          <File Id="Microsoft.Owin.Cors.xml" Vital="no" ShortName="MICROS~1.XML" Name="Microsoft.Owin.Cors.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Microsoft.Owin.Cors.xml" />
+          <File Id="Microsoft.Owin.xml" Vital="no" ShortName="MICROS~4.XML" Name="Microsoft.Owin.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Microsoft.Owin.xml" />
+          <File Id="Microsoft.Owin.Host.HttpListen_1" Vital="no" ShortName="MICROS~2.XML" Name="Microsoft.Owin.Host.HttpListener.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Microsoft.Owin.Host.HttpListener.xml" />
+          <File Id="ABS.Recording.Common.dll.config" Vital="no" ShortName="ABSREC~1.CON" Name="ABS.Recording.Common.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Recording.Common.dll.config" />
+          <File Id="NodaTime.xml" Vital="no" Name="NodaTime.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\NodaTime.xml" />
+          <File Id="Quartz.xml_1" Vital="no" Name="Quartz.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Quartz.xml" />
+          <File Id="ABS.Provider.ADAM.data_1" Vital="no" ShortName="ABSPRO~1.DAT" Name="ABS.Provider.ADAM.data" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Provider.ADAM.data" />
+          <File Id="ABS.PlayerServices.exe.config" Vital="no" ShortName="ABSPLA~5.CON" Name="ABS.PlayerServices.exe.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.PlayerServices.exe.config" />
+          <File Id="Security.Cryptography.xml" Vital="no" ShortName="SECURI~1.XML" Name="Security.Cryptography.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Security.Cryptography.xml" />
+          <File Id="System.Data.SQLite.xml" Vital="no" ShortName="SYSTEM~1.XML" Name="System.Data.SQLite.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Data.SQLite.xml" />
+          <File Id="System.Net.Http.Formatting.xml_1" Vital="no" ShortName="SYSTEM~2.XML" Name="System.Net.Http.Formatting.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Net.Http.Formatting.xml" />
+          <File Id="System.Web.Http.Owin.xml" Vital="no" ShortName="SYSTEM~3.XML" Name="System.Web.Http.Owin.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Web.Http.Owin.xml" />
+          <File Id="System.Web.Http.SelfHost.xml" Vital="no" ShortName="SYSTEM~4.XML" Name="System.Web.Http.SelfHost.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Web.Http.SelfHost.xml" />
+          <File Id="System.Web.Http.xml_1" Vital="no" ShortName="SYSTEM~5.XML" Name="System.Web.Http.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Web.Http.xml" />
+          <File Id="ABS.Event.Service.dll.config" Vital="no" ShortName="ABSEVE~2.CON" Name="ABS.Event.Service.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Event.Service.dll.config" />
+          <File Id="ABS.WebApi.Common.dll.config" Vital="no" ShortName="ABSWEB~1.CON" Name="ABS.WebApi.Common.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.Common.dll.config" />
+          <File Id="ABS.Imaging.Service.dll.config" Vital="no" ShortName="ABSIMA~1.CON" Name="ABS.Imaging.Service.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Imaging.Service.dll.config" />
+          <File Id="ABS.Rules.Manager.dll.config" Vital="no" ShortName="ABSRUL~2.CON" Name="ABS.Rules.Manager.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Rules.Manager.dll.config" />
+          <File Id="ABS.PTZ.Service.dll.config" Vital="no" ShortName="ABSPTZ~1.CON" Name="ABS.PTZ.Service.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.PTZ.Service.dll.config" />
+          <File Id="ABS.Cryptography.dll.config" Vital="no" ShortName="ABSCRY~1.CON" Name="ABS.Cryptography.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Cryptography.dll.config" />
+          <File Id="ABS.Analytics.Service.dll.config" Vital="no" ShortName="ABSANA~1.CON" Name="ABS.Analytics.Service.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Analytics.Service.dll.config" />
+          <File Id="ABS.Gateway.NVR.dll.config" Vital="no" ShortName="ABSGAT~1.CON" Name="ABS.Gateway.NVR.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Gateway.NVR.dll.config" />
+          <File Id="ABS.Gateway.Services.dll.config" Vital="no" ShortName="ABSGAT~2.CON" Name="ABS.Gateway.Services.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Gateway.Services.dll.config" />
+          <File Id="ABS.Scheduling.Service.dll.confi" Vital="no" ShortName="ABSSCH~3.CON" Name="ABS.Scheduling.Service.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Scheduling.Service.dll.config" />
+          <File Id="ABS.Recording.Service.dll.config" Vital="no" ShortName="ABSREC~3.CON" Name="ABS.Recording.Service.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Recording.Service.dll.config" />
+          <File Id="ABS.NVR.Types.dll.config" Vital="no" ShortName="ABSNVR~5.CON" Name="ABS.NVR.Types.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Types.dll.config" />
+          <File Id="ABS.Exec.exe.config" Vital="no" ShortName="ABSEXE~1.CON" Name="ABS.Exec.exe.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Exec.exe.config" />
+          <File Id="ABS.Application.dll.config" Vital="no" ShortName="ABSAPP~1.CON" Name="ABS.Application.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Application.dll.config" />
+          <File Id="ABS.WCF.Common.dll.config" Vital="no" ShortName="ABSWCF~1.CON" Name="ABS.WCF.Common.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WCF.Common.dll.config" />
+          <File Id="ABS.WebApi.Server.dll.config" Vital="no" ShortName="ABSWEB~3.CON" Name="ABS.WebApi.Server.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.Server.dll.config" />
+          <File Id="ABS.NVR.Configurations.dll.confi" Vital="no" ShortName="ABSNVR~2.CON" Name="ABS.NVR.Configurations.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Configurations.dll.config" />
+          <File Id="ABS.Common.Errors.dll.config" Vital="no" ShortName="ABSCOM~2.CON" Name="ABS.Common.Errors.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Errors.dll.config" />
+          <File Id="configuration.repository" Vital="no" ShortName="CONFIG~1.REP" Name="configuration.repository" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\configuration.repository" />
+          <File Id="ABS.Common.Notifications.dll.con" Vital="no" ShortName="ABSCOM~4.CON" Name="ABS.Common.Notifications.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Notifications.dll.config" />
+          <File Id="log4net.xml" Vital="no" Name="log4net.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\log4net.xml" />
+          <File Id="ABS.SNMP.Common.dll.config" Vital="no" ShortName="ABSSNM~1.CON" Name="ABS.SNMP.Common.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.SNMP.Common.dll.config" />
+          <File Id="ABS.ClusterAgent.Host.dll.config" Vital="no" ShortName="ABSCLU~1.CON" Name="ABS.ClusterAgent.Host.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.ClusterAgent.Host.dll.config" />
+          <File Id="ABS.ClusterAgent.Host.xml" Vital="no" ShortName="ABSCLU~1.XML" Name="ABS.ClusterAgent.Host.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.ClusterAgent.Host.xml" />
+          <File Id="ABS.ClusterAgent.Notifications_1" Vital="no" ShortName="ABSCLU~2.CON" Name="ABS.ClusterAgent.Notifications.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.ClusterAgent.Notifications.dll.config" />
+          <File Id="ABS.ClusterAgent.NVR.dll.config" Vital="no" ShortName="ABSCLU~3.CON" Name="ABS.ClusterAgent.NVR.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.ClusterAgent.NVR.dll.config" />
+          <File Id="ABS.Common.dll.config" Vital="no" ShortName="ABSCOM~1.CON" Name="ABS.Common.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.dll.config" />
+          <File Id="ABS.Common.Events.dll.config" Vital="no" ShortName="ABSCOM~3.CON" Name="ABS.Common.Events.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Common.Events.dll.config" />
+          <File Id="ABS.DAL.Common.dll.config" Vital="no" ShortName="ABSDAL~1.CON" Name="ABS.DAL.Common.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.DAL.Common.dll.config" />
+          <File Id="ABS.Device.Service.dll.config" Vital="no" ShortName="ABSDEV~1.CON" Name="ABS.Device.Service.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Device.Service.dll.config" />
+          <File Id="ABS.DeviceIO.Service.dll.config" Vital="no" ShortName="ABSDEV~2.CON" Name="ABS.DeviceIO.Service.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.DeviceIO.Service.dll.config" />
+          <File Id="ABS.Event.Manager.dll.config" Vital="no" ShortName="ABSEVE~1.CON" Name="ABS.Event.Manager.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Event.Manager.dll.config" />
+          <File Id="ABS.Gateways.Providers.dll.confi" Vital="no" ShortName="ABSGAT~3.CON" Name="ABS.Gateways.Providers.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Gateways.Providers.dll.config" />
+          <File Id="ABS.NVR.Common.dll.config" Vital="no" ShortName="ABSNVR~1.CON" Name="ABS.NVR.Common.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Common.dll.config" />
+          <File Id="ABS.NVR.dll.config" Vital="no" ShortName="ABSNVR~3.CON" Name="ABS.NVR.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.dll.config" />
+          <File Id="ABS.NVR.Rules.Common.dll.config" Vital="no" ShortName="ABSNVR~4.CON" Name="ABS.NVR.Rules.Common.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Rules.Common.dll.config" />
+          <File Id="ABS.NVR.Types.Extensions.dll.con" Vital="no" ShortName="ABSNVR~6.CON" Name="ABS.NVR.Types.Extensions.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.Types.Extensions.dll.config" />
+          <File Id="ABS.NVR.WebAPI.dll.config" Vital="no" ShortName="ABSNVR~7.CON" Name="ABS.NVR.WebAPI.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.WebAPI.dll.config" />
+          <File Id="ABS.NVR.WebAPI.xml" Vital="no" ShortName="ABSNVR~1.XML" Name="ABS.NVR.WebAPI.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.NVR.WebAPI.xml" />
+          <File Id="ABS.Onvif.WCF.dll.config" Vital="no" ShortName="ABSONV~2.CON" Name="ABS.Onvif.WCF.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Onvif.WCF.dll.config" />
+          <File Id="ABS.Onvif.Contract.dll.config" Vital="no" ShortName="ABSONV~1.CON" Name="ABS.Onvif.Contract.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Onvif.Contract.dll.config" />
+          <File Id="ABS.Playback.Common.dll.config" Vital="no" ShortName="ABSPLA~1.CON" Name="ABS.Playback.Common.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Playback.Common.dll.config" />
+          <File Id="ABS.Playback.Manager.dll.config" Vital="no" ShortName="ABSPLA~2.CON" Name="ABS.Playback.Manager.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Playback.Manager.dll.config" />
+          <File Id="ABS.Playback.Search.dll.config" Vital="no" ShortName="ABSPLA~3.CON" Name="ABS.Playback.Search.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Playback.Search.dll.config" />
+          <File Id="ABS.Playback.Service.dll.config" Vital="no" ShortName="ABSPLA~4.CON" Name="ABS.Playback.Service.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Playback.Service.dll.config" />
+          <File Id="ABS.Recording.Manager.dll.config" Vital="no" ShortName="ABSREC~2.CON" Name="ABS.Recording.Manager.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Recording.Manager.dll.config" />
+          <File Id="ABS.Rules.dll.config" Vital="no" ShortName="ABSRUL~1.CON" Name="ABS.Rules.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Rules.dll.config" />
+          <File Id="ABS.Rules.Service.dll.config" Vital="no" ShortName="ABSRUL~3.CON" Name="ABS.Rules.Service.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Rules.Service.dll.config" />
+          <File Id="ABS.Scheduling.dll.config" Vital="no" ShortName="ABSSCH~1.CON" Name="ABS.Scheduling.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Scheduling.dll.config" />
+          <File Id="ABS.Scheduling.Manager.dll.confi" Vital="no" ShortName="ABSSCH~2.CON" Name="ABS.Scheduling.Manager.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Scheduling.Manager.dll.config" />
+          <File Id="ABS.Setup.Package.dll.config" Vital="no" ShortName="ABSSET~1.CON" Name="ABS.Setup.Package.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Setup.Package.dll.config" />
+          <File Id="ABS.SNMP.NVR.dll.config" Vital="no" ShortName="ABSSNM~2.CON" Name="ABS.SNMP.NVR.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.SNMP.NVR.dll.config" />
+          <File Id="ABS.Streaming.Manager.dll.config" Vital="no" ShortName="ABSSTR~1.CON" Name="ABS.Streaming.Manager.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Streaming.Manager.dll.config" />
+          <File Id="ABS.Streaming.RTSP.dll.config" Vital="no" ShortName="ABSSTR~2.CON" Name="ABS.Streaming.RTSP.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Streaming.RTSP.dll.config" />
+          <File Id="ABS.Streaming.Streamer.dll.confi" Vital="no" ShortName="ABSSTR~3.CON" Name="ABS.Streaming.Streamer.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Streaming.Streamer.dll.config" />
+          <File Id="ABS.Streaming.Utilities.dll.conf" Vital="no" ShortName="ABSSTR~4.CON" Name="ABS.Streaming.Utilities.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Streaming.Utilities.dll.config" />
+          <File Id="ABS.SyncManager.dll.config" Vital="no" ShortName="ABSSYN~1.CON" Name="ABS.SyncManager.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.SyncManager.dll.config" />
+          <File Id="ABS.Tokens.dll.config" Vital="no" ShortName="ABSTOK~1.CON" Name="ABS.Tokens.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Tokens.dll.config" />
+          <File Id="ABS.Utilities.dll.config" Vital="no" ShortName="ABSUTI~1.CON" Name="ABS.Utilities.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.Utilities.dll.config" />
+          <File Id="ABS.WebApi.HelpPage.dll.config" Vital="no" ShortName="ABSWEB~2.CON" Name="ABS.WebApi.HelpPage.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WebApi.HelpPage.dll.config" />
+          <File Id="ABS.WMI.dll.config" Vital="no" ShortName="ABSWMI~1.CON" Name="ABS.WMI.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ABS.WMI.dll.config" />
+          <File Id="GenericDeviceResolutionRange.jso" Vital="no" ShortName="GENERI~1.JSO" Name="GenericDeviceResolutionRange.json" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\GenericDeviceResolutionRange.json" />
+          <File Id="topics.xml" Vital="no" Name="topics.xml" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\topics.xml" />
+          <File Id="Rules.ActionsABS.NVR.Rules.Act_1" Vital="no" ShortName="RULESA~1.CON" Name="Rules.ActionsABS.NVR.Rules.Actions.dll.config" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Rules.ActionsABS.NVR.Rules.Actions.dll.config" />
+        </Component>
+        <Component Id="AutoMapper.dll" Guid="{99CD9238-BD6E-4F07-85DD-843721FEA5E0}" Bitness="always32">
+          <File Id="AutoMapper.dll" Vital="no" ShortName="AUTOMA~1.DLL" Name="AutoMapper.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\AutoMapper.dll" />
+        </Component>
+        <Component Id="BouncyCastle.Crypto.dll" Guid="{A43C86BD-94D1-42C0-8B5F-F1B1E7469A84}" Bitness="always32">
+          <File Id="BouncyCastle.Crypto.dll" Vital="no" ShortName="BOUNCY~1.DLL" Name="BouncyCastle.Crypto.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\BouncyCastle.Crypto.dll" />
+          <File Id="BouncyCastle.Crypto.pdb" Vital="no" ShortName="BOUNCY~1.PDB" Name="BouncyCastle.Crypto.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\BouncyCastle.Crypto.pdb" />
+        </Component>
+        <Component Id="Common.Logging.dll" Guid="{E888CDC7-6138-4566-BAB4-FF8026CA7A3C}" Bitness="always32">
+          <File Id="Common.Logging.dll" Vital="no" ShortName="COMMON~1.DLL" Name="Common.Logging.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Common.Logging.dll" />
+        </Component>
+        <Component Id="EntityFramework.SqlServer.dll" Guid="{FA4C03AF-58A6-4F73-B4B6-507D0C71A566}" Bitness="always32">
+          <File Id="EntityFramework.SqlServer.dll" Vital="no" ShortName="ENTITY~2.DLL" Name="EntityFramework.SqlServer.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\EntityFramework.SqlServer.dll" />
+        </Component>
+        <Component Id="EntityFramework.dll" Guid="{9008424B-14FA-4D43-9D24-3F1EE29C66BB}" Bitness="always32">
+          <File Id="EntityFramework.dll" Vital="no" ShortName="ENTITY~1.DLL" Name="EntityFramework.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\EntityFramework.dll" />
+        </Component>
+        <Component Id="FluentMigrator.Runner.dll" Guid="{3FB3427B-E786-4F02-931E-8E03D1AEC059}" Bitness="always32">
+          <File Id="FluentMigrator.Runner.dll" Vital="no" ShortName="FLUENT~2.DLL" Name="FluentMigrator.Runner.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\FluentMigrator.Runner.dll" />
+          <File Id="FluentMigrator.Runner.pdb" Vital="no" ShortName="FLUENT~2.PDB" Name="FluentMigrator.Runner.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\FluentMigrator.Runner.pdb" />
+        </Component>
+        <Component Id="FluentMigrator.dll" Guid="{BF514565-75FB-4D6E-B244-B51E7CFF8FFB}" Bitness="always32">
+          <File Id="FluentMigrator.dll" Vital="no" ShortName="FLUENT~1.DLL" Name="FluentMigrator.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\FluentMigrator.dll" />
+          <File Id="FluentMigrator.pdb" Vital="no" ShortName="FLUENT~1.PDB" Name="FluentMigrator.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\FluentMigrator.pdb" />
+        </Component>
+        <Component Id="Ionic.Zip.dll" Guid="{5D390635-7DA8-4CC2-A50E-EAC489360496}" Bitness="always32">
+          <File Id="Ionic.Zip.dll" Vital="no" ShortName="IONICZ~1.DLL" Name="Ionic.Zip.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Ionic.Zip.dll" />
+        </Component>
+        <Component Id="Microsoft.Deployment.WindowsInstall" Guid="{3CB84596-F1ED-4A48-9E63-EC1AF8C765FA}" Bitness="always32">
+          <File Id="Microsoft.Deployment.WindowsInst" Vital="no" ShortName="MICROS~1.DLL" Name="Microsoft.Deployment.WindowsInstaller.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Microsoft.Deployment.WindowsInstaller.dll" />
+        </Component>
+        <Component Id="Microsoft.Owin.Host.HttpListener.dl" Guid="{7BDC9C1B-61AD-4AAE-A1D7-815D43AD63ED}" Bitness="always32">
+          <File Id="Microsoft.Owin.Host.HttpListener" Vital="no" ShortName="MICROS~4.DLL" Name="Microsoft.Owin.Host.HttpListener.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Microsoft.Owin.Host.HttpListener.dll" />
+        </Component>
+        <Component Id="Microsoft.Owin.dll" Guid="{FEF004A0-A997-4FD9-A570-8232BCAD5160}" Bitness="always32">
+          <File Id="Microsoft.Owin.dll" Vital="no" ShortName="MICROS~3.DLL" Name="Microsoft.Owin.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Microsoft.Owin.dll" />
+        </Component>
+        <Component Id="Microsoft.Practices.ServiceLocation" Guid="{A44CDDBB-661A-4F7E-A15E-62906177EAE8}" Bitness="always32">
+          <File Id="Microsoft.Practices.ServiceLocat" Vital="no" ShortName="MICROS~7.DLL" Name="Microsoft.Practices.ServiceLocation.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Microsoft.Practices.ServiceLocation.dll" />
+          <File Id="Microsoft.Practices.ServiceLoc_1" Vital="no" ShortName="MICROS~1.PDB" Name="Microsoft.Practices.ServiceLocation.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Microsoft.Practices.ServiceLocation.pdb" />
+        </Component>
+        <Component Id="Microsoft.Web.Administration.dll" Guid="{FDCB63B3-912D-4FB9-B2C5-F142F29FB7F5}" Bitness="always32">
+          <File Id="Microsoft.Web.Administration.dll" Vital="no" ShortName="MICROS~6.DLL" Name="Microsoft.Web.Administration.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Microsoft.Web.Administration.dll" />
+        </Component>
+        <Component Id="NodaTime.dll" Guid="{89ADAD8C-0677-460B-B3A0-6EF72F0CBE68}" Bitness="always32">
+          <File Id="NodaTime.dll" Vital="no" Name="NodaTime.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\NodaTime.dll" />
+        </Component>
+        <Component Id="SharpSnmpLib.Full.dll" Guid="{2E2E1731-3B8C-4DBC-87E8-F818167F7BA3}" Bitness="always32">
+          <File Id="SharpSnmpLib.Full.dll" Vital="no" ShortName="SHARPS~1.DLL" Name="SharpSnmpLib.Full.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SharpSnmpLib.Full.dll" />
+        </Component>
+        <Component Id="ProcessPrivileges.dll" Guid="{B457E6BF-D01A-4233-A7C0-5F1E2A80AEBA}" Bitness="always32">
+          <File Id="ProcessPrivileges.dll" Vital="no" ShortName="PROCES~1.DLL" Name="ProcessPrivileges.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\ProcessPrivileges.dll" />
+        </Component>
+        <Component Id="Rules.ActionsABS.NVR.Rules.Actions." Guid="{E7736CE9-019E-4BBE-9FE6-A96C31867723}" Bitness="always32">
+          <File Id="Rules.ActionsABS.NVR.Rules.Actio" Vital="no" ShortName="RULESA~1.DLL" Name="Rules.ActionsABS.NVR.Rules.Actions.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Rules.ActionsABS.NVR.Rules.Actions.dll" />
+          <File Id="Rules.ActionsABS.NVR.Rules.Act_2" Vital="no" ShortName="RULESA~1.PDB" Name="Rules.ActionsABS.NVR.Rules.Actions.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Rules.ActionsABS.NVR.Rules.Actions.pdb" />
+        </Component>
+        <Component Id="Security.Cryptography.dll" Guid="{84F64E45-E9AA-4236-A41F-21CAAF0A8DD1}" Bitness="always32">
+          <File Id="Security.Cryptography.dll" Vital="no" ShortName="SECURI~1.DLL" Name="Security.Cryptography.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Security.Cryptography.dll" />
+          <File Id="Security.Cryptography.pdb" Vital="no" ShortName="SECURI~1.PDB" Name="Security.Cryptography.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\Security.Cryptography.pdb" />
+        </Component>
+        <Component Id="SharpSnmpLib.Portable.dll" Guid="{6D763B92-5442-476D-9F78-A0C045924493}" Bitness="always32">
+          <File Id="SharpSnmpLib.Portable.dll" Vital="no" ShortName="SHARPS~2.DLL" Name="SharpSnmpLib.Portable.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SharpSnmpLib.Portable.dll" />
+        </Component>
+        <Component Id="System.Data.SQLite.Linq.dll" Guid="{CF478C00-2547-43AE-B29A-499904C0F182}" Bitness="always32">
+          <File Id="System.Data.SQLite.Linq.dll" Vital="no" ShortName="SYSTEM~3.DLL" Name="System.Data.SQLite.Linq.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Data.SQLite.Linq.dll" />
+        </Component>
+        <Component Id="System.Data.SQLite.EF6.dll" Guid="{040BCB12-EAED-48E6-B26E-F2A908F44293}" Bitness="always32">
+          <File Id="System.Data.SQLite.EF6.dll" Vital="no" ShortName="SYSTEM~2.DLL" Name="System.Data.SQLite.EF6.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Data.SQLite.EF6.dll" />
+        </Component>
+        <Component Id="System.Data.SQLite.dll" Guid="{B63494F7-DADD-4546-B156-C12A5815EF5A}" Bitness="always32">
+          <File Id="System.Data.SQLite.dll" Vital="no" ShortName="SYSTEM~1.DLL" Name="System.Data.SQLite.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Data.SQLite.dll" />
+        </Component>
+        <Component Id="System.Net.Http.Formatting.dll_1" Guid="{5070ED21-4C0F-4C14-B099-622787FD059E}" Bitness="always32">
+          <File Id="System.Net.Http.Formatting.dll_1" Vital="no" ShortName="SYSTEM~5.DLL" Name="System.Net.Http.Formatting.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Net.Http.Formatting.dll" />
+        </Component>
+        <Component Id="System.Web.Cors.dll" Guid="{7CDE7BE2-611B-43CB-A08D-68968DB4EAED}" Bitness="always32">
+          <File Id="System.Web.Cors.dll" Vital="no" ShortName="SYSTEM~6.DLL" Name="System.Web.Cors.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Web.Cors.dll" />
+        </Component>
+        <Component Id="System.Web.Extensions.dll" Guid="{73F2C970-AA21-45D3-A72D-154DF5473AD6}" Bitness="always32">
+          <File Id="System.Web.Extensions.dll" Vital="no" ShortName="SYSTEM~8.DLL" Name="System.Web.Extensions.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Web.Extensions.dll" />
+        </Component>
+        <Component Id="System.Web.Http.SelfHost.dll" Guid="{DD271BEF-C389-4EF5-8FC5-24D9AC159E45}" Bitness="always32">
+          <File Id="System.Web.Http.SelfHost.dll" Vital="no" ShortName="SYSTE~11.DLL" Name="System.Web.Http.SelfHost.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Web.Http.SelfHost.dll" />
+        </Component>
+        <Component Id="System.Web.Http.dll_1" Guid="{2245AA39-85FE-4DCE-9431-DB6877EF9F48}" Bitness="always32">
+          <File Id="System.Web.Http.dll_1" Vital="no" ShortName="SYSTEM~9.DLL" Name="System.Web.Http.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Web.Http.dll" />
+        </Component>
+        <Component Id="System.Web.dll" Guid="{8CD34CB4-62D2-4260-8F9D-5F5D55D83005}" Bitness="always32">
+          <File Id="System.Web.dll" Vital="no" ShortName="SYSTEM~7.DLL" Name="System.Web.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\System.Web.dll" />
+        </Component>
+        <Component Id="log4net.dll" Guid="{E120CF54-18C7-415D-9ACE-4E7BFA94BB8B}" Bitness="always32">
+          <File Id="log4net.dll" Vital="no" Name="log4net.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\log4net.dll" />
+        </Component>
+      </Directory>
+      <Component Id="APPDIR" Guid="{EC2C55F0-6B07-4DE2-B9E5-FA501F72DE7B}" Bitness="always32" KeyPath="yes" />
+      <Component Id="CurrentVersion" Guid="{03E57C81-9297-4791-B4CB-B224989E75D4}" Bitness="always64">
+        <RegistryKey Id="CurrentVersion" Key="SOFTWARE\Microsoft\Windows\CurrentVersion" Root="HKLM" ForceCreateOnInstall="yes" />
+      </Component>
+      <Component Id="ServicesPipeTimeout" Guid="{ABFBC7DA-4445-436B-9D54-ED2AEE08E1C6}" Bitness="always32">
+        <RegistryValue Id="ServicesPipeTimeout" Key="SYSTEM\CurrentControlSet\Control" Name="ServicesPipeTimeout" Root="HKLM" Type="integer" Value="60000" KeyPath="yes" />
+      </Component>
+      <Component Id="APPDIR_1" Guid="{1B7BAE25-9E14-4EE5-A2FB-2AE63E995274}" Bitness="always32" KeyPath="yes">
+        <CreateFolder Directory="APPDIR" />
+      </Component>
+      <Component Id="EnableLinkedConnections" Guid="{687725D1-7DFA-45FA-9F50-DF394F143515}" Bitness="always64">
+        <RegistryValue Id="EnableLinkedConnections" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" Name="EnableLinkedConnections" Root="HKLM" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+      <Component Id="Manufacturer_2" Guid="{28C704E9-7E23-4005-90C2-14AF48D34753}" Bitness="always32">
+        <RegistryKey Id="Manufacturer_2" Key="SOFTWARE\[Manufacturer]" Root="HKLM" ForceCreateOnInstall="yes" />
+      </Component>
+      <Component Id="Microsoft" Guid="{08C85A4E-3182-4FCC-88E2-99667A966DB4}" Bitness="always64">
+        <RegistryKey Id="Microsoft" Key="SOFTWARE\Microsoft" Root="HKLM" ForceCreateOnInstall="yes" />
+      </Component>
+      <Component Id="Path_1" Guid="{A88E191E-A745-4F0A-B32A-748B10448E33}" Bitness="always32">
+        <RegistryValue Id="Path_1" Key="SOFTWARE\[Manufacturer]\NVR" Name="Path" Root="HKLM" Type="string" Value="[NVR_Dir]" KeyPath="yes" />
+      </Component>
+      <Component Id="Policies" Guid="{8CB313A1-ABD4-47E2-9ACA-D067270FB111}" Bitness="always64">
+        <RegistryKey Id="Policies" Key="SOFTWARE\Microsoft\Windows\CurrentVersion\Policies" Root="HKLM" ForceCreateOnInstall="yes" />
+      </Component>
+      <Component Id="SOFTWARE" Guid="{1DF5253B-333A-4DD9-812F-706B5DE80319}" Bitness="always64">
+        <RegistryKey Id="SOFTWARE" Key="SOFTWARE" Root="HKLM" ForceCreateOnInstall="yes" />
+      </Component>
+      <Component Id="SYSTEM" Guid="{87826EFA-BD2F-401E-BC1C-FE9D75DB6B74}" Bitness="always32">
+        <RegistryKey Id="SYSTEM" Key="SYSTEM" Root="HKLM" ForceCreateOnInstall="yes" />
+      </Component>
+      <Component Id="Start_2" Guid="{F13C0708-67BA-42CF-A73E-7E972F67AA32}" Bitness="always32">
+        <RegistryValue Id="Start_2" Key="SYSTEM\CurrentControlSet\Services\Schedule" Name="Start" Root="HKLM" Type="integer" Value="2" KeyPath="yes" />
+      </Component>
+      <Component Id="Windows" Guid="{59C7C0F9-7F93-4786-9CED-A6F1E3269A9E}" Bitness="always64">
+        <RegistryKey Id="Windows" Key="SOFTWARE\Microsoft\Windows" Root="HKLM" ForceCreateOnInstall="yes" />
+      </Component>
+    </Directory>
+    <StandardDirectory Id="ProgramMenuFolder">
+      <Directory Id="ABSln_Dir" Name="ABSln">
+        <Component Id="ABSln" Guid="{220EDC0E-F842-42C0-89A3-51AFE51C560B}" Bitness="always32" KeyPath="yes">
+          <CreateFolder Directory="ABSln_Dir" />
+        </Component>
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="StartupFolder" />
+    <Binary Id="CustomActions.Comm" SourceFile="$(var.CustomActionsDll)" />
+    <CustomAction Id="ABS_SetServiceFailure_NVR" Execute="commit" Return="ignore" BinaryRef="CustomActions.Comm" DllEntry="SetServiceFailure" />
+    <CustomAction Id="ABS_SetServiceDisabled_WMP" Return="ignore" BinaryRef="CustomActions.Comm" DllEntry="SetServiceDisabled" />
+    <CustomAction Id="ABS_ChangePowerPlan" BinaryRef="CustomActions.Comm" DllEntry="ChangePowerPlan" />
+    <CustomAction Id="ABS_DeleteDirectory_NVR" BinaryRef="CustomActions.Comm" DllEntry="DeleteDirectory" />
+    <CustomAction Id="ABS_DeleteDirectory_ABSln" BinaryRef="CustomActions.Comm" DllEntry="DeleteDirectory" />
+    <CustomAction Id="ABS_KillProcess_NVR_SysTray" BinaryRef="CustomActions.Comm" DllEntry="KillProcess" />
+    <CustomAction Id="ABS_StopService_WMP" Return="ignore" BinaryRef="CustomActions.Comm" DllEntry="StopService" />
+    <CustomAction Id="ABS_StopService_NVR" BinaryRef="CustomActions.Comm" DllEntry="StopService" />
+    <CustomAction Id="ABS_TaskSchedular_Delete_NVR" BinaryRef="CustomActions.Comm" DllEntry="TaskSchedular_Delete" />
+    <CustomAction Id="CAD_DelDir_ABSln" Property="CustomActionData" Value="path=[APPDIR];onlyIfEmpty=true" />
+    <CustomAction Id="CAD_SvcFail_NVR" Property="ABS_SetServiceFailure_NVR" Value="serviceName=ABS NVR" />
+    <CustomAction Id="CAD_Kill_NVR_SysTray" Property="CustomActionData" Value="processName=ABS.NVR.Systray" />
+    <CustomAction Id="CAD_StopSvc_WMP" Property="CustomActionData" Value="serviceName=WMPNetworkSvc" />
+    <CustomAction Id="CAD_StopSvc_NVR" Property="CustomActionData" Value="serviceName=ABS NVR;processNameWaitForExit=ABS.NVR.Host" />
+    <CustomAction Id="CAD_DelTask_NVR" Property="CustomActionData" Value="taskSchedularName=VisionPro NVR's Systray" />
+    <CustomAction Id="CAD_DelDir_NVR" Property="CustomActionData" Value="path=[APPDIR]NVR;recursive=true" />
+    <CustomAction Id="CAD_DisableSvc_WMP" Property="CustomActionData" Value="serviceName=WMPNetworkSvc" />
+    <CustomAction Id="CAD_PowerPlan" Property="CustomActionData" Value="path=[APPDIR];onlyIfEmpty=true" />
+    <SummaryInformation Description="Module_NVR" Manufacturer="ABSln" Keywords="MergeModule, MSI, database" />
+    <Property Id="NVR_INSTALLED">
+      <RegistrySearch Id="AppSearchSign_4" Key="SOFTWARE\[Manufacturer]\NVR" Name="Path" Root="HKLM" Bitness="always64" Type="raw" />
+    </Property>
+    <InstallExecuteSequence>
+      <Custom Action="ABS_SetServiceFailure_NVR" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="CAD_SvcFail_NVR" />
+      <Custom Action="ABS_SetServiceDisabled_WMP" After="CAD_DisableSvc_WMP" />
+      <Custom Action="ABS_ChangePowerPlan" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="CAD_PowerPlan" />
+      <Custom Action="ABS_DeleteDirectory_NVR" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="CAD_DelDir_NVR" />
+      <Custom Action="ABS_DeleteDirectory_ABSln" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="CAD_DelDir_ABSln" />
+      <Custom Action="ABS_KillProcess_NVR_SysTray" After="CAD_Kill_NVR_SysTray" />
+      <Custom Action="ABS_StopService_WMP" After="CAD_StopSvc_WMP" />
+      <Custom Action="ABS_StopService_NVR" After="CAD_StopSvc_NVR" />
+      <Custom Action="ABS_TaskSchedular_Delete_NVR" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="CAD_DelTask_NVR" />
+      <Custom Action="CAD_DelDir_ABSln" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="ABS_ChangePowerPlan" />
+      <Custom Action="CAD_SvcFail_NVR" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="PublishProduct" />
+      <Custom Action="CAD_Kill_NVR_SysTray" After="MigrateFeatureStates" />
+      <Custom Action="CAD_StopSvc_WMP" After="ABS_KillProcess_NVR_SysTray" />
+      <Custom Action="CAD_StopSvc_NVR" After="ABS_SetServiceDisabled_WMP" />
+      <Custom Action="CAD_DelTask_NVR" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="InstallFinalize" />
+      <Custom Action="CAD_DelDir_NVR" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="ABS_TaskSchedular_Delete_NVR" />
+      <Custom Action="CAD_DisableSvc_WMP" After="ABS_StopService_WMP" />
+      <Custom Action="CAD_PowerPlan" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="ABS_DeleteDirectory_NVR" />
+    </InstallExecuteSequence>
+  </Module>
+</Wix>

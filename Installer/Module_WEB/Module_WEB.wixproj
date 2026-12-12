@@ -1,0 +1,23 @@
+﻿<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <OutputType>Module</OutputType>
+    <OutputName>Module_WEB</OutputName>
+    <Platform>x86</Platform>
+    <!-- 1072: Error table comes from the Firewall extension. 1044: 8.3 short names kept identical to the Advanced Installer build on purpose. -->
+    <SuppressSpecificWarnings>1072;1044</SuppressSpecificWarnings>
+    <ModuleVersion Condition=" '$(ModuleVersion)' == '' ">1.0.0</ModuleVersion>
+    <AipDir>$(MSBuildThisFileDirectory)..\..</AipDir>
+    <DefineConstants>
+      ModuleVersion=$(ModuleVersion);
+      AipDir=$(AipDir);
+      CustomActionsDll=$(AipDir)\CustomActions.Common\bin\Debug\CustomActions.Common.CA.dll
+    </DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="extracted\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.Util.wixext" Version="5.0.2" />
+    <PackageReference Include="WixToolset.Firewall.wixext" Version="5.0.2" />
+  </ItemGroup>
+</Project>

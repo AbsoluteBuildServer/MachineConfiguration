@@ -1,0 +1,425 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Codepage="1252" UpgradeCode="{D3C99DA9-E0EF-445D-B4B1-8B7BABDFD690}" Manufacturer="ABSolutions" ProductCode="{9D8BFE14-DE7E-4AAF-80B0-8CACAD04687F}" Language="1033" Version="1.0.0.0" Name="VisionPro" InstallerVersion="450" Compressed="no">
+    <Property Id="DiskPrompt" Value="[1]" />
+    <Property Id="InstallMode" Value="Typical" />
+    <Property Id="ButtonText_No" Value="&amp;No" />
+    <Property Id="AI_FINDEXE_TITLE" Value="Select the installation package for VisionPro" />
+    <Property Id="VERSION_TEXT_LONG" Value=" 10 R1, Update 1" />
+    <Property Id="OLDPRODUCTS" Secure="yes" />
+    <Property Id="AI_NEWERPRODUCTFOUND" Secure="yes" />
+    <Property Id="AI_SETUPEXEPATH" Secure="yes" />
+    <Property Id="SETUPEXEDIR" Secure="yes" />
+    <Property Id="IIS_ALREADY_INSTALLED" Value="AI_DETECTED_IIS_SERVICE" />
+    <Property Id="AI_BITMAP_DISPLAY_MODE" Value="0" />
+    <Property Id="AI_PREREQ_REPAIR_ENABLED" Value="1" />
+    <Property Id="AI_CURRENT_YEAR" Value="2026" />
+    <Property Id="ButtonText_Decline" Value="&amp;Decline" />
+    <Property Id="AI_PREDEF_LCONDS_PROPS" Value="AI_DETECTED_MINOR_UPGRADE;AI_DETECTED_ADMIN_USER" />
+    <Property Id="WindowsTypeNT5X" Value="Windows XP/2003" />
+    <Property Id="WindowsTypeNT40" Value="Windows NT 4.0" />
+    <Property Id="AI_ThemeStyle" Value="style3blue" />
+    <Property Id="ButtonText_Yes" Value="&amp;Yes" />
+    <Property Id="WindowsTypeNT60" Value="Windows Vista/Server 2008" />
+    <Property Id="ARPCOMMENTS" Value="VisionPro Installer. (Evaluation Installer)" />
+    <Property Id="DialogBitmap" Value="InstallDialog.jpg_1" />
+    <Property Id="CHK_NVR_INSTALL" Value="checked" />
+    <Property Id="EnableUserControl" Value="1" />
+    <Property Id="WindowsTypeNTDisplay" Value="32-bit Windows versions" />
+    <Property Id="CHK_IG_INSTALL" Value="checked" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+    <Property Id="BannerBitmap" Value="InstallBanner.jpg_1" />
+    <Property Id="CHK_AS_INSTALL" Value="checked" />
+    <Property Id="EXPORT_DATABASE" Value="no" />
+    <Property Id="EXPORT_DIRECTORY" Value="empty" />
+    <Property Id="INSTALL_SILENT" Value="no" />
+    <Property Id="ButtonText_Finish" Value="&amp;Finish" />
+    <Property Id="ButtonText_Repair" Value="&amp;Repair" />
+    <Property Id="WindowsType9XDisplay" Value="Windows 9x/ME" />
+    <Property Id="WindowsTypeNT60Display" Value="Windows Vista/Server 2008" />
+    <Property Id="PROMPTROLLBACKCOST" Value="P" />
+    <Property Id="AppsShutdownOption" Value="All" />
+    <Property Id="REBOOT" Value="ReallySuppress" />
+    <Property Id="WindowsTypeNT64Display" Value="Windows 7 x64, Windows Server 2008 R2 x64" />
+    <Property Id="VERSION_TEXT_SHORT" Value=" 10 R1" />
+    <Property Id="WindowsTypeNT" Value="Windows 9x/ME/NT/2000/XP/Vista/Windows 7/Windows 8 x86/Windows 8.1 x86/Windows 10 x86" />
+    <Property Id="WindowsType9X" Value="Windows 9x/ME" />
+    <Property Id="ButtonText_Return" Value="&amp;Return" />
+    <Property Id="ButtonText_TryAgain" Value="&amp;Try Again" />
+    <Property Id="WindowsTypeNT40Display" Value="Windows NT 4.0" />
+    <Property Id="WindowsTypeNT50" Value="Windows 2000" />
+    <Property Id="WindowsTypeNT50Display" Value="Windows 2000" />
+    <Property Id="ButtonText_Remove" Value="&amp;Remove" />
+    <Property Id="WindowsTypeNT5XDisplay" Value="Windows XP/2003" />
+    <Property Id="AI_CF_TITLE_TEXT_STYLE" Value="{\CfTitleFont}" />
+    <Property Id="WindowsTypeNT64" Value="Windows 7 x64, Windows Server 2008 R2 x64" />
+    <Property Id="ButtonText_OK" Value="OK" />
+    <Property Id="ErrorDialog" Value="ErrorDlg" />
+    <Property Id="INSTALLLEVEL" Value="3" />
+    <Property Id="ButtonText_Browse" Value="Br&amp;owse..." />
+    <Property Id="ButtonText_Cancel" Value="Cancel" />
+    <Property Id="ButtonText_Exit" Value="&amp;Exit" />
+    <Property Id="ButtonText_Accept" Value="&amp;Accept" />
+    <Property Id="ButtonText_Ignore" Value="&amp;Ignore" />
+    <Property Id="ButtonText_Install" Value="&amp;Install" />
+    <Property Id="ButtonText_Reset" Value="&amp;Reset" />
+    <Property Id="ButtonText_Resume" Value="&amp;Resume" />
+    <Property Id="ButtonText_Retry" Value="&amp;Retry" />
+    <Property Id="ButtonText_Continue" Value="&amp;Continue" />
+    <Property Id="ButtonText_Abort" Value="&amp;Abort" />
+    <Property Id="CtrlEvtChanging" Value="Changing" />
+    <Property Id="CtrlEvtRemoving" Value="Removing" />
+    <Property Id="CtrlEvtRepairing" Value="Repairing" />
+    <Property Id="CtrlEvtchanges" Value="changes" />
+    <Property Id="CtrlEvtremoves" Value="removes" />
+    <Property Id="CtrlEvtrepairs" Value="repairs" />
+    <Property Id="InstallModeComplete" Value="Complete" />
+    <Property Id="InstallModeCustom" Value="Custom" />
+    <Property Id="InstallModeTypical" Value="Typical" />
+    <Property Id="Setup" Value="Setup" />
+    <Property Id="Wizard" Value="Setup Wizard" />
+    <Property Id="Progress1" Value="Installing" />
+    <Property Id="Progress2" Value="installs" />
+    <Property Id="AI_TRIAL_MESSAGE_BODY" Value="This package was created with a trial version of Advanced Installer. You may use it for evaluation purposes only." />
+    <Property Id="AiPrerequisitesColums" Value="PrereqLabel,PrereqReq,PrereqFound,PrereqAction" />
+    <Property Id="Text_Next" Value="Next" />
+    <Property Id="AI_INSTALLPERUSER" Value="2" />
+    <Property Id="IAgree" Value="No" />
+    <Property Id="ButtonText_Back" Value="&lt; &amp;Back" />
+    <Property Id="ButtonText_Next" Value="&amp;Next &gt;" />
+    <Property Id="Text_Install" Value="Install" />
+    <Property Id="AI_CommitButton" Value="ButtonText_Install" />
+    <Property Id="CompleteSetupIcon" Value="completi" />
+    <Property Id="CustomSetupIcon" Value="custicon" />
+    <Property Id="DefaultUIFont" Value="DlgFont8" />
+    <Property Id="DlgTitleFont" Value="{\DlgFontBold8}" />
+    <Property Id="ExclamationIcon" Value="exclamic" />
+    <Property Id="InfoIcon" Value="info" />
+    <Property Id="InstallerIcon" Value="insticon" />
+    <Property Id="RemoveIcon" Value="removico" />
+    <Property Id="RepairIcon" Value="repairic" />
+    <Property Id="UpDirIcon" Value="Up" />
+    <Property Id="NewDirIcon" Value="New" />
+    <Property Id="AI_FrameColor" Value="steelblue" />
+    <Property Id="AI_LOG_CHECKBOX" Value="1" />
+    <Property Id="TabBackground" Value="tabback" />
+    <Property Id="AI_PACKAGING_TOOL" Value="Advanced Installer 24.2.1 build b54a792a" />
+    <Property Id="AI_BUILD_NAME" Value="ExeBuild" />
+    <Property Id="AI_BOOTSTRAPPERLANGS" Value="1033;" />
+    <Property Id="AI_EXE_EXTRACTION_FOLDER" Value="[AppDataFolder]ABSolutions\VisionPro 1.0.0.0\install" />
+    <Property Id="AI_EXECUTION_LEVEL" Value="2" />
+    <Property Id="AI_EMBEDDED_FILES_LOCATION" Value="1" />
+    <Property Id="AI_BOOTSTRAPPERORIGINALLANG" Value="1033" />
+    <Property Id="AI_PACKAGE_TYPE" Value="Intel" />
+    <Property Id="AI_EUIMSI" Value="1" />
+    <Property Id="AI_PREREQS_DIR" Value="[AppDataFolder]ABSolutions\VisionPro\prerequisites" />
+    <CustomTable Id="AI_WinOptionalFeatureBundle">
+      <Column Id="Name" Description="Primary key, non-localized token." PrimaryKey="yes" Width="255" Category="text" Type="string" />
+      <Column Id="FeatureList" Description="Name list for features to be installed." Nullable="yes" Width="0" Category="text" Type="string" />
+      <Column Id="OSTargets" Description="Feature bundle flags." Width="4" Type="int" />
+      <Column Id="Condition" Description="Condition for the feature bundle." Width="0" Modularize="Condition" Type="string" />
+      <Column Id="Flags" Description="Feature bundle flags." Width="4" Type="int" />
+      <Row>
+        <Data Column="Name" Value="FeatureBundle" />
+        <Data Column="FeatureList" Value="IIS-DefaultDocument,IIS-HostableWebCore,IIS-StaticContent,IIS-RequestFiltering,IIS-HttpCompressionDynamic,IIS-HttpCompressionStatic,IIS-Metabase,IIS-ManagementScriptingTools" />
+        <Data Column="OSTargets" Value="1014" />
+        <Data Column="Condition" Value="( (VersionNT = 601  AND MsiNTProductType = 1) OR (VersionNT = 602  AND MsiNTProductType = 1) OR (VersionNT = 601  AND MsiNTProductType &lt;&gt; 1) OR (VersionNT = 602  AND MsiNTProductType &lt;&gt; 1) OR (VersionNT = 603  AND MsiNTProductType = 1) OR (VersionNT = 603  AND MsiNTProductType &lt;&gt; 1) OR (VersionNT = 1000 AND MsiNTProductType = 1) OR (VersionNT = 1000 AND WindowsBuild = 14393 AND MsiNTProductType &lt;&gt; 1) ) AND ( 1 )" />
+        <Data Column="Flags" Value="2" />
+      </Row>
+    </CustomTable>
+    <Binary Id="InstallDialog.jpg_1" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\InstallDialog.jpg_1" />
+    <Binary Id="InstallBanner.jpg_1" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\InstallBanner.jpg_1" />
+    <Binary Id="completi" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\completi" />
+    <Binary Id="custicon" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\custicon" />
+    <Binary Id="exclamic" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\exclamic" />
+    <Binary Id="info" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\info" />
+    <Binary Id="insticon" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\insticon" />
+    <Binary Id="removico" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\removico" />
+    <Binary Id="repairic" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\repairic" />
+    <Binary Id="Up" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\Up" />
+    <Binary Id="New" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\New" />
+    <Binary Id="tabback" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\tabback" />
+    <Binary Id="Prereq.dll" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\Prereq.dll" />
+    <Binary Id="ProductIcon.ico" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\ProductIcon.ico" />
+    <Binary Id="CustomActions.Common.CA.dll" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\CustomActions.Common.CA.dll" />
+    <Binary Id="SoftwareDetector.dll" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\SoftwareDetector.dll" />
+    <Binary Id="aicustact.dll" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\aicustact.dll" />
+    <Binary Id="aipackagechainer.exe" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\aipackagechainer.exe" />
+    <Binary Id="file_deleter.ps1" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\file_deleter.ps1" />
+    <Binary Id="iis.dll" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\iis.dll" />
+    <Binary Id="cmdlinkarrow" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\cmdlinkarrow" />
+    <Binary Id="lzmaextractor.dll" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\lzmaextractor.dll" />
+    <Binary Id="WinOptionalFeatures.dll" SourceFile="f:\TestBinary\Installer\ABSlnVMS\extracted\Binary\WinOptionalFeatures.dll" />
+    <CustomTable Id="AI_ControlEx">
+      <Column Id="Dialog_" Description="External key to the Dialog table, name of the dialog." KeyTable="Dialog" KeyColumn="1" PrimaryKey="yes" Width="72" Category="identifier" Modularize="Column" Type="string" />
+      <Column Id="Control" Description="Name of the control. This name must be unique within a dialog, but can repeat on different dialogs. " PrimaryKey="yes" Width="50" Category="identifier" Modularize="Column" Type="string" />
+      <Column Id="Type" Description="The type of the control." Width="20" Category="identifier" Modularize="Column" Type="string" />
+      <Column Id="Parent" Description="Parent control, if it has one." KeyTable="Control" KeyColumn="2" Nullable="yes" Width="50" Category="identifier" Modularize="Column" Type="string" />
+      <Column Id="Attributes" Description="A 32-bit word that specifies the attribute flags to be applied to this control." MaxValue="2147483647" MinValue="0" Nullable="yes" Width="4" Type="int" />
+      <Column Id="Data" Description="Extended information about the extended control" Nullable="yes" Width="0" Category="formatted" Modularize="Property" Type="string" />
+      <Row>
+        <Data Column="Dialog_" Value="PrerequisitesDlg" />
+        <Data Column="Control" Value="PrerequisiteSelector" />
+        <Data Column="Type" Value="PrerequisiteSelector" />
+        <Data Column="Attributes" Value="0" />
+      </Row>
+    </CustomTable>
+    <CustomTable Id="AI_IIsAppPool">
+      <Column Id="AppPoolId" Description="Table ID." MaxValue="32767" MinValue="0" PrimaryKey="yes" Width="2" Type="int" />
+      <Column Id="Name" Description="The name of the application pool." Width="255" Category="formatted" Modularize="Property" Type="string" />
+      <Column Id="Condition" Description="Condition for installing the application pool." Width="0" Category="condition" Modularize="Condition" Type="string" />
+      <Column Id="Flags" Description="Configuration flags for application pool." Nullable="yes" Width="25" Category="text" Type="string" />
+      <Column Id="ManagedRuntimeVersion" Description="ASP.NET version of the application pool." Nullable="yes" Width="12" Category="text" Type="string" />
+      <Column Id="PeriodicRestartSchedule" Description="Application Pool Recycling." Nullable="yes" Width="0" Category="text" Type="string" />
+      <Column Id="PeriodicRestartTime" Description="Application Pool Recycling." MaxValue="2147483647" MinValue="-1" Width="4" Type="int" />
+      <Column Id="PeriodicRestartRequests" Description="Application Pool Recycling." MaxValue="2147483647" MinValue="-1" Width="4" Type="int" />
+      <Column Id="PeriodicRestartMemory" Description="Application Pool Recycling." MaxValue="2147483647" MinValue="-1" Width="4" Type="int" />
+      <Column Id="PeriodicRestartPrivateMemory" Description="Application Pool Recycling." MaxValue="2147483647" MinValue="-1" Width="4" Type="int" />
+      <Column Id="LogEventOnRecycle" Description="Application Pool Recycling." MaxValue="32767" MinValue="-1" Width="2" Type="int" />
+      <Column Id="IdleTimeout" Description="Application Pool Performance." MaxValue="2147483647" MinValue="-1" Width="4" Type="int" />
+      <Column Id="QueueLength" Description="Application Pool Performance." MaxValue="2147483647" MinValue="-1" Width="4" Type="int" />
+      <Column Id="CPULimit" Description="Application Pool Performance." MaxValue="2147483647" MinValue="-1" Width="4" Type="int" />
+      <Column Id="CPUResetInterval" Description="Application Pool Performance." MaxValue="2147483647" MinValue="-1" Width="4" Type="int" />
+      <Column Id="MaxProcesses" Description="Application Pool Performance." MaxValue="32767" MinValue="-1" Width="2" Type="int" />
+      <Column Id="PingInterval" Description="Application Pool Health." MaxValue="2147483647" MinValue="-1" Width="4" Type="int" />
+      <Column Id="RapidFailProtectionInterval" Description="Application Pool Health." MaxValue="2147483647" MinValue="-1" Width="4" Type="int" />
+      <Column Id="RapidFailProtectionMaxCrashes" Description="Application Pool Health." MaxValue="2147483647" MinValue="-1" Width="4" Type="int" />
+      <Column Id="StartupTimeLimit" Description="Application Pool Health." MaxValue="2147483647" MinValue="-1" Width="4" Type="int" />
+      <Column Id="ShutdownTimeLimit" Description="Application Pool Health." MaxValue="2147483647" MinValue="-1" Width="4" Type="int" />
+      <Column Id="WAMUserName" Description="Username for application pool identity." Nullable="yes" Width="255" Category="formatted" Modularize="Property" Type="string" />
+      <Column Id="WAMUserPass" Description="Password (crypted) for application pool identity." Nullable="yes" Width="255" Category="text" Type="string" />
+      <Column Id="WAMUserPassProp" Description="Password property for application pool identity." Nullable="yes" Width="72" Category="identifier" Modularize="Column" Type="string" />
+      <Row>
+        <Data Column="AppPoolId" Value="0" />
+        <Data Column="Name" Value="VisionPro AppPool" />
+        <Data Column="Condition" Value="Not Installed" />
+        <Data Column="Flags" Value="69733" />
+        <Data Column="ManagedRuntimeVersion" Value="v4.0" />
+        <Data Column="PeriodicRestartTime" Value="-1" />
+        <Data Column="PeriodicRestartRequests" Value="-1" />
+        <Data Column="PeriodicRestartMemory" Value="-1" />
+        <Data Column="PeriodicRestartPrivateMemory" Value="-1" />
+        <Data Column="LogEventOnRecycle" Value="-1" />
+        <Data Column="IdleTimeout" Value="-1" />
+        <Data Column="QueueLength" Value="-1" />
+        <Data Column="CPULimit" Value="-1" />
+        <Data Column="CPUResetInterval" Value="-1" />
+        <Data Column="MaxProcesses" Value="-1" />
+        <Data Column="PingInterval" Value="-1" />
+        <Data Column="RapidFailProtectionInterval" Value="-1" />
+        <Data Column="RapidFailProtectionMaxCrashes" Value="-1" />
+        <Data Column="StartupTimeLimit" Value="-1" />
+        <Data Column="ShutdownTimeLimit" Value="-1" />
+      </Row>
+    </CustomTable>
+    <UI>
+      <ProgressText Action="CostFinalize" Message="Computing space requirements" />
+      <ProgressText Action="CostInitialize" Message="Computing space requirements" />
+      <ProgressText Action="InstallValidate" Message="Validating install" />
+      <ProgressText Action="CreateShortcuts" Message="Creating shortcuts" Template="Shortcut: [1]" />
+      <ProgressText Action="MsiPublishAssemblies" Message="Publishing assembly information" Template="Application Context:[1], Assembly Name:[2]" />
+      <ProgressText Action="PublishComponents" Message="Publishing Qualified Components" Template="Component ID: [1], Qualifier: [2]" />
+      <ProgressText Action="PublishFeatures" Message="Publishing Product Features" Template="Feature: [1]" />
+      <ProgressText Action="PublishProduct" Message="Publishing product information" />
+      <ProgressText Action="RegisterClassInfo" Message="Registering Class servers" Template="Class Id: [1]" />
+      <ProgressText Action="RegisterExtensionInfo" Message="Registering extension servers" Template="Extension: [1]" />
+      <ProgressText Action="RegisterMIMEInfo" Message="Registering MIME info" Template="MIME Content Type: [1], Extension: [2]" />
+      <ProgressText Action="RegisterProgIdInfo" Message="Registering program identifiers" Template="ProgId: [1]" />
+      <ProgressText Action="AppSearch" Message="Searching for installed applications" Template="Property: [1], Signature: [2]" />
+      <ProgressText Action="LaunchConditions" Message="Evaluating launch conditions" />
+      <ProgressText Action="AI_DownloadPrereq" Message="Downloading prerequisite software" Template="Downloading [1]{[2] completed}" />
+      <ProgressText Action="AI_ExtractPrereq" Message="Extracting prerequisite software" Template="Extracting [1]{[2] completed}" />
+      <ProgressText Action="AI_InstallPrePrerequisite" Message="Configuring prerequisite software" Template="[1]" />
+      <ProgressText Action="AI_VerifyPrePrereq" Message="Verifying prerequisites" Template="[1] was not installed correctly." />
+      <ProgressText Action="AI_ConfigureChainer" Message="Configuring prerequisites launcher" Template="Configure Launcher" />
+      <ProgressText Action="AI_IIsInstall" Message="Generating actions to configure Internet Information Services" />
+      <ProgressText Action="MoveFiles" Message="Moving files" Template="File: [1],  Directory: [9],  Size: [6]" />
+      <ProgressText Action="AI_IIsConfig" Message="Configuring Internet Information Services" Template="Installing &quot;[1]&quot;" />
+      <ProgressText Action="BindImage" Message="Binding executables" Template="File: [1]" />
+      <ProgressText Action="AI_ExtractFiles" Message="Extracting files from archive" />
+      <ProgressText Action="RegisterProduct" Message="Registering product" />
+      <ProgressText Action="AI_IIsRollback" Message="Rolling back IIS configuration" Template="Restoring metabase configuration." />
+      <ProgressText Action="AI_IIsRemove" Message="Configuring Internet Information Services" Template="Removing &quot;[1]&quot;" />
+      <ProgressText Action="AI_IIsUninstall" Message="Generating actions to configure Internet Information Services" />
+      <ProgressText Action="RegisterTypeLibraries" Message="Registering type libraries" Template="LibID: [1]" />
+      <ProgressText Action="UnpublishProduct" Message="Unpublishing product information" />
+      <ProgressText Action="RMCCPSearch" Message="Searching for qualifying products" />
+      <ProgressText Action="AI_VerifyPrereq" Message="Verifying prerequisites" Template="[1] was not installed correctly." />
+      <ProgressText Action="AI_WinOptFeaturesConfig" Message="Configuring Windows features." Template="Configuring Windows features." />
+      <ProgressText Action="CreateFolders" Message="Creating folders" Template="Folder: [1]" />
+      <ProgressText Action="AI_WinOptFeaturesInstall" Message="Generating actions to configure Windows features." Template="Configuring Windows features." />
+      <ProgressText Action="UnregisterClassInfo" Message="Unregister Class servers" Template="Class Id: [1]" />
+      <ProgressText Action="RemoveExistingProducts" Message="Removing applications" Template="Application: [1], Command line: [2]" />
+      <ProgressText Action="Advertise" Message="Advertising application" />
+      <ProgressText Action="AllocateRegistrySpace" Message="Allocating registry space" Template="Free space: [1]" />
+      <ProgressText Action="ProcessComponents" Message="Updating component registration" />
+      <ProgressText Action="InstallServices" Message="Installing new services" Template="Service: [2]" />
+      <ProgressText Action="CCPSearch" Message="Searching for qualifying products" />
+      <ProgressText Action="DeleteServices" Message="Deleting services" Template="Service: [1]" />
+      <ProgressText Action="DuplicateFiles" Message="Creating duplicate files" Template="File: [1],  Directory: [9],  Size: [6]" />
+      <ProgressText Action="FileCost" Message="Computing space requirements" />
+      <ProgressText Action="FindRelatedProducts" Message="Searching for related applications" Template="Found application: [1]" />
+      <ProgressText Action="GenerateScript" Message="Generating script operations for action:" Template="[1]" />
+      <ProgressText Action="InstallAdminPackage" Message="Copying network install files" Template="File: [1], Directory: [9], Size: [6]" />
+      <ProgressText Action="RemoveDuplicateFiles" Message="Removing duplicated files" Template="File: [1], Directory: [9]" />
+      <ProgressText Action="InstallFiles" Message="Copying new files" Template="File: [1],  Directory: [9],  Size: [6]" />
+      <ProgressText Action="RemoveRegistryValues" Message="Removing system registry values" Template="Key: [1], Name: [2]" />
+      <ProgressText Action="PatchFiles" Message="Patching files" Template="File: [1],  Directory: [2],  Size: [3]" />
+      <ProgressText Action="InstallODBC" Message="Installing ODBC components" />
+      <ProgressText Action="InstallSFPCatalogFile" Message="Installing system catalog" Template="File: [1],  Dependencies: [2]" />
+      <ProgressText Action="MigrateFeatureStates" Message="Migrating feature states from related applications" Template="Application: [1]" />
+      <ProgressText Action="UnregisterExtensionInfo" Message="Unregistering extension servers" Template="Extension: [1]" />
+      <ProgressText Action="MsiUnpublishAssemblies" Message="Unpublishing assembly information" Template="Application Context:[1], Assembly Name:[2]" />
+      <ProgressText Action="RegisterComPlus" Message="Registering COM+ Applications and Components" Template="AppId: [1]{{, AppType: [2], Users: [3], RSN: [4]}}" />
+      <ProgressText Action="RegisterFonts" Message="Registering fonts" Template="Font: [1]" />
+      <ProgressText Action="WriteIniValues" Message="Writing INI files values" Template="File: [1],  Section: [2],  Key: [3], Value: [4]" />
+      <ProgressText Action="WriteRegistryValues" Message="Writing system registry values" Template="Key: [1], Name: [2], Value: [3]" />
+      <ProgressText Action="RegisterUser" Message="Registering user" />
+      <ProgressText Action="RemoveEnvironmentStrings" Message="Updating environment strings" Template="Name: [1], Value: [2], Action [3]" />
+      <ProgressText Action="RemoveFiles" Message="Removing files" Template="File: [1], Directory: [9]" />
+      <ProgressText Action="RemoveFolders" Message="Removing folders" Template="Folder: [1]" />
+      <ProgressText Action="RemoveIniValues" Message="Removing INI files entries" Template="File: [1],  Section: [2],  Key: [3], Value: [4]" />
+      <ProgressText Action="RemoveODBC" Message="Removing ODBC components" />
+      <ProgressText Action="RemoveShortcuts" Message="Removing shortcuts" Template="Shortcut: [1]" />
+      <ProgressText Action="Rollback" Message="Rolling back action:" />
+      <ProgressText Action="RollbackCleanup" Message="Removing backup files" Template="File: [1]" />
+      <ProgressText Action="SelfRegModules" Message="Registering modules" Template="File: [1], Folder: [2]" />
+      <ProgressText Action="SelfUnregModules" Message="Unregistering modules" Template="File: [1], Folder: [2]" />
+      <ProgressText Action="SetODBCFolders" Message="Initializing ODBC directories" />
+      <ProgressText Action="StartServices" Message="Starting services" Template="Service: [1]" />
+      <ProgressText Action="StopServices" Message="Stopping services" Template="Service: [1]" />
+      <ProgressText Action="UnmoveFiles" Message="Removing moved files" Template="File: [1], Directory: [9]" />
+      <ProgressText Action="UnpublishComponents" Message="Unpublishing Qualified Components" Template="Component ID: [1], Qualifier: [2]" />
+      <ProgressText Action="UnpublishFeatures" Message="Unpublishing Product Features" Template="Feature: [1]" />
+      <ProgressText Action="UnregisterComPlus" Message="Unregistering COM+ Applications and Components" Template="AppId: [1]{{, AppType: [2]}}" />
+      <ProgressText Action="UnregisterFonts" Message="Unregistering fonts" Template="Font: [1]" />
+      <ProgressText Action="UnregisterMIMEInfo" Message="Unregistering MIME info" Template="MIME Content Type: [1], Extension: [2]" />
+      <ProgressText Action="UnregisterProgIdInfo" Message="Unregistering program identifiers" Template="ProgId: [1]" />
+      <ProgressText Action="UnregisterTypeLibraries" Message="Unregistering type libraries" Template="LibID: [1]" />
+      <ProgressText Action="WriteEnvironmentStrings" Message="Updating environment strings" Template="Name: [1], Value: [2], Action [3]" />
+      <ProgressText Action="AI_ExtractLzma" Message="Extracting files from archive" />
+      <ProgressText Action="AI_DeleteRLzma" Message="Deleting files extracted from archive" />
+      <ProgressText Action="AI_DeleteLzma" Message="Deleting files extracted from archive" />
+      <ProgressText Action="AI_WinOptFeaturesUninstall" Message="Generating actions to configure Windows features." Template="Removing configured Windows features." />
+      <ProgressText Action="AI_WinOptFeaturesRollback" Message="Rolling back configured Windows features." Template="Rolling back configured Windows features." />
+      <ProgressText Action="AI_WinOptFeaturesRemove" Message="Removing configured Windows features." Template="Removing configured Windows features." />
+      <ProgressText Action="AI_InstallPrerequisite" Message="Configuring prerequisite software" Template="[1]" />
+      <ProgressText Action="AI_InstallPostPrerequisite" Message="Configuring prerequisite software" Template="[1]" />
+    </UI>
+    <CustomTable Id="BootstrapperUISequence">
+      <Column Id="Action" Description="Name of action to invoke, either in the engine or the handler DLL." PrimaryKey="yes" Width="72" Category="identifier" Modularize="Column" Type="string" />
+      <Column Id="Condition" Description="Optional expression which skips the action if evaluates to expFalse.If the expression syntax is invalid, the engine will terminate, returning iesBadActionData." Nullable="yes" Width="0" Category="condition" Modularize="Condition" Type="string" />
+      <Column Id="Sequence" Description="Number that determines the sort order in which the actions are to be executed.  Leave blank to suppress action." MaxValue="32767" MinValue="-4" Nullable="yes" Width="2" Type="int" />
+      <Row>
+        <Data Column="Action" Value="AI_AppSearchEx" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER" />
+        <Data Column="Sequence" Value="252" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="AppSearch" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER" />
+        <Data Column="Sequence" Value="250" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="AI_DetectSoftware" />
+        <Data Column="Sequence" Value="101" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="PreparePrereqDlg" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER" />
+        <Data Column="Sequence" Value="200" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="ProgressPrereqDlg" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER AND (AI_MISSING_PREREQS OR (NOT AI_PrereqsFulfilled))" />
+        <Data Column="Sequence" Value="550" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="LaunchConditions" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER AND (NOT Installed) AND AI_BOOTSTRAPPER_CHECK_LC" />
+        <Data Column="Sequence" Value="350" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="SearchPrereq" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER" />
+        <Data Column="Sequence" Value="400" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="FinishPrereqSearch" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER" />
+        <Data Column="Sequence" Value="450" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="ProcessPrereq" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER AND AI_MISSING_PREREQS" />
+        <Data Column="Sequence" Value="600" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="FinishPrereqInstall" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER AND AI_MISSING_PREREQS" />
+        <Data Column="Sequence" Value="650" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="ProcessInstances" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER" />
+        <Data Column="Sequence" Value="700" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="FinishProcessInstances" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER AND AI_EXIST_INSTANCES AND AI_INSTANCE_SELECTED" />
+        <Data Column="Sequence" Value="800" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="ListPrereqs" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER AND LIST_PREREQ" />
+        <Data Column="Sequence" Value="900" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="WelcomePrereqDlg" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER AND (NOT AI_BOOTSTRAPPER_RESUME) AND (AI_MISSING_PREREQS OR (NOT AI_PrereqsFulfilled))" />
+        <Data Column="Sequence" Value="500" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="AI_BACKUP_AI_SETUPEXEPATH" />
+        <Data Column="Sequence" Value="249" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="AI_RESTORE_AI_SETUPEXEPATH" />
+        <Data Column="Condition" Value="AI_SETUPEXEPATH_ORIGINAL" />
+        <Data Column="Sequence" Value="251" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="AI_DownloadPrereq" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER AND (NOT AI_PrereqsFulfilled)" />
+        <Data Column="Sequence" Value="695" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="AI_ExtractPrereq" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER AND (NOT AI_PrereqsFulfilled)" />
+        <Data Column="Sequence" Value="696" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="AI_InstallPrePrerequisite" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER AND (NOT AI_PrereqsFulfilled)" />
+        <Data Column="Sequence" Value="697" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="AI_VerifyPrePrereq" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER AND (NOT AI_PrereqsFulfilled)" />
+        <Data Column="Sequence" Value="698" />
+      </Row>
+      <Row>
+        <Data Column="Action" Value="AI_CleanPrePrereq" />
+        <Data Column="Condition" Value="AI_BOOTSTRAPPER AND (NOT AI_PrereqsFulfilled)" />
+        <Data Column="Sequence" Value="699" />
+      </Row>
+    </CustomTable>
+    <SummaryInformation Keywords="Installer, MSI, Database" />
+    <AdminUISequence>
+      <CostInitialize Sequence="800" />
+      <FileCost Sequence="900" />
+      <CostFinalize Sequence="1000" />
+      <ExecuteAction Sequence="1300" />
+    </AdminUISequence>
+  </Package>
+</Wix>

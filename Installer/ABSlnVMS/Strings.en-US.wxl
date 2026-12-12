@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Dialog titles include the version text, like the Advanced Installer dialogs did ("VisionPro 10 R1, Update 1"). -->
+<WixLocalization Culture="en-US" xmlns="http://wixtoolset.org/schemas/v4/wxl">
+  <String Id="WelcomeEulaDlgTitle" Value="{\WixUI_Font_Title}Please read the [ProductName][VERSION_TEXT_LONG] License Agreement" />
+  <String Id="ExitDialogTitle" Value="{\WixUI_Font_Bigger}Completing the [ProductName][VERSION_TEXT_LONG] Setup Wizard" />
+  <String Id="FatalErrorTitle" Value="{\WixUI_Font_Bigger}The [ProductName][VERSION_TEXT_LONG] Setup Wizard ended prematurely" />
+  <String Id="UserExitTitle" Value="{\WixUI_Font_Bigger}The [ProductName][VERSION_TEXT_LONG] Setup Wizard was interrupted" />
+  <String Id="MaintenanceWelcomeDlgTitle" Value="{\WixUI_Font_Bigger}Welcome to the [ProductName][VERSION_TEXT_LONG] Setup Wizard" />
+  <String Id="ResumeDlgTitle" Value="{\WixUI_Font_Bigger}Resuming the [ProductName][VERSION_TEXT_LONG] Setup Wizard" />
+  <String Id="PrepareDlgTitle" Value="{\WixUI_Font_Bigger}Welcome to the [ProductName][VERSION_TEXT_LONG] Setup Wizard" />
+</WixLocalization>

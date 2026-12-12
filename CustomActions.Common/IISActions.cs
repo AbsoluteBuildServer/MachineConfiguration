@@ -122,6 +122,53 @@ namespace CustomActions.Common
             return ActionResult.Success;
         }
 
+        /// <summary>
+        /// Removes the Write permission (IIS "accessPolicy" of the handlers section) from a web site.
+        /// Runs after IIS_RestoreBackup, because the restored configuration of older versions grants Write.
+        /// CustomActionData: webSiteName=...
+        /// </summary>
+        [CustomAction]
+        public static ActionResult IIS_RemoveWriteAccess(Session session)
+        {
+            const int AccessPolicyWrite = 2;
+
+            var webSiteName = session.GetActionData(IISActions.WEB_SITE_NAME, "");
+            if (string.IsNullOrEmpty(webSiteName))
+            {
+                session.Log("IIS_RemoveWriteAccess: '{0}' parameter is empty.", WEB_SITE_NAME);
+                return ActionResult.Success;
+            }
+
+            try
+            {
+                using (var manager = new ServerManager())
+                {
+                    if (manager.Sites[webSiteName] == null)
+                    {
+                        session.Log("IIS_RemoveWriteAccess: Web site '{0}' was not found.", webSiteName);
+                        return ActionResult.Success;
+                    }
+
+                    var section = manager.GetApplicationHostConfiguration().GetSection("system.webServer/handlers", webSiteName);
+                    var accessPolicy = Convert.ToInt32(section["accessPolicy"]);
+                    session.Log("IIS_RemoveWriteAccess: Web site '{0}' accessPolicy = {1}.", webSiteName, accessPolicy);
+
+                    if ((accessPolicy & AccessPolicyWrite) != 0)
+                    {
+                        section["accessPolicy"] = accessPolicy & ~AccessPolicyWrite;
+                        manager.CommitChanges();
+                        session.Log("IIS_RemoveWriteAccess: Write permission removed from web site '{0}'.", webSiteName);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                session.Log("IIS_RemoveWriteAccess: Failed for web site '{0}'. {1}{2}", webSiteName, Environment.NewLine, ex);
+            }
+
+            return ActionResult.Success;
+        }
+
         [CustomAction]
         public static ActionResult IIS_RestoreBackup(Session session)
         {
@@ -256,16 +303,22 @@ namespace CustomActions.Common
         public static ActionResult IIS_RemoveAllOtherWebSites(Session session)
         {
             var webSiteName = session.GetActionData(IISActions.WEB_SITE_NAME, "");
-            var iisAlreadyInstalled = session.GetActionData(IISActions.IIS_ALREADY_INSTALLED, "0");
+            var iisAlreadyInstalled = session.GetActionData(IISActions.IIS_ALREADY_INSTALLED, "");
 
             if (string.IsNullOrEmpty(webSiteName))
             {
                 session.Log("IIS_RemoveAllOtherWebSites: '{0}' parameter is empty.", WEB_SITE_NAME);
                 return ActionResult.Success;
             }
-            if (string.IsNullOrEmpty(iisAlreadyInstalled))
+
+            //
+            // Only clean up IIS when this setup installed it ("0" = IIS was not installed before the setup ran).
+            // If IIS was already there, its web sites belong to the customer and must be kept.
+            // Any other value, or no value, keeps the web sites.
+            //
+            if (iisAlreadyInstalled.Trim() != "0")
             {
-                session.Log("IIS_RemoveAllOtherWebSites: '{0}' parameter is empty.", IIS_ALREADY_INSTALLED);
+                session.Log("IIS_RemoveAllOtherWebSites: '{0}' is '{1}'. IIS was already installed (or unknown), so other web sites are kept.", IIS_ALREADY_INSTALLED, iisAlreadyInstalled);
                 return ActionResult.Success;
             }
 

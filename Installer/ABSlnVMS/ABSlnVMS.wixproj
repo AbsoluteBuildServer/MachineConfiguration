@@ -1,0 +1,34 @@
+﻿<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <OutputType>Package</OutputType>
+    <OutputName>VisionPro_VMS</OutputName>
+    <Platform>x86</Platform>
+    <!-- 1044: 8.3 short names kept identical to the Advanced Installer build. -->
+    <SuppressSpecificWarnings>1044</SuppressSpecificWarnings>
+    <!-- Same package layout as the Advanced Installer build, which skipped these checks:
+         ICE38/43/57: Start-menu shortcut/folder in a per-machine component with a file key path.
+         ICE99: the WindowsVolume directory takes its path from the WindowsVolume property on purpose.
+         ICE80: 32-bit package (Template ";1033", as before) containing 64-bit components from the modules. -->
+    <SuppressIces>ICE38;ICE43;ICE57;ICE80;ICE99</SuppressIces>
+    <AipDir>$(MSBuildThisFileDirectory)..\..</AipDir>
+    <DefineConstants>
+      AipDir=$(AipDir);
+      CustomActionsDll=$(AipDir)\CustomActions.Common\bin\Debug\CustomActions.Common.CA.dll
+    </DefineConstants>
+    <Cultures>en-US</Cultures>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Remove="extracted\**" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+    <PackageReference Include="WixToolset.Iis.wixext" Version="5.0.2" />
+    <PackageReference Include="WixToolset.Util.wixext" Version="5.0.2" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Module_AS\Module_AS.wixproj" />
+    <ProjectReference Include="..\Module_NVR\Module_NVR.wixproj" />
+    <ProjectReference Include="..\Module_SNMP\Module_SNMP.wixproj" />
+    <ProjectReference Include="..\Module_WEB\Module_WEB.wixproj" />
+  </ItemGroup>
+</Project>

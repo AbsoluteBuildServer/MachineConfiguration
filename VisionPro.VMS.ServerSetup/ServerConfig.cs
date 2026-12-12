@@ -110,7 +110,9 @@ namespace VisionPro.VMS.ServerSetup
                 {
                     case Options.AllInOne:
                         RunAndCatchException(exceptions, () => { WebSite.Start(); });
-                        RunAndCatchException(exceptions, () => { Shortcut.Create(); });
+                        // The installer now creates the all-users ABSLogo.lnk desktop shortcut;
+                        // remove the per-user one older versions made so there is only one.
+                        RunAndCatchException(exceptions, () => { Shortcut.Delete(); });
                         RunAndCatchException(exceptions, () => { TaskSchedular.Create(taskSchedularName_AS, systrayFilePath_AS); });
                         RunAndCatchException(exceptions, () => { TaskSchedular.Create(taskSchedularName_NVR, systrayFilePath_NVR); });
                         RunAndCatchException(exceptions, () => { Service.SetAutomatic(serviceName_NVR); });
@@ -135,7 +137,8 @@ namespace VisionPro.VMS.ServerSetup
 
                     case Options.AS:
                         RunAndCatchException(exceptions, () => { WebSite.Start(); });
-                        RunAndCatchException(exceptions, () => { Shortcut.Create(); });
+                        // See AllInOne: the installer owns the desktop shortcut now.
+                        RunAndCatchException(exceptions, () => { Shortcut.Delete(); });
                         RunAndCatchException(exceptions, () => { TaskSchedular.Create(taskSchedularName_AS, systrayFilePath_AS); });
                         RunAndCatchException(exceptions, () => { TaskSchedular.Delete(taskSchedularName_NVR); });
                         RunAndCatchException(exceptions, () => { Service.Stop(serviceName_NVR); });

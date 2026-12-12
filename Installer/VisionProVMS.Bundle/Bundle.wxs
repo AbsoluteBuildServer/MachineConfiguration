@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+  VisionPro VMS setup EXE (replaces the Advanced Installer EXE build of ABSlnVMS.aip).
+  Name and Version matter: AppServer central upgrade finds setup files by ProductName "VisionPro VMS"
+  and the installed system by the Add/Remove Programs entry "VisionPro VMS".
+
+  Command line (standard WiX setup switches):
+    VisionPro_VMS_x.y.z.w.exe [/quiet] [/log "file"] [INSTALL_SILENT=yes] [EXPORT_DATABASE=xml EXPORT_DIRECTORY="dir"] [CHK_CLEANUP=1]
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:bal="http://wixtoolset.org/schemas/v4/wxs/bal"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+
+  <Bundle Name="VisionPro VMS"
+          Manufacturer="ABSolutions"
+          Version="!(bind.packageVersion.VisionProVmsMsi)"
+          UpgradeCode="{96A206C3-2851-4546-B53B-F4D1832AA42B}"
+          IconSourceFile="$(var.AipDir)\Install files\ABSlnLogo.ico">
+
+    <!-- No bundle screens: the MSI shows its own dialogs (welcome/license, progress, finish), like before. -->
+    <BootstrapperApplication>
+      <bal:WixStandardBootstrapperApplication Theme="none" />
+    </BootstrapperApplication>
+
+    <!-- Values that can be set on the command line and are passed to the MSI. -->
+    <Variable Name="INSTALL_SILENT" Value="no" bal:Overridable="yes" />
+    <Variable Name="EXPORT_DATABASE" Value="no" bal:Overridable="yes" />
+    <Variable Name="EXPORT_DIRECTORY" Value="empty" bal:Overridable="yes" />
+    <Variable Name="CHK_CLEANUP" bal:Overridable="yes" />
+
+    <!-- Prerequisite detection (same checks as the .aip). -->
+    <util:RegistrySearch Id="NetFx48Release" Variable="NetFx48Release" Root="HKLM" Key="SOFTWARE\Microsoft\NET Framework Setup\NDP\v4\Full" Value="Release" Result="value" Bitness="always64" />
+    <!-- IIS present before this setup? Searches run before any package, so this is the state before EnableIisFeatures. -->
+    <util:RegistrySearch Id="IisInstalledBefore" Variable="IisInstalledBefore" Root="HKLM" Key="SOFTWARE\Microsoft\InetStp" Value="MajorVersion" Result="exists" Bitness="always64" />
+    <util:RegistrySearch Id="NtpService" Variable="NtpInstalled" Root="HKLM" Key="SYSTEM\CurrentControlSet\Services\NTP" Result="exists" Bitness="always64" />
+
+    <Chain>
+      <!-- Exporting the MSI database (central upgrade) must not install anything, so prerequisites are skipped then. -->
+      <ExePackage Id="NetFx48Web"
+                  SourceFile="$(var.AipDir)\Prerequisites\.NET Framework 4.8\ndp48-web.exe"
+                  DetectCondition="NetFx48Release &gt;= 528040"
+                  InstallCondition="EXPORT_DATABASE = &quot;no&quot;"
+                  InstallArguments="/q /norestart"
+                  Permanent="yes" Vital="yes">
+        <ExitCode Value="1641" Behavior="forceReboot" />
+        <ExitCode Value="3010" Behavior="scheduleReboot" />
+      </ExePackage>
+
+      <ExePackage Id="MeinbergNTP"
+                  SourceFile="$(var.AipDir)\Prerequisites\NTP\NTP.exe"
+                  DetectCondition="NtpInstalled"
+                  InstallCondition="EXPORT_DATABASE = &quot;no&quot;"
+                  InstallArguments="/q /norestart"
+                  Permanent="yes" Vital="yes" />
+
+      <!-- IIS features from the .aip (WinOptionalFeatureBundle). Must be on before the MSI configures IIS. Re-running is harmless. -->
+      <ExePackage Id="EnableIisFeatures"
+                  SourceFile="$(var.EnableWindowsFeatures.TargetPath)"
+                  DetectCondition="0"
+                  InstallCondition="EXPORT_DATABASE = &quot;no&quot;"
+                  InstallArguments="IIS-DefaultDocument IIS-HostableWebCore IIS-StaticContent IIS-RequestFiltering IIS-HttpCompressionDynamic IIS-HttpCompressionStatic IIS-Metabase IIS-ManagementScriptingTools"
+                  Permanent="yes" Vital="yes">
+        <ExitCode Value="3010" Behavior="scheduleReboot" />
+      </ExePackage>
+
+      <MsiPackage Id="VisionProVmsMsi" SourceFile="$(var.ABSlnVMS.TargetPath)" bal:DisplayInternalUICondition="1">
+        <MsiProperty Name="AI_SETUPEXEPATH" Value="[WixBundleOriginalSource]" />
+        <MsiProperty Name="INSTALL_SILENT" Value="[INSTALL_SILENT]" />
+        <MsiProperty Name="EXPORT_DATABASE" Value="[EXPORT_DATABASE]" />
+        <MsiProperty Name="EXPORT_DIRECTORY" Value="[EXPORT_DIRECTORY]" />
+        <MsiProperty Name="CHK_CLEANUP" Value="[CHK_CLEANUP]" />
+        <!-- 1 = IIS was installed before this setup, 0 = this setup installed it (then other IIS sites are removed). -->
+        <MsiProperty Name="IIS_ALREADY_INSTALLED" Value="[IisInstalledBefore]" />
+      </MsiPackage>
+    </Chain>
+  </Bundle>
+</Wix>
