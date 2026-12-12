@@ -185,8 +185,15 @@ try {
         Write-Step "Build $sln"
         $n = [IO.Path]::GetFileNameWithoutExtension($sln)
         Invoke-Logged "$n-restore" $msbuild @($sln, '-t:restore', '-p:RestorePackagesConfig=true', '-p:Configuration=Release', '-v:m', '-nologo') $as | Out-Null
-        Invoke-Logged "$n-build" $msbuild @($sln, '-p:Configuration=Release', '-p:Platform=Any CPU', '-m', '-v:m', '-nologo',
-            '-p:CopyRetryCount=10', '-p:CopyRetryDelayMilliseconds=3000', "-bl:$logDir\$n.binlog") $as | Out-Null
+        $buildArgs = @($sln, '-p:Configuration=Release', '-p:Platform=Any CPU', '-v:m', '-nologo',
+            '-p:CopyRetryCount=10', '-p:CopyRetryDelayMilliseconds=3000')
+        if (-not (Invoke-Logged "$n-build" $msbuild ($buildArgs + @('-m', "-bl:$logDir\$n.binlog")) $as -AllowFail)) {
+            # In a parallel build several projects copy the same dependency (e.g. Quartz.dll) into the shared
+            # AppServer\bin\Release at once, and one copy can fail with "Access is denied" (MSBuild does not retry that).
+            # Build once more, one project at a time; what already built is skipped.
+            Write-Host "  retrying $sln without parallel build" -ForegroundColor Yellow
+            Invoke-Logged "$n-build-retry" $msbuild ($buildArgs + @('-m:1', "-bl:$logDir\$n-retry.binlog")) $as | Out-Null
+        }
     }
 
     # ------------------------------------------------------------ 3. web client
