@@ -183,6 +183,46 @@ try {
         }
     }
 
+    # ------------------------------------------------------------ version
+    # Every build gets the next version MAJOR.MINOR.BUILD.0:
+    #   MAJOR.MINOR  from VisionPro.VMS.ServerSetup\Properties\AssemblyInfo.cs (change them there for a new release line)
+    #   BUILD        a counter kept in the build root (build-number.txt), one higher on every build
+    # Windows Installer compares only the first three parts when upgrading, so the counter must be the third part.
+    # The version is written into the Server Setup AssemblyInfo of the build root clone (reset by the next sync);
+    # the MSI, the bundle, the file names and the release tag all take it from there.
+    # Set $env:ABS_VERSION (for example 1.1.0.0) to build a specific version instead.
+    Write-Step 'Version'
+    $asmInfo = Join-Path $BuildRoot 'MachineConfiguration-main\VisionPro.VMS.ServerSetup\Properties\AssemblyInfo.cs'
+    $asmText = Get-Content $asmInfo -Raw
+    if ($env:ABS_VERSION) {
+        $version = $env:ABS_VERSION.Trim()
+        if ($version -notmatch '^(\d+)\.(\d+)\.(\d+)\.(\d+)$') { throw "ABS_VERSION '$version' must have four numeric parts." }
+        $buildNo = [int]$Matches[3]
+    } else {
+        if ($asmText -notmatch '(?m)^\[assembly: AssemblyFileVersion\("(\d+)\.(\d+)\.') { throw "No AssemblyFileVersion in $asmInfo" }
+        $major = [int]$Matches[1]; $minor = [int]$Matches[2]
+        $counterFile = Join-Path $BuildRoot 'build-number.txt'
+        $last = 0
+        if (Test-Path $counterFile) { $last = [int]((Get-Content $counterFile -Raw).Trim()) }
+        if (Test-Path $stateFile) {   # never go below the last build, even if the counter file was lost or ABS_VERSION was used
+            $prev = (Get-Content $stateFile -Raw | ConvertFrom-Json).version
+            if ($prev -match '^(\d+)\.(\d+)\.(\d+)\.') {
+                $pMajor = [int]$Matches[1]; $pMinor = [int]$Matches[2]; $pBuild = [int]$Matches[3]
+                if ($pMajor -gt $major -or ($pMajor -eq $major -and $pMinor -gt $minor)) { $major = $pMajor; $minor = $pMinor }
+                if ($pMajor -eq $major -and $pMinor -eq $minor) { $last = [Math]::Max($last, $pBuild) }
+            }
+        }
+        $buildNo = $last + 1
+        $version = "$major.$minor.$buildNo.0"
+    }
+    $vp = $version.Split('.') | ForEach-Object { [int]$_ }
+    if ($vp[0] -gt 255 -or $vp[1] -gt 255 -or $vp[2] -gt 65535) { throw "Version $version is out of range for Windows Installer (255.255.65535)." }
+    $asmText = $asmText -replace '(?m)^\[assembly: AssemblyVersion\("[^"]*"\)\]', "[assembly: AssemblyVersion(`"$version`")]"
+    $asmText = $asmText -replace '(?m)^\[assembly: AssemblyFileVersion\("[^"]*"\)\]', "[assembly: AssemblyFileVersion(`"$version`")]"
+    Set-Content $asmInfo $asmText -Encoding utf8 -NoNewline
+    Write-Host "Version: $version" -ForegroundColor Green
+    Set-Output 'version' $version
+
     # ------------------------------------------------------------ 2. server binaries
     $as = Join-Path $BuildRoot 'VisionProAppServer'
     $solutions = if ($SkipServerBuild) { @() } else { 'ABS.AppServer.sln', 'ABS.NVR.sln', 'ABS.SNMPServer.sln' }
@@ -267,7 +307,7 @@ try {
     $built = @()
     foreach ($m in $modules) {
         Write-Step "Merge module $m"
-        Invoke-Logged $m $dotnet @('build', (Join-Path $inst "$m\$m.wixproj"), '-c', 'Release', '-nologo', '-v:m') $inst | Out-Null
+        Invoke-Logged $m $dotnet @('build', (Join-Path $inst "$m\$m.wixproj"), '-c', 'Release', "-p:ModuleVersion=$version", '-nologo', '-v:m') $inst | Out-Null
         $msm = Get-Item (Join-Path $inst "$m\bin\x86\Release\$m.msm") -ErrorAction SilentlyContinue
         if (-not $msm -or $msm.LastWriteTime -lt $started) { throw "$m.msm was not produced by this run." }
         Write-Host ("  {0}  {1:N1} MB" -f $msm.Name, ($msm.Length / 1MB)) -ForegroundColor Green
@@ -281,9 +321,11 @@ try {
     if (-not $SkipExe) {
         Write-Step 'VMS setup exe'
         if (Invoke-Logged 'VisionProVMS.Bundle' $dotnet @('build', (Join-Path $inst 'VisionProVMS.Bundle\VisionProVMS.Bundle.wixproj'), '-c', 'Release', '-nologo', '-v:m') $inst -AllowFail) {
+            # The MSI and bundle take their version from Server Setup: make sure it is this build's version.
             $launcher = Join-Path $mc 'VisionPro.VMS.ServerSetup\bin\Debug\VisionPro Server Setup.exe'
             $fv = (Get-Item $launcher).VersionInfo
-            $version = '{0}.{1}.{2}.{3}' -f $fv.FileMajorPart, $fv.FileMinorPart, $fv.FileBuildPart, $fv.FilePrivatePart
+            $exeVersion = '{0}.{1}.{2}.{3}' -f $fv.FileMajorPart, $fv.FileMinorPart, $fv.FileBuildPart, $fv.FilePrivatePart
+            if ($exeVersion -ne $version) { throw "VisionPro Server Setup.exe has version $exeVersion, expected $version." }
             $stage = Join-Path $BuildRoot "stage-$stamp"
             New-Item -ItemType Directory -Force -Path $stage | Out-Null
             foreach ($o in @(@{ From = "ABSlnVMS\bin\x86\Release\en-US\VisionPro_VMS.msi"; To = "VisionPro_VMS_$version.msi" },
@@ -309,9 +351,11 @@ try {
     $built | ForEach-Object { Copy-Item $_ $drop }
     $stageDir = Join-Path $BuildRoot "stage-$stamp"
     if (Test-Path $stageDir) { Remove-Item $stageDir -Recurse -Force }
-    $info = [ordered]@{ stamp = $stamp; key = $key; commits = $shas; exe = $exeOk; files = @($built | ForEach-Object { Split-Path $_ -Leaf }) }
+    $info = [ordered]@{ version = $version; stamp = $stamp; key = $key; commits = $shas; exe = $exeOk; files = @($built | ForEach-Object { Split-Path $_ -Leaf }) }
     $info | ConvertTo-Json -Depth 4 | Out-File (Join-Path $drop 'build-info.json') -Encoding utf8
     $info | ConvertTo-Json -Depth 4 | Out-File $stateFile -Encoding utf8
+    # Only a completed build uses up its number; a failed run is retried with the same version.
+    $buildNo | Out-File (Join-Path $BuildRoot 'build-number.txt') -Encoding ascii
 
     # keep the last 10 drops and logs
     foreach ($d in 'drop', 'logs') {
@@ -320,7 +364,7 @@ try {
 
     Set-Output 'built' 'true'
     Set-Output 'drop' $drop
-    Set-Output 'tag' "build-$stamp"
+    Set-Output 'tag' "v$version"
     Set-Output 'exe' $exeOk.ToString().ToLower()
     Write-Host "`nDone in $([int]((Get-Date) - $started).TotalMinutes) min. Drop: $drop" -ForegroundColor Green
     exit 0

@@ -31,6 +31,10 @@ on:
         description: 'Build even if nothing changed'
         type: boolean
         default: true
+      version:
+        description: 'Version to build (e.g. 1.1.0.0). Leave blank for the next build number.'
+        type: string
+        default: ''
       skip_exe:
         description: 'Build only the merge modules (skip the VMS setup exe)'
         type: boolean
@@ -63,6 +67,7 @@ jobs:
           $flags = @{}
           if ('${{ github.event_name }}' -eq 'push' -or '${{ inputs.force }}' -eq 'true') { $flags.Force = $true }
           if ('${{ inputs.skip_exe }}' -eq 'true') { $flags.SkipExe = $true }
+          if ('${{ inputs.version }}') { $env:ABS_VERSION = '${{ inputs.version }}' }
           & "$env:GITHUB_WORKSPACE\pipeline-src\Pipeline\Build-Installers.ps1" @flags
           exit $LASTEXITCODE
 
@@ -72,9 +77,9 @@ jobs:
         with:
           tag_name: ${{ steps.build.outputs.tag }}
           target_commitish: ${{ github.sha }}
-          name: VisionPro VMS ${{ steps.build.outputs.tag }}
+          name: VisionPro VMS ${{ steps.build.outputs.version }}
           body: |
-            Built by the build server from the latest commits (see build-info.json).
+            VisionPro VMS ${{ steps.build.outputs.version }}, built by the build server from the latest commits (see build-info.json).
             Setup exe included: ${{ steps.build.outputs.exe }}
           files: ${{ steps.build.outputs.drop }}/*
           make_latest: true
