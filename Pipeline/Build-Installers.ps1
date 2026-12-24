@@ -329,7 +329,7 @@ try {
             if ($exeVersion -ne $version) { throw "VisionPro Server Setup.exe has version $exeVersion, expected $version." }
             $stage = Join-Path $BuildRoot "stage-$stamp"
             New-Item -ItemType Directory -Force -Path $stage | Out-Null
-            foreach ($o in @(@{ From = "ABSlnVMS\bin\x86\Release\en-US\VisionPro_VMS.msi"; To = "VisionPro_VMS_$version.msi" },
+            foreach ($o in @(@{ From = "ABSlnVMS\bin\x64\Release\en-US\VisionPro_VMS.msi"; To = "VisionPro_VMS_$version.msi" },
                              @{ From = "VisionProVMS.Bundle\bin\x86\Release\VisionPro_VMS.exe"; To = "VisionPro_VMS_$version.exe" })) {
                 $f = Get-Item (Join-Path $inst $o.From) -ErrorAction SilentlyContinue
                 if (-not $f -or $f.LastWriteTime -lt $started) { Write-Host "  $($o.From) was not produced by this run" -ForegroundColor Yellow; continue }
