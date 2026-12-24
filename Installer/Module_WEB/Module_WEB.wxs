@@ -226,6 +226,9 @@
           </Component>
         </Directory>
         <Directory Id="Sounds_Dir" Name="Sounds">
+          <Component Id="c_definite_555.mp3_a10ebed9" Guid="{E8124B40-8491-59A2-BB50-744CD5DB657C}" Bitness="always32">
+            <File Id="f_definite_555.mp3_be849bdf" Vital="no" Name="definite-555.mp3" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\Sounds\definite-555.mp3" />
+          </Component>
           <Component Id="alarm.wav" Guid="{8CE92F06-A244-41FA-A382-A4FF59DB7FEB}" Bitness="always32">
             <File Id="alarm.wav" Vital="no" Name="alarm.wav" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\Sounds\alarm.wav" />
           </Component>
@@ -278,6 +281,552 @@
         </Directory>
         <Directory Id="app_Dir" Name="app">
           <Directory Id="images_1_Dir" Name="images">
+            <Component Id="c_advance_filter.svg_2511b4bd" Guid="{08F672E0-0C5A-5121-AC6A-6E925D72E95C}" Bitness="always32">
+              <File Id="f_advance_filter.svg_c664bbd8" Vital="no" Name="advance-filter.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\advance-filter.svg" />
+            </Component>
+            <Component Id="c_alarm_info.svg_51a48c33" Guid="{6F2FE6A0-A405-563C-8E84-5D94C184F198}" Bitness="always32">
+              <File Id="f_alarm_info.svg_9da9bcec" Vital="no" Name="alarm-info.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-info.svg" />
+            </Component>
+            <Component Id="c_alert_triangle.svg_ba06ae23" Guid="{1E223D7E-ED40-558E-9E27-6049A34EE032}" Bitness="always32">
+              <File Id="f_alert_triangle.svg_9a920e41" Vital="no" Name="alert-triangle.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alert-triangle.svg" />
+            </Component>
+            <Component Id="c_check_2_copy_101.png_0b3c9f83" Guid="{7A6430DD-C500-56B9-B69D-77485DF67338}" Bitness="always32">
+              <File Id="f_check_2_copy_101.png_7e4ded39" Vital="no" Name="check-2-copy-101.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\check-2-copy-101.png" />
+            </Component>
+            <Component Id="c_check_2_copy_141.png_ab6a1e21" Guid="{9C2EB107-F63D-5B5E-A97E-8C1C619CE679}" Bitness="always32">
+              <File Id="f_check_2_copy_141.png_28cf6ea1" Vital="no" Name="check-2-copy-141.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\check-2-copy-141.png" />
+            </Component>
+            <Component Id="c_collapse_arrow_up.svg_ef0127df" Guid="{F09D8B99-0262-58E2-9875-70E81ACD78AE}" Bitness="always32">
+              <File Id="f_collapse_arrow_up.svg_5a215f92" Vital="no" Name="collapse-arrow-up.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\collapse-arrow-up.svg" />
+            </Component>
+            <Component Id="c_collpase_arrow_down.svg_743ffa10" Guid="{5F544633-CD5C-5F70-AA31-548470346CE9}" Bitness="always32">
+              <File Id="f_collpase_arrow_down.svg_66950c08" Vital="no" Name="collpase-arrow-down.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\collpase-arrow-down.svg" />
+            </Component>
+            <Component Id="c_download_arrow.svg_81df631b" Guid="{7EBCCB79-28C1-56C4-9253-95D06F03B284}" Bitness="always32">
+              <File Id="f_download_arrow.svg_71c48f0d" Vital="no" Name="download-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\download-arrow.svg" />
+            </Component>
+            <Component Id="c_dup_icon.svg_211f3519" Guid="{2A05140C-3627-59A3-94A9-EE114995A4BB}" Bitness="always32">
+              <File Id="f_dup_icon.svg_1c1ba601" Vital="no" Name="dup-icon.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\dup-icon.svg" />
+            </Component>
+            <Component Id="c_edit_ceditential_icon.sv_b5ddf1ef" Guid="{C0FEE5ED-988B-5024-99BE-D1A2D7411498}" Bitness="always32">
+              <File Id="f_edit_ceditential_icon.sv_bd9dffcb" Vital="no" Name="edit-ceditential-icon.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\edit-ceditential-icon.svg" />
+            </Component>
+            <Component Id="c_html_export_icon.svg_e64603e2" Guid="{60967923-E8F5-5BDF-B0A0-319B96C43F14}" Bitness="always32">
+              <File Id="f_html_export_icon.svg_b39bc1b8" Vital="no" Name="html-export-icon.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\html-export-icon.svg" />
+            </Component>
+            <Component Id="c_ic_display_mode.svg_1c2851bf" Guid="{9B45D8D1-F60A-56F1-B648-D6021281CA37}" Bitness="always32">
+              <File Id="f_ic_display_mode.svg_d153ad66" Vital="no" Name="ic-display-mode.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\ic-display-mode.svg" />
+            </Component>
+            <Component Id="c_ic_mask_video.svg_480a35c8" Guid="{F954C7AE-731D-5D16-98ED-8B78A9FFF8A4}" Bitness="always32">
+              <File Id="f_ic_mask_video.svg_e7ba3648" Vital="no" Name="ic-mask-video.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\ic-mask-video.svg" />
+            </Component>
+            <Component Id="c_ic_play_black.svg_f562808f" Guid="{914DED16-01DF-53DD-AC14-80E05EAB0D75}" Bitness="always32">
+              <File Id="f_ic_play_black.svg_ef35fc02" Vital="no" Name="ic-play-black.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\ic-play-black.svg" />
+            </Component>
+            <Component Id="c_ic_play_red.svg_563678bd" Guid="{1D36990C-EA26-5CF5-876F-DC177E488929}" Bitness="always32">
+              <File Id="f_ic_play_red.svg_ae285f1a" Vital="no" Name="ic-play-red.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\ic-play-red.svg" />
+            </Component>
+            <Component Id="c_ic_stop_black.svg_113fffaa" Guid="{46B527B7-E755-5283-830D-B4D0D45521CA}" Bitness="always32">
+              <File Id="f_ic_stop_black.svg_3b88419b" Vital="no" Name="ic-stop-black.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\ic-stop-black.svg" />
+            </Component>
+            <Component Id="c_ic_stop.svg_0c5d9639" Guid="{C55C87E3-F0CC-55E4-82AD-FED2D4AE678A}" Bitness="always32">
+              <File Id="f_ic_stop.svg_0340094d" Vital="no" Name="ic-stop.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\ic-stop.svg" />
+            </Component>
+            <Component Id="c_ic_vmdc.svg_3f566c7a" Guid="{E9F09698-8E29-5299-BEBB-322E4414692A}" Bitness="always32">
+              <File Id="f_ic_vmdc.svg_0a62a628" Vital="no" Name="ic-vmdc.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\ic-vmdc.svg" />
+            </Component>
+            <Component Id="c_monitor_refresh_icon.svg_c9976d03" Guid="{3AC273EF-E560-5BA0-956C-AD9BC1BCD9F0}" Bitness="always32">
+              <File Id="f_monitor_refresh_icon.svg_d9584db7" Vital="no" Name="monitor-refresh-icon.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\monitor-refresh-icon.svg" />
+            </Component>
+            <Component Id="c_monitor_warning.svg_78a77045" Guid="{34C40103-68C1-5112-BD67-B2A7470B36F5}" Bitness="always32">
+              <File Id="f_monitor_warning.svg_d8d9de44" Vital="no" Name="monitor-warning.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\monitor-warning.svg" />
+            </Component>
+            <Component Id="c_move_icon.svg_557c7266" Guid="{ECA5A1EB-2705-524F-8596-9609278A9310}" Bitness="always32">
+              <File Id="f_move_icon.svg_c09a5230" Vital="no" Name="move-icon.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\move-icon.svg" />
+            </Component>
+            <Component Id="c_Pmonitor.svg_a47b6e78" Guid="{A0FCC386-D083-507F-9D34-D71FD259EBEA}" Bitness="always32">
+              <File Id="f_Pmonitor.svg_c046bb31" Vital="no" Name="Pmonitor.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\Pmonitor.svg" />
+            </Component>
+            <Component Id="c_pMonitorNew.svg_a3ae3a68" Guid="{B41FF787-3349-52CA-A563-F322CCFBC4ED}" Bitness="always32">
+              <File Id="f_pMonitorNew.svg_08e876a8" Vital="no" Name="pMonitorNew.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\pMonitorNew.svg" />
+            </Component>
+            <Component Id="c_popover_trringle.svg_b7d5afdd" Guid="{F9755FFD-CCE9-59FA-A193-69F861C60E68}" Bitness="always32">
+              <File Id="f_popover_trringle.svg_e88b7457" Vital="no" Name="popover-trringle.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\popover-trringle.svg" />
+            </Component>
+            <Component Id="c_prce_delete.svg_041ccd31" Guid="{C26B117B-8E8F-5135-A39A-12CDEBA768FD}" Bitness="always32">
+              <File Id="f_prce_delete.svg_bb2f1804" Vital="no" Name="prce-delete.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\prce-delete.svg" />
+            </Component>
+            <Component Id="c_press_img.jpg_bb4b719f" Guid="{40C0FCCB-C5CF-5D20-82A7-DEA87FD2BB01}" Bitness="always32">
+              <File Id="f_press_img.jpg_e2b2d2b1" Vital="no" Name="press-img.jpg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\press-img.jpg" />
+            </Component>
+            <Component Id="c_solid_action_arrow.svg_c9f97e06" Guid="{47F77FA5-6028-5C00-880C-52238C1942A0}" Bitness="always32">
+              <File Id="f_solid_action_arrow.svg_706528ee" Vital="no" Name="solid-action-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\solid-action-arrow.svg" />
+            </Component>
+            <Component Id="c_tool_1.svg_be890e73" Guid="{F78DB6A1-5A44-54DC-B83F-379E8E855F94}" Bitness="always32">
+              <File Id="f_tool_1.svg_6e7f0b99" Vital="no" Name="tool-1.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\tool-1.svg" />
+            </Component>
+            <Component Id="c_tool_2.svg_e76ceb18" Guid="{DC3E77C6-C0D7-5EC5-9327-9F9F6A1CE35F}" Bitness="always32">
+              <File Id="f_tool_2.svg_674fe5d1" Vital="no" Name="tool-2.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\tool-2.svg" />
+            </Component>
+            <Component Id="c_tool_3_a.svg_d9557450" Guid="{7F24D576-BA20-555F-BC27-D289D6D59FB9}" Bitness="always32">
+              <File Id="f_tool_3_a.svg_39497db6" Vital="no" Name="tool-3-a.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\tool-3-a.svg" />
+            </Component>
+            <Component Id="c_tool_3.svg_93f24695" Guid="{E36EC3A7-3050-5032-93AD-5B264EA6502A}" Bitness="always32">
+              <File Id="f_tool_3.svg_4b05d60f" Vital="no" Name="tool-3.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\tool-3.svg" />
+            </Component>
+            <Component Id="c_tool_4.svg_624a688e" Guid="{A728DD00-257A-5C2C-ADA7-C96ACAC60BF1}" Bitness="always32">
+              <File Id="f_tool_4.svg_c0954122" Vital="no" Name="tool-4.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\tool-4.svg" />
+            </Component>
+            <Component Id="c_tool_5.svg_56fda791" Guid="{D60F190C-85CA-5902-AA75-D618811DA87A}" Bitness="always32">
+              <File Id="f_tool_5.svg_2103d816" Vital="no" Name="tool-5.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\tool-5.svg" />
+            </Component>
+            <Component Id="c_tool_6.svg_ea739f99" Guid="{28170146-77C0-5E51-AD16-D54415797BE7}" Bitness="always32">
+              <File Id="f_tool_6.svg_eb5b7acf" Vital="no" Name="tool-6.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\tool-6.svg" />
+            </Component>
+            <Component Id="c_tool_7.svg_8563efc8" Guid="{8705A14A-798A-599C-B735-D4C1B0A4D88A}" Bitness="always32">
+              <File Id="f_tool_7.svg_9470f1ff" Vital="no" Name="tool-7.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\tool-7.svg" />
+            </Component>
+            <Component Id="c_tool_roi_2_arrow.svg_c772fef0" Guid="{8520333D-E05B-5F18-98F1-12217D9C9B10}" Bitness="always32">
+              <File Id="f_tool_roi_2_arrow.svg_776c9085" Vital="no" Name="tool-roi-2-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\tool-roi-2-arrow.svg" />
+            </Component>
+            <Component Id="c_tool_roi_arrow.svg_e7de17a7" Guid="{DB80C963-6C14-54D9-A269-3631B7332175}" Bitness="always32">
+              <File Id="f_tool_roi_arrow.svg_a045634f" Vital="no" Name="tool-roi-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\tool-roi-arrow.svg" />
+            </Component>
+            <Component Id="c_upper_arrow.svg_8d1e1fb9" Guid="{777A0D4C-45DA-585A-B160-C9F798037DFF}" Bitness="always32">
+              <File Id="f_upper_arrow.svg_a690bfd1" Vital="no" Name="upper-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\upper-arrow.svg" />
+            </Component>
+            <Component Id="c_video.svg_6e55433c" Guid="{4FB0ED6F-4744-5977-BC48-2F05D5F69E0D}" Bitness="always32">
+              <File Id="f_video.svg_c8d0e06d" Vital="no" Name="video.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\video.svg" />
+            </Component>
+            <Component Id="c_vmdc_delete_monitor.svg_6dff4338" Guid="{CDEB2E97-C583-5E3F-91D9-7159140DC45E}" Bitness="always32">
+              <File Id="f_vmdc_delete_monitor.svg_c53a1276" Vital="no" Name="vmdc-delete-monitor.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\vmdc-delete-monitor.svg" />
+            </Component>
+            <Component Id="c_vmdc_monitor.svg_14ff9776" Guid="{C7183E56-79BA-5F06-8451-3195CC5C3713}" Bitness="always32">
+              <File Id="f_vmdc_monitor.svg_39735f6d" Vital="no" Name="vmdc-monitor.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\vmdc-monitor.svg" />
+            </Component>
+            <Component Id="c_xls_export_icon.svg_30589a2d" Guid="{E04201BD-090F-5F62-84DD-8CEE6D64DE89}" Bitness="always32">
+              <File Id="f_xls_export_icon.svg_496fea04" Vital="no" Name="xls-export-icon.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\xls-export-icon.svg" />
+            </Component>
+            <Directory Id="d_analytics_images_069bb8ae" Name="analytics-images">
+              <Component Id="c_blue_1_arrow.svg_7667f1be" Guid="{342FA55B-D5C9-509D-9DA1-1A189036DDA0}" Bitness="always32">
+                <File Id="f_blue_1_arrow.svg_352a16c6" Vital="no" Name="blue-1-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\analytics-images\blue-1-arrow.svg" />
+              </Component>
+              <Component Id="c_blue_2_arrow.svg_4eea0268" Guid="{11C710F7-621C-5144-8E16-684586364CB2}" Bitness="always32">
+                <File Id="f_blue_2_arrow.svg_cf7ec5fa" Vital="no" Name="blue-2-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\analytics-images\blue-2-arrow.svg" />
+              </Component>
+              <Component Id="c_green_1_arrow.svg_fa34e803" Guid="{8C493BF8-694E-5261-B7D2-86AB453BB555}" Bitness="always32">
+                <File Id="f_green_1_arrow.svg_fdd27cc0" Vital="no" Name="green-1-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\analytics-images\green-1-arrow.svg" />
+              </Component>
+              <Component Id="c_green_2_arrow.svg_7b1e6ebc" Guid="{CB78B6BB-2A5A-5AC2-A2DF-C25FF99D7E2C}" Bitness="always32">
+                <File Id="f_green_2_arrow.svg_906e4480" Vital="no" Name="green-2-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\analytics-images\green-2-arrow.svg" />
+              </Component>
+              <Component Id="c_orange_1_arrow.svg_ed7e3553" Guid="{300F1C97-7C9A-5D50-959B-1E1A4E51F578}" Bitness="always32">
+                <File Id="f_orange_1_arrow.svg_fe563260" Vital="no" Name="orange-1-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\analytics-images\orange-1-arrow.svg" />
+              </Component>
+              <Component Id="c_orange_2_arrow.svg_bf4ae5ca" Guid="{29FF2FBC-DB4D-5D22-A9BA-F7A569AC52BF}" Bitness="always32">
+                <File Id="f_orange_2_arrow.svg_c9d69bc4" Vital="no" Name="orange-2-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\analytics-images\orange-2-arrow.svg" />
+              </Component>
+              <Component Id="c_red_1_arrow.svg_1809aa7b" Guid="{78582A83-7B0C-5E36-80DD-A0BFCB5CA9FC}" Bitness="always32">
+                <File Id="f_red_1_arrow.svg_ab86d5bc" Vital="no" Name="red-1-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\analytics-images\red-1-arrow.svg" />
+              </Component>
+              <Component Id="c_red_2_arrow.svg_f6a15414" Guid="{E1095672-9928-5A24-BA26-467728A53D4E}" Bitness="always32">
+                <File Id="f_red_2_arrow.svg_302e6fc7" Vital="no" Name="red-2-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\analytics-images\red-2-arrow.svg" />
+              </Component>
+              <Component Id="c_yellow_1_arrow.svg_ec58df68" Guid="{B0453BED-F1D7-51F5-8195-64EF065A2FFE}" Bitness="always32">
+                <File Id="f_yellow_1_arrow.svg_f0e8fad1" Vital="no" Name="yellow-1-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\analytics-images\yellow-1-arrow.svg" />
+              </Component>
+              <Component Id="c_yellow_2_arrow.svg_19614843" Guid="{A4DDE2D2-2F27-5FCD-B80F-57C08C8D0D65}" Bitness="always32">
+                <File Id="f_yellow_2_arrow.svg_859cec13" Vital="no" Name="yellow-2-arrow.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\analytics-images\yellow-2-arrow.svg" />
+              </Component>
+            </Directory>
+            <Directory Id="d_alarm_monitor_05c6d60c" Name="alarm-monitor">
+              <Component Id="c_1_x_1.svg_5232d0f3" Guid="{C346E7A3-8AEC-5B2C-8459-3337294CB065}" Bitness="always32">
+                <File Id="f_1_x_1.svg_b8023e06" Vital="no" Name="1-x-1.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\1-x-1.svg" />
+              </Component>
+              <Component Id="c_1_16.svg_54360c45" Guid="{4B5DD85E-374B-58CE-A57A-37B03D28CB12}" Bitness="always32">
+                <File Id="f_1_16.svg_2ccce789" Vital="no" Name="1_16.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\1_16.svg" />
+              </Component>
+              <Component Id="c_1_5.svg_00e9167d" Guid="{81C9532C-6C31-5FB7-AF10-DDA9D096A8F4}" Bitness="always32">
+                <File Id="f_1_5.svg_1803b79e" Vital="no" Name="1_5.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\1_5.svg" />
+              </Component>
+              <Component Id="c_1_7.svg_4ed089b4" Guid="{FF00C583-4975-5BC2-81A8-9DEB2E52977D}" Bitness="always32">
+                <File Id="f_1_7.svg_fc1c516b" Vital="no" Name="1_7.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\1_7.svg" />
+              </Component>
+              <Component Id="c_1_9.svg_d00fe5ed" Guid="{B2F29FE4-CA9C-5DE9-A78B-6A01923C1B2C}" Bitness="always32">
+                <File Id="f_1_9.svg_debde896" Vital="no" Name="1_9.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\1_9.svg" />
+              </Component>
+              <Component Id="c_1x1.svg_e714b52e" Guid="{FE741D9D-5956-519D-BA50-2EBEDA4A9FA5}" Bitness="always32">
+                <File Id="f_1x1.svg_2bcceb95" Vital="no" Name="1x1.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\1x1.svg" />
+              </Component>
+              <Component Id="c_2_x_2.svg_b972fe04" Guid="{5ED49EE2-1C95-5558-AF04-DE9A79E9B1BA}" Bitness="always32">
+                <File Id="f_2_x_2.svg_e5b18430" Vital="no" Name="2-x-2.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\2-x-2.svg" />
+              </Component>
+              <Component Id="c_2x2.svg_22a68189" Guid="{D7828C06-2AF4-535F-905B-DF5D3EF7DA38}" Bitness="always32">
+                <File Id="f_2x2.svg_1dee2627" Vital="no" Name="2x2.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\2x2.svg" />
+              </Component>
+              <Component Id="c_3_x_3.svg_95f2b9e9" Guid="{D887A530-CDA5-5378-8513-D6D579F752E5}" Bitness="always32">
+                <File Id="f_3_x_3.svg_2fa7d351" Vital="no" Name="3-x-3.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\3-x-3.svg" />
+              </Component>
+              <Component Id="c_3x2.svg_379d914a" Guid="{60D1E88F-556F-5C18-92D1-D679C1DC6214}" Bitness="always32">
+                <File Id="f_3x2.svg_7d57a7ab" Vital="no" Name="3x2.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\3x2.svg" />
+              </Component>
+              <Component Id="c_3x3.svg_a312ed6b" Guid="{672250EF-9C35-5696-8978-F66DD1ED3C4B}" Bitness="always32">
+                <File Id="f_3x3.svg_5b12622c" Vital="no" Name="3x3.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\3x3.svg" />
+              </Component>
+              <Component Id="c_4_x_4.svg_81dd417e" Guid="{6E822218-89F5-5C18-93A2-47693C9FC28C}" Bitness="always32">
+                <File Id="f_4_x_4.svg_b3ff2718" Vital="no" Name="4-x-4.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\4-x-4.svg" />
+              </Component>
+              <Component Id="c_4x4.svg_90378255" Guid="{16CF7A39-1FEA-535B-8557-FD701A823DE0}" Bitness="always32">
+                <File Id="f_4x4.svg_2b046574" Vital="no" Name="4x4.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\4x4.svg" />
+              </Component>
+              <Component Id="c_5x5.svg_4fbf184d" Guid="{2E6CCCC5-46B8-5499-A462-709F0856B140}" Bitness="always32">
+                <File Id="f_5x5.svg_97f8b090" Vital="no" Name="5x5.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\5x5.svg" />
+              </Component>
+              <Component Id="c_6x6.svg_95b18544" Guid="{FD310389-A06A-5B38-9225-A58854EA9257}" Bitness="always32">
+                <File Id="f_6x6.svg_b71f7c7f" Vital="no" Name="6x6.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\6x6.svg" />
+              </Component>
+              <Component Id="c_H_2.svg_33b27a0f" Guid="{B17F6CA4-04E8-50B4-AF09-B9E955086B54}" Bitness="always32">
+                <File Id="f_H_2.svg_b88f0980" Vital="no" Name="H-2.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\H-2.svg" />
+              </Component>
+              <Component Id="c_H_3.svg_9773a170" Guid="{5702E9E9-B0CB-5EB2-9733-CB22CE28E508}" Bitness="always32">
+                <File Id="f_H_3.svg_b066c81f" Vital="no" Name="H-3.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\H-3.svg" />
+              </Component>
+              <Component Id="c_H_5.svg_c90f1d80" Guid="{EB4FA10E-5D0C-5BAE-9544-26574508E213}" Bitness="always32">
+                <File Id="f_H_5.svg_a33bd5c5" Vital="no" Name="H-5.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\H-5.svg" />
+              </Component>
+              <Component Id="c_M_10.svg_b6c477e7" Guid="{78D8E672-114D-5904-830D-F97EBC2BB467}" Bitness="always32">
+                <File Id="f_M_10.svg_7035b958" Vital="no" Name="M-10.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\M-10.svg" />
+              </Component>
+              <Component Id="c_M_13.svg_2a66d7d8" Guid="{C9F1FC11-A188-521C-AD04-7E6EF3DF6DF6}" Bitness="always32">
+                <File Id="f_M_13.svg_26befe18" Vital="no" Name="M-13.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\M-13.svg" />
+              </Component>
+              <Component Id="c_M_4.svg_e2f5e259" Guid="{47A61FA1-A4E7-570A-A242-F82B5287F3DF}" Bitness="always32">
+                <File Id="f_M_4.svg_9f1ae283" Vital="no" Name="M-4.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\M-4.svg" />
+              </Component>
+              <Component Id="c_M_6.svg_4b8c96b5" Guid="{3706E763-6CFA-5A37-92A9-3621450CA3E6}" Bitness="always32">
+                <File Id="f_M_6.svg_f03e37a5" Vital="no" Name="M-6.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\M-6.svg" />
+              </Component>
+              <Component Id="c_M_7.svg_b73b107a" Guid="{02A010B7-C2CB-5987-B630-76E2736FE42A}" Bitness="always32">
+                <File Id="f_M_7.svg_79028742" Vital="no" Name="M-7.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\M-7.svg" />
+              </Component>
+              <Component Id="c_V_2.svg_4609359f" Guid="{9DED01C3-50FD-53D3-9DFC-70C6921F780F}" Bitness="always32">
+                <File Id="f_V_2.svg_06c5753b" Vital="no" Name="V-2.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\V-2.svg" />
+              </Component>
+              <Component Id="c_V_2x5.svg_8cc8a665" Guid="{B62E6E51-CFAF-56E4-AC1F-1713C5A34AD5}" Bitness="always32">
+                <File Id="f_V_2x5.svg_b0106510" Vital="no" Name="V-2x5.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\V-2x5.svg" />
+              </Component>
+              <Component Id="c_V_3.svg_0449602c" Guid="{C04DEC8E-CD85-537E-8458-9C76941DECD0}" Bitness="always32">
+                <File Id="f_V_3.svg_455d9586" Vital="no" Name="V-3.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\V-3.svg" />
+              </Component>
+              <Component Id="c_V_5.svg_8cf42abd" Guid="{EA8DBC9C-6143-5D95-89D2-C2B6E96E9ED1}" Bitness="always32">
+                <File Id="f_V_5.svg_eb2960cb" Vital="no" Name="V-5.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-monitor\V-5.svg" />
+              </Component>
+            </Directory>
+            <Directory Id="d_alarm_count_images_b4733b54" Name="alarm-count-images">
+              <Component Id="c_alarm_0.svg_bbc20d01" Guid="{A45D1713-F3F2-58FA-9069-CD6159564D37}" Bitness="always32">
+                <File Id="f_alarm_0.svg_a8e2fef9" Vital="no" Name="alarm-0.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-0.svg" />
+              </Component>
+              <Component Id="c_alarm_1.svg_058c3296" Guid="{8A385682-48E7-5094-9C14-DC76F9851A05}" Bitness="always32">
+                <File Id="f_alarm_1.svg_42fee37d" Vital="no" Name="alarm-1.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-1.svg" />
+              </Component>
+              <Component Id="c_alarm_10.svg_7ec110fb" Guid="{8100CFEA-AECE-5920-911A-47610B10EF28}" Bitness="always32">
+                <File Id="f_alarm_10.svg_1e000b2e" Vital="no" Name="alarm-10.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-10.svg" />
+              </Component>
+              <Component Id="c_alarm_100.svg_0f37343f" Guid="{F2722B32-FF0D-562E-9971-4316E22334ED}" Bitness="always32">
+                <File Id="f_alarm_100.svg_46a45b2f" Vital="no" Name="alarm-100.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-100.svg" />
+              </Component>
+              <Component Id="c_alarm_11.svg_42b378e7" Guid="{41BDDAAC-162A-5F30-9D07-2D1ADDAA53FC}" Bitness="always32">
+                <File Id="f_alarm_11.svg_b41d1e73" Vital="no" Name="alarm-11.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-11.svg" />
+              </Component>
+              <Component Id="c_alarm_12.svg_1fa21a7d" Guid="{6F4240A2-24B4-56C3-B254-7D94CB292734}" Bitness="always32">
+                <File Id="f_alarm_12.svg_3225a9da" Vital="no" Name="alarm-12.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-12.svg" />
+              </Component>
+              <Component Id="c_alarm_13.svg_cace1248" Guid="{D37244A4-FBE9-5D80-A380-AF995DC732D7}" Bitness="always32">
+                <File Id="f_alarm_13.svg_99173533" Vital="no" Name="alarm-13.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-13.svg" />
+              </Component>
+              <Component Id="c_alarm_14.svg_f7603b71" Guid="{30375B53-1F2E-5B07-A8F4-9E4731321394}" Bitness="always32">
+                <File Id="f_alarm_14.svg_33e329af" Vital="no" Name="alarm-14.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-14.svg" />
+              </Component>
+              <Component Id="c_alarm_15.svg_7e39ea2b" Guid="{A5AE69E7-AEE9-53FB-B794-2DD22464D309}" Bitness="always32">
+                <File Id="f_alarm_15.svg_b31cd334" Vital="no" Name="alarm-15.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-15.svg" />
+              </Component>
+              <Component Id="c_alarm_16.svg_3b8c2465" Guid="{F82AF7DC-E870-5C7E-80E4-319FD6C8DAB6}" Bitness="always32">
+                <File Id="f_alarm_16.svg_44ba2c5e" Vital="no" Name="alarm-16.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-16.svg" />
+              </Component>
+              <Component Id="c_alarm_17.svg_3f8283cb" Guid="{DEE1F371-0829-5D24-8441-B0902B921ED4}" Bitness="always32">
+                <File Id="f_alarm_17.svg_a814455e" Vital="no" Name="alarm-17.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-17.svg" />
+              </Component>
+              <Component Id="c_alarm_18.svg_7cfc24e7" Guid="{EDCDC295-23E3-541B-B018-B773220461C9}" Bitness="always32">
+                <File Id="f_alarm_18.svg_752a1c74" Vital="no" Name="alarm-18.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-18.svg" />
+              </Component>
+              <Component Id="c_alarm_19.svg_bdcb07da" Guid="{7C4EFC24-F021-5060-AF5E-A337A7D8CCCE}" Bitness="always32">
+                <File Id="f_alarm_19.svg_8624538d" Vital="no" Name="alarm-19.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-19.svg" />
+              </Component>
+              <Component Id="c_alarm_2.svg_7cdbd37b" Guid="{1CFC6444-443C-5315-B3E4-7C0AFF0E79A1}" Bitness="always32">
+                <File Id="f_alarm_2.svg_3f73e65d" Vital="no" Name="alarm-2.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-2.svg" />
+              </Component>
+              <Component Id="c_alarm_20.svg_2096ec38" Guid="{76BFDE15-33DB-53A7-A676-FE17E93DCC29}" Bitness="always32">
+                <File Id="f_alarm_20.svg_017507be" Vital="no" Name="alarm-20.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-20.svg" />
+              </Component>
+              <Component Id="c_alarm_21.svg_7c1d0c84" Guid="{60B85C61-6FEB-5BC0-8CAA-0C42EFD691E1}" Bitness="always32">
+                <File Id="f_alarm_21.svg_ddd57050" Vital="no" Name="alarm-21.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-21.svg" />
+              </Component>
+              <Component Id="c_alarm_22.svg_a3ce0820" Guid="{05AFD208-0134-5101-93BB-31D951B3E893}" Bitness="always32">
+                <File Id="f_alarm_22.svg_80ac5496" Vital="no" Name="alarm-22.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-22.svg" />
+              </Component>
+              <Component Id="c_alarm_23.svg_8d91e0b4" Guid="{4A5B0406-32CD-50BA-B2E7-FD2F2FD38256}" Bitness="always32">
+                <File Id="f_alarm_23.svg_3369ad6b" Vital="no" Name="alarm-23.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-23.svg" />
+              </Component>
+              <Component Id="c_alarm_24.svg_a9685481" Guid="{8A6DA82C-1365-5C0E-8F45-4A78F684DF76}" Bitness="always32">
+                <File Id="f_alarm_24.svg_304cdc4d" Vital="no" Name="alarm-24.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-24.svg" />
+              </Component>
+              <Component Id="c_alarm_25.svg_e0d2c626" Guid="{EFC9F7A9-B850-5455-97C4-6E8AF03D287F}" Bitness="always32">
+                <File Id="f_alarm_25.svg_1db59ca9" Vital="no" Name="alarm-25.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-25.svg" />
+              </Component>
+              <Component Id="c_alarm_26.svg_2da161e3" Guid="{D71B8FAA-5284-5ABC-B4DB-B5C6917D844D}" Bitness="always32">
+                <File Id="f_alarm_26.svg_26e79614" Vital="no" Name="alarm-26.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-26.svg" />
+              </Component>
+              <Component Id="c_alarm_27.svg_a19a48fb" Guid="{AE96C9FB-BDD4-533A-8339-2D2C991AF6D7}" Bitness="always32">
+                <File Id="f_alarm_27.svg_92bd3654" Vital="no" Name="alarm-27.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-27.svg" />
+              </Component>
+              <Component Id="c_alarm_28.svg_0613363c" Guid="{6751751E-5B72-5C54-A02B-00A83F19DFD7}" Bitness="always32">
+                <File Id="f_alarm_28.svg_8f66a931" Vital="no" Name="alarm-28.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-28.svg" />
+              </Component>
+              <Component Id="c_alarm_29.svg_bd937928" Guid="{F106B9A9-36BF-5AA0-844A-30469B953C4A}" Bitness="always32">
+                <File Id="f_alarm_29.svg_9eb2e1ab" Vital="no" Name="alarm-29.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-29.svg" />
+              </Component>
+              <Component Id="c_alarm_3.svg_c8995357" Guid="{DCB8F6F3-891E-53B3-826C-FCFF4BBD14E7}" Bitness="always32">
+                <File Id="f_alarm_3.svg_9e53d3e6" Vital="no" Name="alarm-3.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-3.svg" />
+              </Component>
+              <Component Id="c_alarm_30.svg_6551b830" Guid="{BB58ACC4-2DDE-5536-B18C-3413146C7223}" Bitness="always32">
+                <File Id="f_alarm_30.svg_9b3eb5f5" Vital="no" Name="alarm-30.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-30.svg" />
+              </Component>
+              <Component Id="c_alarm_31.svg_2e14912d" Guid="{2FDD8732-CAD8-5D6A-97DE-2B96153E7EE1}" Bitness="always32">
+                <File Id="f_alarm_31.svg_07b16378" Vital="no" Name="alarm-31.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-31.svg" />
+              </Component>
+              <Component Id="c_alarm_32.svg_bfce4837" Guid="{0F3FD69A-DF9E-5835-AAB3-CF303CAFAACF}" Bitness="always32">
+                <File Id="f_alarm_32.svg_a2ab2010" Vital="no" Name="alarm-32.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-32.svg" />
+              </Component>
+              <Component Id="c_alarm_33.svg_2268f025" Guid="{4A7376C7-1A06-5C0A-A4ED-8E3B0A00A6B0}" Bitness="always32">
+                <File Id="f_alarm_33.svg_98889824" Vital="no" Name="alarm-33.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-33.svg" />
+              </Component>
+              <Component Id="c_alarm_34.svg_6c55fa93" Guid="{FD437267-1F94-53FF-A7D7-851DAC50E81B}" Bitness="always32">
+                <File Id="f_alarm_34.svg_2cc45ee2" Vital="no" Name="alarm-34.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-34.svg" />
+              </Component>
+              <Component Id="c_alarm_35.svg_19ec7c86" Guid="{E35F34CB-E1B3-559D-B0DB-F2DCB0D75297}" Bitness="always32">
+                <File Id="f_alarm_35.svg_5fc782c2" Vital="no" Name="alarm-35.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-35.svg" />
+              </Component>
+              <Component Id="c_alarm_36.svg_153b36a2" Guid="{732C6093-BF9B-5E41-A2B2-9C4FFFA8EB59}" Bitness="always32">
+                <File Id="f_alarm_36.svg_f9ee8e4a" Vital="no" Name="alarm-36.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-36.svg" />
+              </Component>
+              <Component Id="c_alarm_37.svg_1dd50c32" Guid="{3CD8FF6B-91BA-5BC8-A9B1-0AAC9829EE2D}" Bitness="always32">
+                <File Id="f_alarm_37.svg_02072281" Vital="no" Name="alarm-37.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-37.svg" />
+              </Component>
+              <Component Id="c_alarm_38.svg_1477f17e" Guid="{481FB936-F8F6-5918-BDF9-1E8124BA3692}" Bitness="always32">
+                <File Id="f_alarm_38.svg_a82c96c1" Vital="no" Name="alarm-38.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-38.svg" />
+              </Component>
+              <Component Id="c_alarm_39.svg_5ed2dd4a" Guid="{53505F8B-919A-535F-847A-091DAFFBA0BD}" Bitness="always32">
+                <File Id="f_alarm_39.svg_7d740bc6" Vital="no" Name="alarm-39.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-39.svg" />
+              </Component>
+              <Component Id="c_alarm_4.svg_7842093a" Guid="{2DE4CB48-BF94-5AAA-98E0-75E8FF4AED53}" Bitness="always32">
+                <File Id="f_alarm_4.svg_03d8998e" Vital="no" Name="alarm-4.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-4.svg" />
+              </Component>
+              <Component Id="c_alarm_40.svg_e9391774" Guid="{0737D3AA-CAFC-5AE1-89F9-023EC74FA189}" Bitness="always32">
+                <File Id="f_alarm_40.svg_92c2d0b8" Vital="no" Name="alarm-40.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-40.svg" />
+              </Component>
+              <Component Id="c_alarm_41.svg_c362effc" Guid="{6D0F040D-C595-5407-8694-22B8EAC72EF0}" Bitness="always32">
+                <File Id="f_alarm_41.svg_2285fd24" Vital="no" Name="alarm-41.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-41.svg" />
+              </Component>
+              <Component Id="c_alarm_42.svg_9ee81f1f" Guid="{23EC2204-C56B-5E46-94C2-39AFE4FF49FF}" Bitness="always32">
+                <File Id="f_alarm_42.svg_4f1675cc" Vital="no" Name="alarm-42.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-42.svg" />
+              </Component>
+              <Component Id="c_alarm_43.svg_e50321c0" Guid="{40F16E76-596D-521C-A334-D0C3C18E6A5B}" Bitness="always32">
+                <File Id="f_alarm_43.svg_b2376585" Vital="no" Name="alarm-43.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-43.svg" />
+              </Component>
+              <Component Id="c_alarm_44.svg_e4f660ac" Guid="{7EE4D529-BC77-51FD-9177-2966F441F451}" Bitness="always32">
+                <File Id="f_alarm_44.svg_24ef64fd" Vital="no" Name="alarm-44.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-44.svg" />
+              </Component>
+              <Component Id="c_alarm_45.svg_68f5a886" Guid="{C947F66B-8558-56B4-A616-9664E90F4BED}" Bitness="always32">
+                <File Id="f_alarm_45.svg_5837a86f" Vital="no" Name="alarm-45.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-45.svg" />
+              </Component>
+              <Component Id="c_alarm_46.svg_f82fb652" Guid="{8509B86C-2D91-5B93-B66E-7B055858BC53}" Bitness="always32">
+                <File Id="f_alarm_46.svg_7411e614" Vital="no" Name="alarm-46.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-46.svg" />
+              </Component>
+              <Component Id="c_alarm_47.svg_d3d80330" Guid="{8DCFA3DA-0545-5077-A273-3D3DB74819BF}" Bitness="always32">
+                <File Id="f_alarm_47.svg_57e65e9b" Vital="no" Name="alarm-47.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-47.svg" />
+              </Component>
+              <Component Id="c_alarm_48.svg_78e65445" Guid="{452646F9-F168-5887-8580-573334446495}" Bitness="always32">
+                <File Id="f_alarm_48.svg_c46461e3" Vital="no" Name="alarm-48.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-48.svg" />
+              </Component>
+              <Component Id="c_alarm_49.svg_564909c7" Guid="{D7F42779-8CEA-5363-A18F-4DEB21CBCEB8}" Bitness="always32">
+                <File Id="f_alarm_49.svg_e43848a6" Vital="no" Name="alarm-49.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-49.svg" />
+              </Component>
+              <Component Id="c_alarm_5.svg_de05c681" Guid="{86232993-8622-5758-BBE6-188E0476D8DD}" Bitness="always32">
+                <File Id="f_alarm_5.svg_d47f4611" Vital="no" Name="alarm-5.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-5.svg" />
+              </Component>
+              <Component Id="c_alarm_50.svg_a25eb167" Guid="{A2E9CFB4-180E-5687-B9DE-60EACFDF6146}" Bitness="always32">
+                <File Id="f_alarm_50.svg_582b7a27" Vital="no" Name="alarm-50.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-50.svg" />
+              </Component>
+              <Component Id="c_alarm_51.svg_745f9845" Guid="{BE3767B8-6973-52E7-A78C-30EFE2085BB9}" Bitness="always32">
+                <File Id="f_alarm_51.svg_921dc531" Vital="no" Name="alarm-51.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-51.svg" />
+              </Component>
+              <Component Id="c_alarm_52.svg_0216a643" Guid="{77C7F075-3161-52E9-9473-4EA0B47F4804}" Bitness="always32">
+                <File Id="f_alarm_52.svg_05e1591b" Vital="no" Name="alarm-52.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-52.svg" />
+              </Component>
+              <Component Id="c_alarm_53.svg_5880506d" Guid="{B16C9A71-46E9-5143-AD4E-0C43636199F2}" Bitness="always32">
+                <File Id="f_alarm_53.svg_78ed03c6" Vital="no" Name="alarm-53.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-53.svg" />
+              </Component>
+              <Component Id="c_alarm_54.svg_91177cb6" Guid="{6781E6BE-1099-591C-864E-2FDCF6A79818}" Bitness="always32">
+                <File Id="f_alarm_54.svg_72be1476" Vital="no" Name="alarm-54.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-54.svg" />
+              </Component>
+              <Component Id="c_alarm_55.svg_054dd369" Guid="{DF4F4E20-87F5-570C-A870-6455AFF18C3B}" Bitness="always32">
+                <File Id="f_alarm_55.svg_4ebdab33" Vital="no" Name="alarm-55.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-55.svg" />
+              </Component>
+              <Component Id="c_alarm_56.svg_863b373e" Guid="{170B417B-70B1-5924-842C-9ADB45CBC3CF}" Bitness="always32">
+                <File Id="f_alarm_56.svg_e9e2c289" Vital="no" Name="alarm-56.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-56.svg" />
+              </Component>
+              <Component Id="c_alarm_57.svg_d35c1fd7" Guid="{6C83B3B3-59AF-5116-9BF1-93F5A9408063}" Bitness="always32">
+                <File Id="f_alarm_57.svg_e2f57434" Vital="no" Name="alarm-57.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-57.svg" />
+              </Component>
+              <Component Id="c_alarm_58.svg_042e1075" Guid="{2D90B5FD-E8D1-5426-AB2E-D35AC70A1CDF}" Bitness="always32">
+                <File Id="f_alarm_58.svg_75efdf83" Vital="no" Name="alarm-58.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-58.svg" />
+              </Component>
+              <Component Id="c_alarm_59.svg_5599c468" Guid="{CAD60C2E-C4AC-576A-BA5B-EBCAA82B87A5}" Bitness="always32">
+                <File Id="f_alarm_59.svg_b52bfb00" Vital="no" Name="alarm-59.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-59.svg" />
+              </Component>
+              <Component Id="c_alarm_6.svg_0aa57adf" Guid="{99632B4E-0347-502B-BB1D-4E06938B3859}" Bitness="always32">
+                <File Id="f_alarm_6.svg_220ef65e" Vital="no" Name="alarm-6.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-6.svg" />
+              </Component>
+              <Component Id="c_alarm_60.svg_0fd70256" Guid="{DF414ED9-4419-598E-9E49-6EED0648765D}" Bitness="always32">
+                <File Id="f_alarm_60.svg_2fb04d1b" Vital="no" Name="alarm-60.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-60.svg" />
+              </Component>
+              <Component Id="c_alarm_61.svg_12943d94" Guid="{FFE3DCDC-32E3-5189-8580-D792E42AFFB4}" Bitness="always32">
+                <File Id="f_alarm_61.svg_74559361" Vital="no" Name="alarm-61.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-61.svg" />
+              </Component>
+              <Component Id="c_alarm_62.svg_7bc44f32" Guid="{A986448E-344C-5299-969E-DA34E3C72400}" Bitness="always32">
+                <File Id="f_alarm_62.svg_0702c9e4" Vital="no" Name="alarm-62.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-62.svg" />
+              </Component>
+              <Component Id="c_alarm_63.svg_85ffec9b" Guid="{0BA4C477-94FB-5B97-8A2E-76B8F2E9228A}" Bitness="always32">
+                <File Id="f_alarm_63.svg_417fa8a2" Vital="no" Name="alarm-63.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-63.svg" />
+              </Component>
+              <Component Id="c_alarm_64.svg_2c991210" Guid="{21D8DC6C-96CA-5301-857D-F10AC09205C7}" Bitness="always32">
+                <File Id="f_alarm_64.svg_16256f1b" Vital="no" Name="alarm-64.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-64.svg" />
+              </Component>
+              <Component Id="c_alarm_65.svg_96a6cb61" Guid="{87C7E578-3CCD-5FB3-B7E3-94B411B83EAF}" Bitness="always32">
+                <File Id="f_alarm_65.svg_e9267095" Vital="no" Name="alarm-65.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-65.svg" />
+              </Component>
+              <Component Id="c_alarm_66.svg_b6926e45" Guid="{3926A8EF-FA3A-5425-A09D-20A4196C93C7}" Bitness="always32">
+                <File Id="f_alarm_66.svg_71c5d7a9" Vital="no" Name="alarm-66.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-66.svg" />
+              </Component>
+              <Component Id="c_alarm_67.svg_4213158c" Guid="{55C87FF8-E87D-5A14-BB4D-65E11A65609F}" Bitness="always32">
+                <File Id="f_alarm_67.svg_113e0f7a" Vital="no" Name="alarm-67.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-67.svg" />
+              </Component>
+              <Component Id="c_alarm_68.svg_c9cecd48" Guid="{8ECB1D82-87F4-579B-8CE5-74E1C8CC9EAB}" Bitness="always32">
+                <File Id="f_alarm_68.svg_e1e60b6e" Vital="no" Name="alarm-68.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-68.svg" />
+              </Component>
+              <Component Id="c_alarm_69.svg_c244eef0" Guid="{9E51258F-5431-5D03-B9E1-54F5E63ECCA0}" Bitness="always32">
+                <File Id="f_alarm_69.svg_a137e467" Vital="no" Name="alarm-69.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-69.svg" />
+              </Component>
+              <Component Id="c_alarm_7.svg_539f5c89" Guid="{D153D869-E336-52BF-AF43-E724D2E198BB}" Bitness="always32">
+                <File Id="f_alarm_7.svg_170ff92e" Vital="no" Name="alarm-7.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-7.svg" />
+              </Component>
+              <Component Id="c_alarm_70.svg_6ab15747" Guid="{8DF19A8E-8A03-5D3C-987A-1630BA83191E}" Bitness="always32">
+                <File Id="f_alarm_70.svg_eb26385c" Vital="no" Name="alarm-70.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-70.svg" />
+              </Component>
+              <Component Id="c_alarm_71.svg_c8953fe9" Guid="{ADB6CC82-DAD4-53B1-A0D8-C3365C30563D}" Bitness="always32">
+                <File Id="f_alarm_71.svg_e968f55b" Vital="no" Name="alarm-71.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-71.svg" />
+              </Component>
+              <Component Id="c_alarm_72.svg_fbabb76e" Guid="{683E3F2E-73D3-5BEB-BBFA-A8CB4694DB32}" Bitness="always32">
+                <File Id="f_alarm_72.svg_0456f1fb" Vital="no" Name="alarm-72.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-72.svg" />
+              </Component>
+              <Component Id="c_alarm_73.svg_a744f54d" Guid="{B082EFA5-2A22-5E7D-8068-76600098E5F6}" Bitness="always32">
+                <File Id="f_alarm_73.svg_b604c859" Vital="no" Name="alarm-73.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-73.svg" />
+              </Component>
+              <Component Id="c_alarm_74.svg_3e5bdc6f" Guid="{B96B1F40-E77A-591B-8C21-59E950388F82}" Bitness="always32">
+                <File Id="f_alarm_74.svg_70387d1c" Vital="no" Name="alarm-74.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-74.svg" />
+              </Component>
+              <Component Id="c_alarm_75.svg_9762d825" Guid="{6722C2BF-D681-5EF4-8669-A9D9571EEA47}" Bitness="always32">
+                <File Id="f_alarm_75.svg_54434755" Vital="no" Name="alarm-75.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-75.svg" />
+              </Component>
+              <Component Id="c_alarm_76.svg_ee1df188" Guid="{DAB09CC5-2B12-594B-9DB9-77190CD27ABF}" Bitness="always32">
+                <File Id="f_alarm_76.svg_d94cbf22" Vital="no" Name="alarm-76.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-76.svg" />
+              </Component>
+              <Component Id="c_alarm_77.svg_f41a0d58" Guid="{844307E1-D372-58B5-87E4-D5E06D1E0DCD}" Bitness="always32">
+                <File Id="f_alarm_77.svg_80572f1c" Vital="no" Name="alarm-77.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-77.svg" />
+              </Component>
+              <Component Id="c_alarm_78.svg_3adddfd8" Guid="{D111FB3C-79BB-5EB5-85E7-8D769EA6125D}" Bitness="always32">
+                <File Id="f_alarm_78.svg_2f1da40b" Vital="no" Name="alarm-78.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-78.svg" />
+              </Component>
+              <Component Id="c_alarm_79.svg_dfe51294" Guid="{E243F23D-A391-5A49-BD57-485836A374F6}" Bitness="always32">
+                <File Id="f_alarm_79.svg_21bd5b89" Vital="no" Name="alarm-79.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-79.svg" />
+              </Component>
+              <Component Id="c_alarm_8.svg_ae0e13e1" Guid="{FC423B1F-1715-5221-A9B0-5FE24EF9A859}" Bitness="always32">
+                <File Id="f_alarm_8.svg_ea41b407" Vital="no" Name="alarm-8.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-8.svg" />
+              </Component>
+              <Component Id="c_alarm_80.svg_754425c9" Guid="{E31BF712-EA8D-5BBE-8E9B-49C46051F0FD}" Bitness="always32">
+                <File Id="f_alarm_80.svg_29d2e130" Vital="no" Name="alarm-80.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-80.svg" />
+              </Component>
+              <Component Id="c_alarm_81.svg_a9583501" Guid="{2605AF4F-F927-50E2-8BC7-1AD3E77C6419}" Bitness="always32">
+                <File Id="f_alarm_81.svg_8c7d7167" Vital="no" Name="alarm-81.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-81.svg" />
+              </Component>
+              <Component Id="c_alarm_82.svg_63605528" Guid="{529E0066-5F9C-5AEA-BCC4-2BED9D25B963}" Bitness="always32">
+                <File Id="f_alarm_82.svg_0bf21e56" Vital="no" Name="alarm-82.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-82.svg" />
+              </Component>
+              <Component Id="c_alarm_83.svg_52929429" Guid="{26781B93-9F3E-524A-A67C-B69D6C9E8182}" Bitness="always32">
+                <File Id="f_alarm_83.svg_96838a73" Vital="no" Name="alarm-83.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-83.svg" />
+              </Component>
+              <Component Id="c_alarm_84.svg_30b97a66" Guid="{B1F2CBE7-8EFF-5CEF-8F94-83D5AFE5CA74}" Bitness="always32">
+                <File Id="f_alarm_84.svg_61d2eebd" Vital="no" Name="alarm-84.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-84.svg" />
+              </Component>
+              <Component Id="c_alarm_85.svg_76c0fee2" Guid="{A22362B8-A9AC-5381-AB5E-BA91022D5477}" Bitness="always32">
+                <File Id="f_alarm_85.svg_ea80752b" Vital="no" Name="alarm-85.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-85.svg" />
+              </Component>
+              <Component Id="c_alarm_86.svg_5eb078ca" Guid="{29D39692-424F-5949-838B-5D30F8998CEC}" Bitness="always32">
+                <File Id="f_alarm_86.svg_0ee5935f" Vital="no" Name="alarm-86.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-86.svg" />
+              </Component>
+              <Component Id="c_alarm_87.svg_854ae951" Guid="{17B4C953-DF08-548C-8C6B-F4FE10916061}" Bitness="always32">
+                <File Id="f_alarm_87.svg_136912d8" Vital="no" Name="alarm-87.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-87.svg" />
+              </Component>
+              <Component Id="c_alarm_88.svg_f9915431" Guid="{957696B2-EBB9-51F0-880A-70566840EE47}" Bitness="always32">
+                <File Id="f_alarm_88.svg_f9b623bf" Vital="no" Name="alarm-88.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-88.svg" />
+              </Component>
+              <Component Id="c_alarm_89.svg_04225349" Guid="{CAE871CE-7A7F-5901-93F8-324B3ADCD046}" Bitness="always32">
+                <File Id="f_alarm_89.svg_38e54a37" Vital="no" Name="alarm-89.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-89.svg" />
+              </Component>
+              <Component Id="c_alarm_9.svg_55577a0a" Guid="{7A260EF4-D5E5-5315-BD2C-B5057F918A6A}" Bitness="always32">
+                <File Id="f_alarm_9.svg_d03e527a" Vital="no" Name="alarm-9.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-9.svg" />
+              </Component>
+              <Component Id="c_alarm_90.svg_450bf26c" Guid="{12926286-0FA1-54B9-AE37-2C67285EFC61}" Bitness="always32">
+                <File Id="f_alarm_90.svg_8b6287bb" Vital="no" Name="alarm-90.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-90.svg" />
+              </Component>
+              <Component Id="c_alarm_91.svg_f44ff103" Guid="{C21FC98A-3974-57FC-ACEE-F0C83903112A}" Bitness="always32">
+                <File Id="f_alarm_91.svg_5ae51c1f" Vital="no" Name="alarm-91.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-91.svg" />
+              </Component>
+              <Component Id="c_alarm_92.svg_bd5e9b51" Guid="{22503003-2A20-5595-904E-F0D1D54449A0}" Bitness="always32">
+                <File Id="f_alarm_92.svg_74702250" Vital="no" Name="alarm-92.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-92.svg" />
+              </Component>
+              <Component Id="c_alarm_93.svg_7cbe2a0f" Guid="{64C9A820-326E-599C-A5A4-EB6465BF2E7C}" Bitness="always32">
+                <File Id="f_alarm_93.svg_1b284b7d" Vital="no" Name="alarm-93.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-93.svg" />
+              </Component>
+              <Component Id="c_alarm_94.svg_119edf32" Guid="{F699FF94-D156-5DFB-8174-C74F444F63CF}" Bitness="always32">
+                <File Id="f_alarm_94.svg_4eb8ed63" Vital="no" Name="alarm-94.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-94.svg" />
+              </Component>
+              <Component Id="c_alarm_95.svg_ab5b87bc" Guid="{34B86FC9-6F81-5361-8D53-CBE1670264EC}" Bitness="always32">
+                <File Id="f_alarm_95.svg_e231dd76" Vital="no" Name="alarm-95.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-95.svg" />
+              </Component>
+              <Component Id="c_alarm_96.svg_a613ff42" Guid="{1AA6C452-C396-593B-BCC9-F0AA1FEB4AA1}" Bitness="always32">
+                <File Id="f_alarm_96.svg_aa2a2e08" Vital="no" Name="alarm-96.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-96.svg" />
+              </Component>
+              <Component Id="c_alarm_97.svg_9a1568ca" Guid="{0C180E73-93B6-5D6D-82D1-9926F94A434C}" Bitness="always32">
+                <File Id="f_alarm_97.svg_7a9e04a1" Vital="no" Name="alarm-97.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-97.svg" />
+              </Component>
+              <Component Id="c_alarm_98.svg_1d379306" Guid="{8C58B1C9-7C36-5D9D-B035-454F6E145299}" Bitness="always32">
+                <File Id="f_alarm_98.svg_09228e18" Vital="no" Name="alarm-98.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-98.svg" />
+              </Component>
+              <Component Id="c_alarm_99.svg_a0e8346b" Guid="{C5B665CE-C656-5637-9D67-0A5BC8301292}" Bitness="always32">
+                <File Id="f_alarm_99.svg_9445145b" Vital="no" Name="alarm-99.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\alarm-count-images\alarm-99.svg" />
+              </Component>
+            </Directory>
             <Directory Id="treeview_1_Dir" Name="treeview">
               <Component Id="folderCollapse.png" Guid="{AB1C4604-D627-4164-ADE6-411FAE2814B8}" Bitness="always32">
                 <File Id="folderCollapse.png" Vital="no" ShortName="FOLDER~1.PNG" Name="folderCollapse.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\treeview\folderCollapse.png" />
@@ -372,7 +921,28 @@
               </Component>
             </Directory>
             <Directory Id="dashboardimages_Dir" ShortName="DASHBO~2" Name="dashboard-images">
+              <Component Id="c_Ai_server.svg_c4e3ba5b" Guid="{A081B7A4-1EE4-5E70-8B75-D247E14AA4AC}" Bitness="always32">
+                <File Id="f_Ai_server.svg_f40a8c25" Vital="no" Name="Ai-server.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\dashboard-images\Ai-server.svg" />
+              </Component>
+              <Component Id="c_map_arrow_left.svg_1f6fa7b7" Guid="{AEE2FB9E-F3A3-5213-B730-E51BC123A5B4}" Bitness="always32">
+                <File Id="f_map_arrow_left.svg_092961aa" Vital="no" Name="map-arrow-left.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\dashboard-images\map-arrow-left.svg" />
+              </Component>
+              <Component Id="c_map_arrow_right.svg_456371b5" Guid="{C862DFFC-8177-5B05-953D-59DEC1A41E0F}" Bitness="always32">
+                <File Id="f_map_arrow_right.svg_10244fde" Vital="no" Name="map-arrow-right.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\dashboard-images\map-arrow-right.svg" />
+              </Component>
               <Directory Id="menuicons_Dir" ShortName="MENU-I~1" Name="menu-icons">
+                <Component Id="c_ai_server_1.svg_5ffc8869" Guid="{E14F8E1F-F475-5D8F-A0A8-5773E19C3E4A}" Bitness="always32">
+                  <File Id="f_ai_server_1.svg_182634c5" Vital="no" Name="ai-server-1.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\dashboard-images\menu-icons\ai-server-1.svg" />
+                </Component>
+                <Component Id="c_ai_servers_2.svg_60e4f7b1" Guid="{323A5387-F429-5CD4-ABE0-5AC02CA3E5F4}" Bitness="always32">
+                  <File Id="f_ai_servers_2.svg_7d8087a6" Vital="no" Name="ai-servers-2.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\dashboard-images\menu-icons\ai-servers-2.svg" />
+                </Component>
+                <Component Id="c_map_activity_active.svg_4994e528" Guid="{7932C084-2116-5FA9-8B99-E3B2B0F845B0}" Bitness="always32">
+                  <File Id="f_map_activity_active.svg_a5d36b7c" Vital="no" Name="map-activity-active.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\dashboard-images\menu-icons\map-activity-active.svg" />
+                </Component>
+                <Component Id="c_map_activity.svg_424470df" Guid="{C64B9E2D-9EF0-5B23-9895-3F473FB205E7}" Bitness="always32">
+                  <File Id="f_map_activity.svg_87a1011f" Vital="no" Name="map-activity.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\dashboard-images\menu-icons\map-activity.svg" />
+                </Component>
                 <Component Id="camera1.svg" Guid="{FE99B840-A9E7-4659-90C4-93E62D553FD2}" Bitness="always32">
                   <File Id="camera1.svg" Vital="no" Name="camera-1.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\dashboard-images\menu-icons\camera-1.svg" />
                   <File Id="home2.svg" Vital="no" Name="home-2.svg" Compressed="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\dashboard-images\menu-icons\home-2.svg" />
@@ -476,6 +1046,15 @@
                 </Component>
               </Directory>
               <Directory Id="cameras_encoders_Dir" ShortName="CAMERA~1" Name="cameras_encoders">
+                <Component Id="c_doors.svg_cb13d9ca" Guid="{5648FE23-D4D5-5E94-BB3A-C773A36AEEB5}" Bitness="always32">
+                  <File Id="f_doors.svg_d3b615d4" Vital="no" Name="doors.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\configuration\cameras_encoders\doors.svg" />
+                </Component>
+                <Component Id="c_lpr_sensor.png_6c4bb724" Guid="{987B8E15-891B-5F02-9A8F-B24ABE5E364D}" Bitness="always32">
+                  <File Id="f_lpr_sensor.png_539d2c7a" Vital="no" Name="lpr-sensor.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\configuration\cameras_encoders\lpr-sensor.png" />
+                </Component>
+                <Component Id="c_white_door.svg_21e96696" Guid="{4C06F9C2-9A6D-5FD8-9EF8-C556A649001A}" Bitness="always32">
+                  <File Id="f_white_door.svg_2af256d4" Vital="no" Name="white-door.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\configuration\cameras_encoders\white-door.svg" />
+                </Component>
                 <Component Id="grtsp20.png" Guid="{2A7536E8-2495-41DC-8AB7-28E441499156}" Bitness="always32">
                   <File Id="grtsp20.png" Vital="no" Name="grtsp20.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\configuration\cameras_encoders\grtsp20.png" />
                   <File Id="onvif20.png" Vital="no" Name="onvif20.png" Compressed="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\configuration\cameras_encoders\onvif20.png" />
@@ -736,6 +1315,21 @@
                 </Component>
               </Directory>
               <Directory Id="tree_icons_Dir" ShortName="TREE_I~1" Name="tree_icons">
+                <Component Id="c_Dview.png_efc45c30" Guid="{6358352F-01C3-5822-BA7F-6E82D50DD77A}" Bitness="always32">
+                  <File Id="f_Dview.png_99e996b9" Vital="no" Name="Dview.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\icons\tree_icons\Dview.png" />
+                </Component>
+                <Component Id="c_lpr_info_icon.svg_1551f004" Guid="{475503C3-72F4-5B13-BA57-F1CCF58B9B6F}" Bitness="always32">
+                  <File Id="f_lpr_info_icon.svg_2ce24338" Vital="no" Name="lpr_info_icon.svg" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\icons\tree_icons\lpr_info_icon.svg" />
+                </Component>
+                <Component Id="c_override.png_57932bba" Guid="{D1AA1681-B2C9-5D34-A3C8-57FB4F8619DD}" Bitness="always32">
+                  <File Id="f_override.png_d99d285e" Vital="no" Name="override.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\icons\tree_icons\override.png" />
+                </Component>
+                <Component Id="c_pulse_block.png_144fb293" Guid="{1E2B7315-D24E-51A3-BCFD-56A030674F2F}" Bitness="always32">
+                  <File Id="f_pulse_block.png_1a9a1182" Vital="no" Name="pulse_block.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\icons\tree_icons\pulse_block.png" />
+                </Component>
+                <Component Id="c_resume.png_83461efb" Guid="{953E16C8-7A79-5F87-8BA5-0790FCB3067E}" Bitness="always32">
+                  <File Id="f_resume.png_1e2d300b" Vital="no" Name="resume.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\icons\tree_icons\resume.png" />
+                </Component>
                 <Component Id="decoder.png" Guid="{F6CDA016-CB4E-49FB-8B25-981B8BB14ABC}" Bitness="always32">
                   <File Id="decoder.png" Vital="no" Name="decoder.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\icons\tree_icons\decoder.png" />
                   <File Id="encoder.png" Vital="no" Name="encoder.png" Compressed="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\images\icons\tree_icons\encoder.png" />
@@ -2069,6 +2663,11 @@
             </Directory>
             <Directory Id="userDefine_1_Dir" ShortName="USERDE~1" Name="userDefine">
               <Directory Id="partials_17_Dir" Name="partials">
+                <Directory Id="d_monitors_e9500cf8" Name="monitors">
+                  <Component Id="c_userDefine_monitors.html_a1dc60be" Guid="{6FBE61A6-BF58-5BF2-8D45-4AF7B7F92D56}" Bitness="always32">
+                    <File Id="f_userDefine_monitors.html_64c69d55" Vital="no" Name="userDefine_monitors.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\userDefine\partials\monitors\userDefine_monitors.html" />
+                  </Component>
+                </Directory>
                 <Directory Id="snapshotSettings_Dir" ShortName="SNAPSH~1" Name="snapshotSettings">
                   <Component Id="snapshotController.js" Guid="{86CB3C39-1266-4258-A55B-47B6B1FB51C4}" Bitness="always32">
                     <File Id="snapshotController.js" Vital="no" ShortName="SNAPSH~1.JS" Name="snapshotController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\userDefine\partials\snapshotSettings\snapshotController.js" />
@@ -2122,6 +2721,33 @@
               </Component>
             </Directory>
             <Directory Id="templates_Dir" ShortName="TEMPLA~1" Name="templates">
+              <Component Id="c_addAnalyticsServer.html_afd6aa2a" Guid="{846DAE9F-349B-5ED4-BC57-3752E4A5D5CA}" Bitness="always32">
+                <File Id="f_addAnalyticsServer.html_0ac2bf01" Vital="no" Name="addAnalyticsServer.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\templates\addAnalyticsServer.html" />
+              </Component>
+              <Component Id="c_addLPRSensorResource.htm_2019b6f7" Guid="{04FAE3B9-7C57-5021-975B-BA3C009A1D5F}" Bitness="always32">
+                <File Id="f_addLPRSensorResource.htm_0c4e87ba" Vital="no" Name="addLPRSensorResource.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\templates\addLPRSensorResource.html" />
+              </Component>
+              <Component Id="c_assginAlarm.html_2f5136fc" Guid="{62BDB2B8-8F8D-5479-A74D-31E935C37022}" Bitness="always32">
+                <File Id="f_assginAlarm.html_e2d60360" Vital="no" Name="assginAlarm.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\templates\assginAlarm.html" />
+              </Component>
+              <Component Id="c_bulkDeleteProgressForAna_4e122495" Guid="{5DD35137-598A-53C8-9E20-DA47A60C6B9E}" Bitness="always32">
+                <File Id="f_bulkDeleteProgressForAna_edbce917" Vital="no" Name="bulkDeleteProgressForAnalyticsServer.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\templates\bulkDeleteProgressForAnalyticsServer.html" />
+              </Component>
+              <Component Id="c_changeAnalyticsServerSet_95750ae7" Guid="{D1A71844-6E34-54EE-B004-1B1DCA5637F0}" Bitness="always32">
+                <File Id="f_changeAnalyticsServerSet_e6083932" Vital="no" Name="changeAnalyticsServerSettings.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\templates\changeAnalyticsServerSettings.html" />
+              </Component>
+              <Component Id="c_closeAlarm.html_efafbacb" Guid="{70EDD87F-9EFE-56CE-928E-F6501AB4BFA9}" Bitness="always32">
+                <File Id="f_closeAlarm.html_09625e2a" Vital="no" Name="closeAlarm.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\templates\closeAlarm.html" />
+              </Component>
+              <Component Id="c_endPointsSelectForAIServ_715b4e4b" Guid="{8D8E3881-2095-5EB3-A738-E2CC38BAA099}" Bitness="always32">
+                <File Id="f_endPointsSelectForAIServ_9ee95132" Vital="no" Name="endPointsSelectForAIServer.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\templates\endPointsSelectForAIServer.html" />
+              </Component>
+              <Component Id="c_lPREditResource.html_34c608ab" Guid="{ECC3C24F-4D49-56D1-BBAA-5ED55DE9D2DC}" Bitness="always32">
+                <File Id="f_lPREditResource.html_5508b47e" Vital="no" Name="lPREditResource.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\templates\lPREditResource.html" />
+              </Component>
+              <Component Id="c_unassociated_server.html_a4ff5108" Guid="{72570992-AEB9-5869-AAEB-BCE170379D4D}" Bitness="always32">
+                <File Id="f_unassociated_server.html_beb94e9e" Vital="no" Name="unassociated_server.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\templates\unassociated_server.html" />
+              </Component>
               <Directory Id="messageBox_1_Dir" ShortName="MESSAG~1" Name="messageBox">
                 <Component Id="alert.html" Guid="{1BF0B3CE-81A9-4E16-A17D-FF29743DF5BF}" Bitness="always32">
                   <File Id="alert.html" Vital="no" ShortName="ALERT~1.HTM" Name="alert.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\templates\messageBox\alert.html" />
@@ -2294,6 +2920,9 @@
               </Component>
             </Directory>
             <Directory Id="pane_1_Dir" Name="pane">
+              <Component Id="c_partnerViewSpecificRende_bba1ee9f" Guid="{A1B2EF55-4C0C-5F4E-977B-017922AEAA78}" Bitness="always32">
+                <File Id="f_partnerViewSpecificRende_e68f95d0" Vital="no" Name="partnerViewSpecificRenderingLogic.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\pane\partnerViewSpecificRenderingLogic.js" />
+              </Component>
               <Directory Id="services_Dir" Name="services">
                 <Component Id="monitoringPaneToVmsPlayerMapping.js" Guid="{6DD2699C-8E7A-46E7-A5FC-72C6C27F24B3}" Bitness="always32">
                   <File Id="monitoringPaneToVmsPlayerMapping" Vital="no" ShortName="MONITO~1.JS" Name="monitoringPaneToVmsPlayerMapping.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\pane\services\monitoringPaneToVmsPlayerMapping.js" />
@@ -2549,6 +3178,9 @@
               </Component>
             </Directory>
             <Directory Id="view_1_Dir" Name="view">
+              <Component Id="c_vmdcDropTargetLayout.js_e42e871d" Guid="{5ACB384F-3E8A-5636-8247-4353843C7323}" Bitness="always32">
+                <File Id="f_vmdcDropTargetLayout.js_6c079759" Vital="no" Name="vmdcDropTargetLayout.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\view\vmdcDropTargetLayout.js" />
+              </Component>
               <Component Id="dropTargetLayout.js" Guid="{8E4FE3B3-596E-4913-8723-C184723357CC}" Bitness="always32">
                 <File Id="dropTargetLayout.js" Vital="no" ShortName="DROPTA~1.JS" Name="dropTargetLayout.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\view\dropTargetLayout.js" />
                 <File Id="monitoringTabsContainer.js" Vital="no" ShortName="MONITO~2.JS" Name="monitoringTabsContainer.js" Compressed="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\modules\view\monitoringTabsContainer.js" />
@@ -2806,6 +3438,9 @@
             </Component>
           </Directory>
           <Directory Id="_main_Dir" Name="_main">
+            <Component Id="c_configVariables.js_2d3b6d18" Guid="{FAE800D6-FB9D-5D20-B23D-4061461B09F8}" Bitness="always32">
+              <File Id="f_configVariables.js_92553bf5" Vital="no" Name="configVariables.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\configVariables.js" />
+            </Component>
             <Directory Id="controllers_Dir" ShortName="CONTRO~1" Name="controllers">
               <Component Id="aboutController.js" Guid="{8516D284-9672-4DAB-9404-99AA386BCB19}" Bitness="always32">
                 <File Id="aboutController.js" Vital="no" ShortName="ABOUTC~1.JS" Name="aboutController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\controllers\aboutController.js" />
@@ -2826,6 +3461,27 @@
               </Component>
             </Directory>
             <Directory Id="services_2_Dir" Name="services">
+              <Component Id="c_AlrmDtchTrackerService.j_3f348ec1" Guid="{1E90A4E0-E0C9-53BB-8E8D-A9E53EF4B9D9}" Bitness="always32">
+                <File Id="f_AlrmDtchTrackerService.j_4c7ff94c" Vital="no" Name="AlrmDtchTrackerService.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\services\AlrmDtchTrackerService.js" />
+              </Component>
+              <Component Id="c_analyticsRuleService.js_28137a06" Guid="{AD9F9896-4204-5607-8DD1-B533E3F63DF9}" Bitness="always32">
+                <File Id="f_analyticsRuleService.js_b702913d" Vital="no" Name="analyticsRuleService.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\services\analyticsRuleService.js" />
+              </Component>
+              <Component Id="c_analyticsServersService._b847838e" Guid="{E0708F17-0F37-5620-B087-583BAF8BDA4D}" Bitness="always32">
+                <File Id="f_analyticsServersService._81da8627" Vital="no" Name="analyticsServersService.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\services\analyticsServersService.js" />
+              </Component>
+              <Component Id="c_eventLangMapService.js_25bbd80d" Guid="{07DE2644-ADF9-528C-A4CC-54232310615E}" Bitness="always32">
+                <File Id="f_eventLangMapService.js_f9e58d89" Vital="no" Name="eventLangMapService.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\services\eventLangMapService.js" />
+              </Component>
+              <Component Id="c_monitorsService.js_c9651fb3" Guid="{DE725120-2287-5D06-8EA7-189BF92BA9C4}" Bitness="always32">
+                <File Id="f_monitorsService.js_0bf71bab" Vital="no" Name="monitorsService.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\services\monitorsService.js" />
+              </Component>
+              <Component Id="c_procedureService.js_822d9b4a" Guid="{12E5414C-3DA1-59E4-BB86-2CF0648E9A19}" Bitness="always32">
+                <File Id="f_procedureService.js_518fde55" Vital="no" Name="procedureService.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\services\procedureService.js" />
+              </Component>
+              <Component Id="c_vmdcControlService.js_c6385350" Guid="{12148ACA-268E-51CA-8D29-F72FB4205EC5}" Bitness="always32">
+                <File Id="f_vmdcControlService.js_bebd73db" Vital="no" Name="vmdcControlService.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\services\vmdcControlService.js" />
+              </Component>
               <Directory Id="imageingService_Dir" ShortName="IMAGEI~1" Name="imageingService">
                 <Component Id="imageingService.js" Guid="{F8EE27BC-AFA8-4F34-84E0-C7A68ABF5835}" Bitness="always32">
                   <File Id="imageingService.js" Vital="no" ShortName="IMAGEI~1.JS" Name="imageingService.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\services\imageingService\imageingService.js" />
@@ -2955,8 +3611,191 @@
               <Component Id="resourcesAuthorizationWorker.js" Guid="{AFFD89AC-2890-4F27-9590-224F3F06DA7E}" Bitness="always32" KeyPath="yes" />
             </Directory>
             <Directory Id="components_2_Dir" ShortName="COMPON~1" Name="components">
+              <Directory Id="d_VMDCMonitoring_782615b8" Name="VMDCMonitoring">
+                <Component Id="c_vmdcMonitoring.css_03ac4b6c" Guid="{4D9A9161-7AB2-533C-9462-28D1776AAC0B}" Bitness="always32">
+                  <File Id="f_vmdcMonitoring.css_d59916c6" Vital="no" Name="vmdcMonitoring.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\VMDCMonitoring\vmdcMonitoring.css" />
+                </Component>
+                <Component Id="c_VMDCMonitoring.js_847c6cd4" Guid="{7BFE0C29-E98C-51B1-A756-DEC77F935320}" Bitness="always32">
+                  <File Id="f_VMDCMonitoring.js_380e8870" Vital="no" Name="VMDCMonitoring.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\VMDCMonitoring\VMDCMonitoring.js" />
+                </Component>
+                <Directory Id="d_Views_f699216b" Name="Views">
+                  <Component Id="c_VMDCMonitoring.html_f3cb205d" Guid="{6231CDB8-D81E-59DA-964F-E02EC13C8A06}" Bitness="always32">
+                    <File Id="f_VMDCMonitoring.html_654f222b" Vital="no" Name="VMDCMonitoring.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\VMDCMonitoring\Views\VMDCMonitoring.html" />
+                  </Component>
+                </Directory>
+              </Directory>
+              <Directory Id="d_alarm_a328c9e7" Name="alarm">
+                <Component Id="c_alarm.css_78febdcf" Guid="{64D5FB36-EFEB-546B-B6F9-798D888FBC58}" Bitness="always32">
+                  <File Id="f_alarm.css_ba19a4ae" Vital="no" Name="alarm.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\alarm.css" />
+                </Component>
+                <Component Id="c_alarm.view.html_2684340c" Guid="{BD69FC69-AF07-5FA0-BF51-13E39A8CA368}" Bitness="always32">
+                  <File Id="f_alarm.view.html_30405019" Vital="no" Name="alarm.view.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\alarm.view.html" />
+                </Component>
+                <Component Id="c_alarmJournalController.j_62b7693b" Guid="{FEDBBD11-B28B-55B4-A550-0EF92A8940B4}" Bitness="always32">
+                  <File Id="f_alarmJournalController.j_292bf80d" Vital="no" Name="alarmJournalController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\alarmJournalController.js" />
+                </Component>
+                <Component Id="c_asssigntoPopupController_bfe6f8ea" Guid="{312E9F78-6472-5B11-B593-07AC4F4F53B5}" Bitness="always32">
+                  <File Id="f_asssigntoPopupController_a915a6f7" Vital="no" Name="asssigntoPopupController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\asssigntoPopupController.js" />
+                </Component>
+                <Component Id="c_closeAlarmModelControlle_19868800" Guid="{B6088E03-045C-5B46-83E9-053DA7BB2D41}" Bitness="always32">
+                  <File Id="f_closeAlarmModelControlle_3dc5298a" Vital="no" Name="closeAlarmModelController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\closeAlarmModelController.js" />
+                </Component>
+                <Component Id="c_newEventService.js_58113418" Guid="{4DB2B20D-C529-502E-9A0E-D683A7336EE2}" Bitness="always32">
+                  <File Id="f_newEventService.js_d0067d3f" Vital="no" Name="newEventService.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\newEventService.js" />
+                </Component>
+                <Directory Id="d_templates_b1caffd8" Name="templates">
+                  <Component Id="c_assignAlarm.html_0d6bca93" Guid="{2FC831EA-70E7-511B-B82B-76021B0C6D64}" Bitness="always32">
+                    <File Id="f_assignAlarm.html_4bb8a005" Vital="no" Name="assignAlarm.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\templates\assignAlarm.html" />
+                  </Component>
+                  <Component Id="c_procedureActionComment.h_a1e7ced7" Guid="{4DBFEDB0-3501-57DD-8676-B450138988FB}" Bitness="always32">
+                    <File Id="f_procedureActionComment.h_4db8bc54" Vital="no" Name="procedureActionComment.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\templates\procedureActionComment.html" />
+                  </Component>
+                </Directory>
+                <Directory Id="d_services_f5295803" Name="services">
+                  <Component Id="c_alarmJournalService.js_00160fec" Guid="{B419E81C-7546-5210-B7C4-1CC1D9326690}" Bitness="always32">
+                    <File Id="f_alarmJournalService.js_62028cb7" Vital="no" Name="alarmJournalService.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\services\alarmJournalService.js" />
+                  </Component>
+                </Directory>
+                <Directory Id="d_directies_039e0c17" Name="directies">
+                  <Component Id="c_alarmResourceDropzone.js_651371f8" Guid="{3AAB9275-74BB-5A57-837D-F1334D17610A}" Bitness="always32">
+                    <File Id="f_alarmResourceDropzone.js_4f06283c" Vital="no" Name="alarmResourceDropzone.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\directies\alarmResourceDropzone.js" />
+                  </Component>
+                  <Component Id="c_lpradditionalinfo.js_d685e03a" Guid="{92C4BA4C-2468-573D-9F1C-5FE288C8819A}" Bitness="always32">
+                    <File Id="f_lpradditionalinfo.js_18134043" Vital="no" Name="lpradditionalinfo.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\directies\lpradditionalinfo.js" />
+                  </Component>
+                  <Component Id="c_procedureActionControlle_111d2573" Guid="{2BE1A01F-4161-5495-8EA6-ED22460F3060}" Bitness="always32">
+                    <File Id="f_procedureActionControlle_fe02561a" Vital="no" Name="procedureActionController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\directies\procedureActionController.js" />
+                  </Component>
+                  <Component Id="c_resourcesView.js_380a6796" Guid="{9A853B0D-20E4-51DE-AE88-4F8779476AFB}" Bitness="always32">
+                    <File Id="f_resourcesView.js_40bca23d" Vital="no" Name="resourcesView.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\directies\resourcesView.js" />
+                  </Component>
+                  <Directory Id="d_templates_1f6ce28e" Name="templates">
+                    <Component Id="c_alarmResourcesView.html_971eedd4" Guid="{14801296-46F3-5E91-B8C5-D634860426B4}" Bitness="always32">
+                      <File Id="f_alarmResourcesView.html_ad494fbe" Vital="no" Name="alarmResourcesView.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\directies\templates\alarmResourcesView.html" />
+                    </Component>
+                    <Component Id="c_lprAdditionalInfo.html_d2d6d8d3" Guid="{16984672-C49A-599D-B111-140B33B89292}" Bitness="always32">
+                      <File Id="f_lprAdditionalInfo.html_8bc3a9fe" Vital="no" Name="lprAdditionalInfo.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\directies\templates\lprAdditionalInfo.html" />
+                    </Component>
+                    <Component Id="c_procedureAction.html_054f85a6" Guid="{6BA69045-C5CC-5A6A-ABA8-582ED69A9D73}" Bitness="always32">
+                      <File Id="f_procedureAction.html_8bc250e6" Vital="no" Name="procedureAction.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\alarm\directies\templates\procedureAction.html" />
+                    </Component>
+                  </Directory>
+                </Directory>
+              </Directory>
               <Directory Id="configuration_2_Dir" ShortName="CONFIG~1" Name="configuration">
+                <Directory Id="d_partner_resources_6d41b5fc" Name="partner_resources">
+                  <Directory Id="d_lpr_sensor_d0566abc" Name="lpr_sensor">
+                    <Component Id="c_lprSensor.html_3fa5be58" Guid="{1C94679A-13CD-54D0-BD9C-48FD16E49E3E}" Bitness="always32">
+                      <File Id="f_lprSensor.html_57b1a863" Vital="no" Name="lprSensor.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\partner_resources\lpr_sensor\lprSensor.html" />
+                    </Component>
+                    <Component Id="c_lprSensorController.js_6046de59" Guid="{FFA1E7ED-F947-5A25-8C7B-47427B9CAB75}" Bitness="always32">
+                      <File Id="f_lprSensorController.js_f7a87abc" Vital="no" Name="lprSensorController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\partner_resources\lpr_sensor\lprSensorController.js" />
+                    </Component>
+                    <Directory Id="d_css_fd8524d0" Name="css">
+                      <Component Id="c_lprSensor.css_c09f8b06" Guid="{FD149B42-2F40-5C1E-A0F5-814A538C4412}" Bitness="always32">
+                        <File Id="f_lprSensor.css_c6853e01" Vital="no" Name="lprSensor.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\partner_resources\lpr_sensor\css\lprSensor.css" />
+                      </Component>
+                    </Directory>
+                  </Directory>
+                  <Directory Id="d_door_af1e0e40" Name="door">
+                    <Component Id="c_vaxDoor.css_26c903ad" Guid="{073959C8-3589-5113-BE75-EB1F4E10C71B}" Bitness="always32">
+                      <File Id="f_vaxDoor.css_103bd289" Vital="no" Name="vaxDoor.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\partner_resources\door\vaxDoor.css" />
+                    </Component>
+                    <Component Id="c_vaxDoor.html_d7c2473c" Guid="{ACC4100F-E3BA-52A4-A82A-7741170A8D2F}" Bitness="always32">
+                      <File Id="f_vaxDoor.html_11fb6517" Vital="no" Name="vaxDoor.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\partner_resources\door\vaxDoor.html" />
+                    </Component>
+                    <Component Id="c_vaxDoorController.js_4a8b0ea5" Guid="{822B64D5-CB77-5ADE-8328-F7FCDDB4E47D}" Bitness="always32">
+                      <File Id="f_vaxDoorController.js_e3a20528" Vital="no" Name="vaxDoorController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\partner_resources\door\vaxDoorController.js" />
+                    </Component>
+                  </Directory>
+                </Directory>
+                <Directory Id="d_advanced_65a37eb8" Name="advanced">
+                  <Directory Id="d_alarm_8d782f41" Name="alarm">
+                    <Component Id="c_alarm.html_da1f3923" Guid="{79E3A70D-B9A7-5E49-9363-B20077E9CD8C}" Bitness="always32">
+                      <File Id="f_alarm.html_1d3abc59" Vital="no" Name="alarm.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\advanced\alarm\alarm.html" />
+                    </Component>
+                    <Component Id="c_lprConfigPopup.html_57203dc5" Guid="{FA15CE0D-9BC1-502F-8B5A-E5078040E406}" Bitness="always32">
+                      <File Id="f_lprConfigPopup.html_0c3a3841" Vital="no" Name="lprConfigPopup.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\advanced\alarm\lprConfigPopup.html" />
+                    </Component>
+                    <Component Id="c_rulesPopup.html_4472a968" Guid="{12A57ADA-6107-5108-BDE4-56C0B2860DFA}" Bitness="always32">
+                      <File Id="f_rulesPopup.html_4c70b9fc" Vital="no" Name="rulesPopup.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\advanced\alarm\rulesPopup.html" />
+                    </Component>
+                    <Directory Id="d_styles_2a09b97a" Name="styles">
+                      <Component Id="c_alarm.css_2972b5f4" Guid="{8EEBFA7E-4128-519C-B004-F58738EB7F90}" Bitness="always32">
+                        <File Id="f_alarm.css_fc2710ff" Vital="no" Name="alarm.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\advanced\alarm\styles\alarm.css" />
+                      </Component>
+                      <Component Id="c_lprConfigModal.css_eafbb008" Guid="{1DCC19DC-B0DF-56AF-A2B7-D8ECC924751A}" Bitness="always32">
+                        <File Id="f_lprConfigModal.css_5edfc479" Vital="no" Name="lprConfigModal.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\advanced\alarm\styles\lprConfigModal.css" />
+                      </Component>
+                    </Directory>
+                    <Directory Id="d_services_ce54fe21" Name="services">
+                      <Component Id="c_alarmConfigService.js_94a26d21" Guid="{0FC0A9E4-662D-5BAD-BAA4-337D905C2FA4}" Bitness="always32">
+                        <File Id="f_alarmConfigService.js_c4130fa5" Vital="no" Name="alarmConfigService.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\advanced\alarm\services\alarmConfigService.js" />
+                      </Component>
+                    </Directory>
+                    <Directory Id="d_directives_423cf975" Name="directives">
+                      <Component Id="c_durationPicker.js_51d39fd7" Guid="{36F8ACE3-1A07-59DD-B81D-C4EE6CD5BC87}" Bitness="always32">
+                        <File Id="f_durationPicker.js_0f366ad5" Vital="no" Name="durationPicker.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\advanced\alarm\directives\durationPicker.js" />
+                      </Component>
+                      <Directory Id="d_templates_4fe74c0d" Name="templates">
+                        <Component Id="c_durationpicker.html_3324d618" Guid="{A0A0B59E-4175-5F27-ABD2-B5D89F6EF5E5}" Bitness="always32">
+                          <File Id="f_durationpicker.html_04bee2ab" Vital="no" Name="durationpicker.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\advanced\alarm\directives\templates\durationpicker.html" />
+                        </Component>
+                      </Directory>
+                    </Directory>
+                    <Directory Id="d_controllers_7b065228" Name="controllers">
+                      <Component Id="c_alarmCotnroller.js_5cc339ae" Guid="{E669747E-F8E6-5DFD-B25E-45C28DFC5814}" Bitness="always32">
+                        <File Id="f_alarmCotnroller.js_b3a67084" Vital="no" Name="alarmCotnroller.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\advanced\alarm\controllers\alarmCotnroller.js" />
+                      </Component>
+                      <Component Id="c_lprPopupController.js_a3595a8f" Guid="{42326F3A-08CA-5ADE-8C5E-662A4B1D43E0}" Bitness="always32">
+                        <File Id="f_lprPopupController.js_6608a47d" Vital="no" Name="lprPopupController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\advanced\alarm\controllers\lprPopupController.js" />
+                      </Component>
+                      <Component Id="c_rulesPopupController.js_dab6c5d3" Guid="{52A2B85B-D80F-5B0F-9F81-05A1BA008F01}" Bitness="always32">
+                        <File Id="f_rulesPopupController.js_448e4c62" Vital="no" Name="rulesPopupController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\advanced\alarm\controllers\rulesPopupController.js" />
+                      </Component>
+                    </Directory>
+                  </Directory>
+                </Directory>
                 <Directory Id="devices_Dir" Name="devices">
+                  <Directory Id="d_integration_partners_989d9e45" Name="integration_partners">
+                    <Component Id="c_integration_partner.cont_fb8d9621" Guid="{7728B5D3-D22E-5817-9B39-8646737E8FB8}" Bitness="always32">
+                      <File Id="f_integration_partner.cont_f82bbac8" Vital="no" Name="integration_partner.controller.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\devices\integration_partners\integration_partner.controller.js" />
+                    </Component>
+                    <Component Id="c_integration_partners.htm_ee5d1db4" Guid="{12CDED64-895A-539F-B31B-1393C60FA004}" Bitness="always32">
+                      <File Id="f_integration_partners.htm_9732be89" Vital="no" Name="integration_partners.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\devices\integration_partners\integration_partners.html" />
+                    </Component>
+                    <Component Id="c_integrationPartnerCustom_b9e9e6b9" Guid="{05497FB1-54D4-5EEA-8109-6C58210D82E7}" Bitness="always32">
+                      <File Id="f_integrationPartnerCustom_589b7c81" Vital="no" Name="integrationPartnerCustomCell.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\devices\integration_partners\integrationPartnerCustomCell.html" />
+                    </Component>
+                    <Component Id="c_integrationPartnersContr_b6956ee7" Guid="{1B51F2E9-AC27-5DA2-A1C9-036CAC2AD631}" Bitness="always32">
+                      <File Id="f_integrationPartnersContr_d940d9e4" Vital="no" Name="integrationPartnersController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\devices\integration_partners\integrationPartnersController.js" />
+                    </Component>
+                    <Directory Id="d_css_9e4b6e8e" Name="css">
+                      <Component Id="c_integration_partner.css_543fd83e" Guid="{50B1B6AF-4B04-5042-A984-D13B555B481B}" Bitness="always32">
+                        <File Id="f_integration_partner.css_42130273" Vital="no" Name="integration-partner.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\devices\integration_partners\css\integration-partner.css" />
+                      </Component>
+                    </Directory>
+                  </Directory>
+                  <Directory Id="d_analytics_servers_98802fe2" Name="analytics_servers">
+                    <Component Id="c_analytic_server.css_15f2ec8c" Guid="{74438A8F-EFF9-53BC-A2ED-C58959A4F4C0}" Bitness="always32">
+                      <File Id="f_analytic_server.css_917aa966" Vital="no" Name="analytic-server.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\devices\analytics_servers\analytic-server.css" />
+                    </Component>
+                    <Component Id="c_analyticServers.html_25d901c8" Guid="{FE2CBEDF-1902-58A7-82A9-5A44E6E696D7}" Bitness="always32">
+                      <File Id="f_analyticServers.html_7e8e5de5" Vital="no" Name="analyticServers.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\devices\analytics_servers\analyticServers.html" />
+                    </Component>
+                    <Component Id="c_analyticServersDetails.h_df3217d3" Guid="{7058E112-0227-5517-AC3E-636659CC0650}" Bitness="always32">
+                      <File Id="f_analyticServersDetails.h_182bf38f" Vital="no" Name="analyticServersDetails.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\devices\analytics_servers\analyticServersDetails.html" />
+                    </Component>
+                    <Component Id="c_analyticServersPrimaryCo_72f79a60" Guid="{F38A1EBB-38D9-57A5-96A4-5239C59D5F07}" Bitness="always32">
+                      <File Id="f_analyticServersPrimaryCo_67406ac7" Vital="no" Name="analyticServersPrimaryColumn.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\devices\analytics_servers\analyticServersPrimaryColumn.html" />
+                    </Component>
+                    <Component Id="c_analyticServersStatusCus_f4e77880" Guid="{1F71C69C-7F10-56AE-8E76-0627CE7CC59A}" Bitness="always32">
+                      <File Id="f_analyticServersStatusCus_1ee3e984" Vital="no" Name="analyticServersStatusCustomCell.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\devices\analytics_servers\analyticServersStatusCustomCell.html" />
+                    </Component>
+                    <Component Id="c_analyticsServerControlle_0eb90a1a" Guid="{5A9FC7DD-6DC7-5B56-A01F-29A6B0C224BA}" Bitness="always32">
+                      <File Id="f_analyticsServerControlle_cf791d04" Vital="no" Name="analyticsServerController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\devices\analytics_servers\analyticsServerController.js" />
+                    </Component>
+                  </Directory>
                   <Directory Id="nvr_redundancy_Dir" ShortName="NVR_RE~1" Name="nvr_redundancy">
                     <Directory Id="templates_6_Dir" ShortName="TEMPLA~1" Name="templates">
                       <Component Id="nvr_redundancy.template.html" Guid="{D432D7E9-441A-4C2B-BCE7-CB7FB302D620}" Bitness="always32">
@@ -3207,9 +4046,46 @@
                   </Directory>
                 </Directory>
                 <Directory Id="network_Dir" Name="network">
+                  <Directory Id="d_procedures_80fa37dd" Name="procedures">
+                    <Component Id="c_procedure.css_403aafc2" Guid="{46EFA916-AFC3-591E-920D-F04E698A70DE}" Bitness="always32">
+                      <File Id="f_procedure.css_f9876698" Vital="no" Name="procedure.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\procedures\procedure.css" />
+                    </Component>
+                    <Component Id="c_procedure.html_e9540c59" Guid="{A05AF1CD-F828-59A6-9DF5-4ED439FF39BC}" Bitness="always32">
+                      <File Id="f_procedure.html_29151814" Vital="no" Name="procedure.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\procedures\procedure.html" />
+                    </Component>
+                    <Component Id="c_procedureController.js_2f5a944d" Guid="{4404A6E6-3794-58FA-881A-182CF518826F}" Bitness="always32">
+                      <File Id="f_procedureController.js_b7eef428" Vital="no" Name="procedureController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\procedures\procedureController.js" />
+                    </Component>
+                  </Directory>
+                  <Directory Id="d_monitors_17e5ebfe" Name="monitors">
+                    <Component Id="c_monitors.css_37afd3fe" Guid="{E13FA873-DE3C-59DC-9C5A-CAFBFA1FDE50}" Bitness="always32">
+                      <File Id="f_monitors.css_6ebedcd0" Vital="no" Name="monitors.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\monitors\monitors.css" />
+                    </Component>
+                    <Component Id="c_monitors.html_979e0078" Guid="{7193EBD9-8351-5A27-A5E0-7647ACD07ED5}" Bitness="always32">
+                      <File Id="f_monitors.html_75b1e053" Vital="no" Name="monitors.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\monitors\monitors.html" />
+                    </Component>
+                    <Component Id="c_monitorsController.js_8b0f1231" Guid="{F3CBACE4-4A4D-5BF0-A129-B5B8BF47EE2C}" Bitness="always32">
+                      <File Id="f_monitorsController.js_29282971" Vital="no" Name="monitorsController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\monitors\monitorsController.js" />
+                    </Component>
+                  </Directory>
                   <Directory Id="maps_Dir" Name="maps">
                     <Directory Id="utils_Dir" Name="utils">
                       <Directory Id="mapsIcons_Dir" ShortName="MAPSIC~1" Name="mapsIcons">
+                        <Component Id="c_door_active.png_27bdf915" Guid="{4EBCD957-B6DA-591E-BCD3-D49F1D76E53C}" Bitness="always32">
+                          <File Id="f_door_active.png_603a6b0e" Vital="no" Name="door-active.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\maps\utils\mapsIcons\door-active.png" />
+                        </Component>
+                        <Component Id="c_door_alarm.png_3eac8e39" Guid="{111D2260-3C47-5532-802A-9CCD839BCC97}" Bitness="always32">
+                          <File Id="f_door_alarm.png_95dbb4c7" Vital="no" Name="door-alarm.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\maps\utils\mapsIcons\door-alarm.png" />
+                        </Component>
+                        <Component Id="c_door_idle.png_d0a99966" Guid="{2A5D67A5-6BF7-52E7-A768-DD61DC1BD0C1}" Bitness="always32">
+                          <File Id="f_door_idle.png_36a3a9f1" Vital="no" Name="door-idle.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\maps\utils\mapsIcons\door-idle.png" />
+                        </Component>
+                        <Component Id="c_lprActive.png_03f33c4b" Guid="{B2EE5E1C-E1E5-50B7-BC71-9760BCC47470}" Bitness="always32">
+                          <File Id="f_lprActive.png_67aa6ac7" Vital="no" Name="lprActive.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\maps\utils\mapsIcons\lprActive.png" />
+                        </Component>
+                        <Component Id="c_lprImage.png_f18ceec7" Guid="{955F8046-BA4B-5B1F-BF21-2CCADD89F9C5}" Bitness="always32">
+                          <File Id="f_lprImage.png_e5bc2cad" Vital="no" Name="lprImage.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\maps\utils\mapsIcons\lprImage.png" />
+                        </Component>
                         <Component Id="A_BulletCamera.png" Guid="{8FF7659E-D9F9-4CAA-91C5-837BECDB811A}" Bitness="always32">
                           <File Id="A_BulletCamera.png" Vital="no" ShortName="01A_BU~1.PNG" Name="01A_BulletCamera.png" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\maps\utils\mapsIcons\01A_BulletCamera.png" />
                           <File Id="ThermalRadar2Alarm.png" Vital="no" ShortName="THERMA~2.PNG" Name="Thermal Radar2Alarm.png" Compressed="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\maps\utils\mapsIcons\Thermal Radar2Alarm.png" />
@@ -3336,13 +4212,22 @@
                     </Component>
                   </Directory>
                   <Directory Id="rules_Dir" Name="rules">
+                    <Component Id="c_rules.css_e523deea" Guid="{4BBD1D18-DC57-5851-874F-CF657A8BA58C}" Bitness="always32">
+                      <File Id="f_rules.css_15f25685" Vital="no" Name="rules.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\rules\rules.css" />
+                    </Component>
                     <Component Id="rules.html" Guid="{0FC4941F-6A8F-4361-9807-B11E773F2C8B}" Bitness="always32">
                       <File Id="rules.html" Vital="no" ShortName="RULES~1.HTM" Name="rules.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\rules\rules.html" />
                       <File Id="rulesController.js" Vital="no" ShortName="RULESC~1.JS" Name="rulesController.js" Compressed="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\rules\rulesController.js" />
                     </Component>
                   </Directory>
                   <Directory Id="channels_Dir" Name="channels">
+                    <Component Id="c_analyticsRulesController_a90e9c1d" Guid="{95FA194C-E5CA-5483-A7B4-DCBD92DE2A1B}" Bitness="always32">
+                      <File Id="f_analyticsRulesController_7c5ed064" Vital="no" Name="analyticsRulesController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\channels\analyticsRulesController.js" />
+                    </Component>
                     <Directory Id="partials_1_Dir" Name="partials">
+                      <Component Id="c_analytics_rules.html_3bab6156" Guid="{B854E0C5-E840-5719-A1C9-7E19854E1A23}" Bitness="always32">
+                        <File Id="f_analytics_rules.html_37e4937e" Vital="no" Name="analytics_rules.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\channels\partials\analytics_rules.html" />
+                      </Component>
                       <Directory Id="PTZ_Dir" Name="PTZ">
                         <Component Id="ptzPresetController.js" Guid="{E5CFDF03-E502-47DD-83E6-407DFC77FD8A}" Bitness="always32">
                           <File Id="ptzPresetController.js" Vital="no" ShortName="PTZPRE~1.JS" Name="ptzPresetController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\configuration\network\channels\partials\PTZ\ptzPresetController.js" />
@@ -3598,6 +4483,9 @@
                   </Component>
                 </Directory>
                 <Directory Id="controllers_3_Dir" ShortName="CONTRO~1" Name="controllers">
+                  <Component Id="c_dashboardAnalyticsServer_63b0c83b" Guid="{BD76E69B-9261-5C54-B2E8-A7B1893EB19D}" Bitness="always32">
+                    <File Id="f_dashboardAnalyticsServer_794c682a" Vital="no" Name="dashboardAnalyticsServersController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\dashboard_new\controllers\dashboardAnalyticsServersController.js" />
+                  </Component>
                   <Component Id="cyberSeqActionController.js" Guid="{C3D3841F-A92F-4CDF-A3EA-0E4BC25D8177}" Bitness="always32">
                     <File Id="cyberSeqActionController.js" Vital="no" ShortName="CYBERS~1.JS" Name="cyberSeqActionController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\dashboard_new\controllers\cyberSeqActionController.js" />
                     <File Id="dashboardCamerasController.js" Vital="no" ShortName="DASHBO~2.JS" Name="dashboardCamerasController.js" Compressed="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\dashboard_new\controllers\dashboardCamerasController.js" />
@@ -3609,6 +4497,9 @@
                   </Component>
                 </Directory>
                 <Directory Id="views_5_Dir" Name="views">
+                  <Component Id="c_analyticsServers.view.ht_f28ff779" Guid="{F491F90F-B267-51D6-B598-7103C8BFF278}" Bitness="always32">
+                    <File Id="f_analyticsServers.view.ht_f182fe46" Vital="no" Name="analyticsServers.view.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\dashboard_new\views\analyticsServers.view.html" />
+                  </Component>
                   <Component Id="appserver.view.html" Guid="{59E95395-5366-40A7-8A9C-6805B4DE00D6}" Bitness="always32">
                     <File Id="appserver.view.html" Vital="no" ShortName="APPSER~1.HTM" Name="appserver.view.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\dashboard_new\views\appserver.view.html" />
                     <File Id="cybsecurities.view.html" Vital="no" ShortName="CYBSEC~1.HTM" Name="cybsecurities.view.html" Compressed="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\dashboard_new\views\cybsecurities.view.html" />
@@ -3619,7 +4510,13 @@
                   </Component>
                 </Directory>
                 <Directory Id="directives_7_Dir" ShortName="DIRECT~1" Name="directives">
+                  <Component Id="c_openAlarmCountPanel.js_70cfd79f" Guid="{35339432-4F69-55F4-AB82-F2E922EE0767}" Bitness="always32">
+                    <File Id="f_openAlarmCountPanel.js_fc624aa6" Vital="no" Name="openAlarmCountPanel.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\dashboard_new\directives\openAlarmCountPanel.js" />
+                  </Component>
                   <Directory Id="templates_24_Dir" ShortName="TEMPLA~1" Name="templates">
+                    <Component Id="c_openAlarmCountPanel.html_dda2dcf0" Guid="{538317CB-6E4E-5C1E-A129-EFE3BA46A033}" Bitness="always32">
+                      <File Id="f_openAlarmCountPanel.html_b7c42179" Vital="no" Name="openAlarmCountPanel.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\dashboard_new\directives\templates\openAlarmCountPanel.html" />
+                    </Component>
                     <Component Id="chart.html" Guid="{A9445E17-34DC-4B75-9143-F56C725580C3}" Bitness="always32">
                       <File Id="chart.html" Vital="no" ShortName="CHART~1.HTM" Name="chart.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\dashboard_new\directives\templates\chart.html" />
                       <File Id="statistics.html" Vital="no" ShortName="STATIS~1.HTM" Name="statistics.html" Compressed="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\dashboard_new\directives\templates\statistics.html" />
@@ -3661,6 +4558,25 @@
                 </Component>
               </Directory>
               <Directory Id="monitoring_1_Dir" ShortName="MONITO~1" Name="monitoring">
+                <Directory Id="d_partnerDirectives_71c0c9a2" Name="partnerDirectives">
+                  <Component Id="c_lpr.js_f10efd06" Guid="{5C2B550F-239C-58E7-8E57-67DE6AD4AF0A}" Bitness="always32">
+                    <File Id="f_lpr.js_7e62c94b" Vital="no" Name="lpr.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\monitoring\partnerDirectives\lpr.js" />
+                  </Component>
+                  <Component Id="c_vax.js_b4a78295" Guid="{6EFCFC9B-14D1-5F08-83F0-6FBA6EC272B2}" Bitness="always32">
+                    <File Id="f_vax.js_df17daff" Vital="no" Name="vax.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\monitoring\partnerDirectives\vax.js" />
+                  </Component>
+                  <Directory Id="d_templates_e3d68010" Name="templates">
+                    <Component Id="c_lpr.html_577f068b" Guid="{41274B56-3DD5-5CFB-8958-7A4589CA0AE6}" Bitness="always32">
+                      <File Id="f_lpr.html_229c2fcb" Vital="no" Name="lpr.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\monitoring\partnerDirectives\templates\lpr.html" />
+                    </Component>
+                    <Component Id="c_monitoring_lpr_vax.css_e58b883a" Guid="{C3A34538-3B38-5DE5-9914-433B91282B23}" Bitness="always32">
+                      <File Id="f_monitoring_lpr_vax.css_5d37b5c7" Vital="no" Name="monitoring-lpr-vax.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\monitoring\partnerDirectives\templates\monitoring-lpr-vax.css" />
+                    </Component>
+                    <Component Id="c_vax.html_13344868" Guid="{9F32D104-8F41-52BC-9401-7F0041D31DBA}" Bitness="always32">
+                      <File Id="f_vax.html_65de5bd8" Vital="no" Name="vax.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\monitoring\partnerDirectives\templates\vax.html" />
+                    </Component>
+                  </Directory>
+                </Directory>
                 <Directory Id="resourcecontextmenu_Dir" ShortName="RESOUR~1" Name="resource-contextmenu">
                   <Component Id="resource.contextmenu.css" Guid="{1797DC10-2E95-4070-8B08-72EA0DAFBC1D}" Bitness="always32">
                     <File Id="resource.contextmenu.css" Vital="no" ShortName="RESOUR~1.CSS" Name="resource.contextmenu.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\monitoring\resource-contextmenu\resource.contextmenu.css" />
@@ -3707,6 +4623,12 @@
               </Directory>
               <Directory Id="search_1_Dir" Name="search">
                 <Directory Id="event_Dir" Name="event">
+                  <Component Id="c_advancedFilters.html_64bb3b56" Guid="{6724EF3F-3EBE-583F-830D-4DB74826D027}" Bitness="always32">
+                    <File Id="f_advancedFilters.html_7cf86bd8" Vital="no" Name="advancedFilters.html" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\search\event\advancedFilters.html" />
+                  </Component>
+                  <Component Id="c_advanceFiltersController_b8e880b1" Guid="{9D8F2624-B930-5F2E-A5E6-2F933EC411F1}" Bitness="always32">
+                    <File Id="f_advanceFiltersController_98b4e26d" Vital="no" Name="advanceFiltersController.js" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\search\event\advanceFiltersController.js" />
+                  </Component>
                   <Directory Id="querybuilderCss_Dir" ShortName="QUERYB~1" Name="querybuilderCss">
                     <Component Id="query.multiselect.css" Guid="{D504467C-EA75-4AA6-A14B-497EDD227A4A}" Bitness="always32">
                       <File Id="query.multiselect.css" Vital="no" ShortName="QUERYM~1.CSS" Name="query.multiselect.css" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\Binaries\Release\WebClient\app\_main\components\search\event\querybuilderCss\query.multiselect.css" />
