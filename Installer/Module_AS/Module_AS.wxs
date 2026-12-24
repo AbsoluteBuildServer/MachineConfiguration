@@ -23,6 +23,10 @@
             <File Id="ABS.AppServer.Types.dll" Vital="no" ShortName="ABSAPP~5.DLL" Name="ABS.AppServer.Types.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\SysTrayApp\ABS.AppServer.Types.dll" />
             <File Id="ABS.AppServer.Types.pdb" Vital="no" ShortName="ABSAPP~6.PDB" Name="ABS.AppServer.Types.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\SysTrayApp\ABS.AppServer.Types.pdb" />
           </Component>
+          <Component Id="ABS.Dashboard.Sampling.dll_S" Guid="{42A1AD89-8140-4234-A99E-C74098290F69}" Bitness="always32">
+            <File Id="ABS.Dashboard.Sampling.dll_S" Vital="no" Name="ABS.Dashboard.Sampling.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\SysTrayApp\ABS.Dashboard.Sampling.dll" />
+            <File Id="ABS.Dashboard.Sampling.pdb_S" Vital="no" Name="ABS.Dashboard.Sampling.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\SysTrayApp\ABS.Dashboard.Sampling.pdb" />
+          </Component>
           <Component Id="ABS.WebApi.Attributes.dll_4" Guid="{8C807F71-5173-42F6-AB8C-A9D54916B11F}" Bitness="always32">
             <File Id="ABS.WebApi.Attributes.dll_4" Vital="no" ShortName="ABSWEB~3.DLL" Name="ABS.WebApi.Attributes.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\SysTrayApp\ABS.WebApi.Attributes.dll" />
             <File Id="ABS.WebApi.Attributes.pdb_4" Vital="no" ShortName="ABSWEB~3.PDB" Name="ABS.WebApi.Attributes.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\SysTrayApp\ABS.WebApi.Attributes.pdb" />
@@ -769,6 +773,23 @@
             <File Id="ABS.ExternalEvent.dll_1" Vital="no" ShortName="ABSEXT~2.DLL" Name="ABS.ExternalEvent.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\Tester\ABS.ExternalEvent.dll" />
             <File Id="ABS.ExternalEvent.pdb_1" Vital="no" ShortName="ABSEXT~2.PDB" Name="ABS.ExternalEvent.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\Tester\ABS.ExternalEvent.pdb" />
           </Component>
+          <Component Id="ABS.Partner.Integration.dll_T" Guid="{65EEAEAA-333F-499C-8C00-82736B0E506A}" Bitness="always32">
+            <File Id="ABS.Partner.Integration.dll_T" Vital="no" Name="ABS.Partner.Integration.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\Tester\ABS.Partner.Integration.dll" />
+            <File Id="ABS.Partner.Integration.pdb_T" Vital="no" Name="ABS.Partner.Integration.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\Tester\ABS.Partner.Integration.pdb" />
+          </Component>
+          <Component Id="ABS.PartnerIntegration.Common.dll_T" Guid="{05B9A6F2-3664-4CDF-B834-8E14C36D665C}" Bitness="always32">
+            <File Id="ABS.PartnerIntegration.Common.dll_T" Vital="no" Name="ABS.PartnerIntegration.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\Tester\ABS.PartnerIntegration.Common.dll" />
+            <File Id="ABS.PartnerIntegration.Common.pdb_T" Vital="no" Name="ABS.PartnerIntegration.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\Tester\ABS.PartnerIntegration.Common.pdb" />
+          </Component>
+          <Component Id="Microsoft.AspNet.SignalR.Client.dll_T" Guid="{B389FCFD-656E-494E-A9FA-71CC30CF1A02}" Bitness="always32">
+            <File Id="Microsoft.AspNet.SignalR.Client.dll_T" Vital="no" Name="Microsoft.AspNet.SignalR.Client.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\Tester\Microsoft.AspNet.SignalR.Client.dll" />
+          </Component>
+          <Component Id="Partner.Models.dll_T" Guid="{F9372E91-3158-4E43-BD83-6A3D0AD1994D}" Bitness="always32">
+            <File Id="Partner.Models.dll_T" Vital="no" Name="Partner.Models.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\Tester\Partner.Models.dll" />
+          </Component>
+          <Component Id="XMLVPARDLL.dll_T" Guid="{3D3673FA-B89C-4C49-8A3D-D138C4607040}" Bitness="always32">
+            <File Id="XMLVPARDLL.dll_T" Vital="no" Name="XMLVPARDLL.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\Tester\XMLVPARDLL.dll" />
+          </Component>
           <Component Id="ABS.Gateway.NVR.dll_1" Guid="{A80476D6-A039-4F2B-8273-7CE0028A2C2A}" Bitness="always32">
             <File Id="ABS.Gateway.NVR.dll_1" Vital="no" ShortName="ABSGAT~1.DLL" Name="ABS.Gateway.NVR.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\Tester\ABS.Gateway.NVR.dll" />
             <File Id="ABS.Gateway.NVR.pdb_1" Vital="no" ShortName="ABSGAT~1.PDB" Name="ABS.Gateway.NVR.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\Tester\ABS.Gateway.NVR.pdb" />
@@ -1392,6 +1413,23 @@
         <Component Id="ABS.ExternalEvent.dll" Guid="{C1BE32BF-F9FC-4000-A18B-12603ADBA3C0}" Bitness="always32">
           <File Id="ABS.ExternalEvent.dll" Vital="no" ShortName="ABSEXT~2.DLL" Name="ABS.ExternalEvent.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\ABS.ExternalEvent.dll" />
           <File Id="ABS.ExternalEvent.pdb" Vital="no" ShortName="ABSEXT~2.PDB" Name="ABS.ExternalEvent.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\ABS.ExternalEvent.pdb" />
+        </Component>
+        <Component Id="ABS.Partner.Integration.dll" Guid="{483A1D00-C632-40F6-8285-F130C2705D03}" Bitness="always32">
+          <File Id="ABS.Partner.Integration.dll" Vital="no" Name="ABS.Partner.Integration.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\ABS.Partner.Integration.dll" />
+          <File Id="ABS.Partner.Integration.pdb" Vital="no" Name="ABS.Partner.Integration.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\ABS.Partner.Integration.pdb" />
+        </Component>
+        <Component Id="ABS.PartnerIntegration.Common.dll" Guid="{D73D7AC7-7899-41DA-8B7D-019C1DC84CB0}" Bitness="always32">
+          <File Id="ABS.PartnerIntegration.Common.dll" Vital="no" Name="ABS.PartnerIntegration.Common.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\ABS.PartnerIntegration.Common.dll" />
+          <File Id="ABS.PartnerIntegration.Common.pdb" Vital="no" Name="ABS.PartnerIntegration.Common.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\ABS.PartnerIntegration.Common.pdb" />
+        </Component>
+        <Component Id="Microsoft.AspNet.SignalR.Client.dll" Guid="{BEB2A1CB-B034-41B7-9B47-2D54CD931A2E}" Bitness="always32">
+          <File Id="Microsoft.AspNet.SignalR.Client.dll" Vital="no" Name="Microsoft.AspNet.SignalR.Client.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\Microsoft.AspNet.SignalR.Client.dll" />
+        </Component>
+        <Component Id="Partner.Models.dll" Guid="{EC24AFAD-DDB8-4720-817D-3C6BC2B1C766}" Bitness="always32">
+          <File Id="Partner.Models.dll" Vital="no" Name="Partner.Models.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\Partner.Models.dll" />
+        </Component>
+        <Component Id="XMLVPARDLL.dll" Guid="{E7FF468A-566A-42E8-82EF-3415F1675A38}" Bitness="always32">
+          <File Id="XMLVPARDLL.dll" Vital="no" Name="XMLVPARDLL.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\XMLVPARDLL.dll" />
         </Component>
         <Component Id="NodaTime.dll" Guid="{E011C9B6-9236-4B13-A798-D9D5955EFF1C}" Bitness="always32">
           <File Id="NodaTime.dll" Vital="no" Name="NodaTime.dll" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\NodaTime.dll" />
