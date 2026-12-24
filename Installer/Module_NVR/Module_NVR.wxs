@@ -239,7 +239,6 @@
           </Component>
           <Component Id="ABS.NVR.Systray.exe" Guid="{98EE21B6-1EBA-4425-A18A-C599F59B19FF}" Bitness="always32">
             <Shortcut Id="NVRUtils" Directory="ABSln_Dir" Hotkey="0" IconIndex="0" WorkingDirectory="SysTrayApp_Dir" ShortName="NVRUTI~1" Name="NVR Utils" Show="normal" Target="[#ABS.NVR.Systray.exe]" />
-            <Shortcut Id="NVRUtils_Startup" Directory="StartupFolder" Hotkey="0" IconIndex="0" WorkingDirectory="SysTrayApp_Dir" ShortName="NVRUTI~1" Name="NVR Utils" Show="normal" Target="[#ABS.NVR.Systray.exe]" />
             <File Id="ABS.NVR.Systray.exe" Vital="no" ShortName="ABSNVS~1.EXE" Name="ABS.NVR.Systray.exe" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.NVR.Systray.exe" />
             <File Id="ABS.NVR.Systray.pdb" Vital="no" ShortName="ABSNVR~2.PDB" Name="ABS.NVR.Systray.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\NVR\Bin\Release\SysTrayApp\ABS.NVR.Systray.pdb" />
           </Component>
@@ -1047,7 +1046,6 @@
         </Component>
       </Directory>
     </StandardDirectory>
-    <StandardDirectory Id="StartupFolder" />
     <Binary Id="CustomActions.Comm" SourceFile="$(var.CustomActionsDll)" />
     <CustomAction Id="ABS_SetServiceFailure_NVR" Execute="commit" Return="ignore" BinaryRef="CustomActions.Comm" DllEntry="SetServiceFailure" />
     <CustomAction Id="ABS_SetServiceDisabled_WMP" Return="ignore" BinaryRef="CustomActions.Comm" DllEntry="SetServiceDisabled" />
@@ -1057,13 +1055,17 @@
     <CustomAction Id="ABS_KillProcess_NVR_SysTray" BinaryRef="CustomActions.Comm" DllEntry="KillProcess" />
     <CustomAction Id="ABS_StopService_WMP" Return="ignore" BinaryRef="CustomActions.Comm" DllEntry="StopService" />
     <CustomAction Id="ABS_StopService_NVR" BinaryRef="CustomActions.Comm" DllEntry="StopService" />
-    <CustomAction Id="ABS_TaskSchedular_Delete_NVR" BinaryRef="CustomActions.Comm" DllEntry="TaskSchedular_Delete" />
+    <CustomAction Id="ABS_TaskDelete_NVR" Execute="deferred" Impersonate="no" Return="ignore" BinaryRef="CustomActions.Comm" DllEntry="TaskSchedular_Delete" />
+    <!-- Tray icon: a logon task (any user, highest privileges) plus a start right after install. -->
+    <CustomAction Id="ABS_TaskCreate_NVR" Execute="deferred" Impersonate="no" Return="ignore" BinaryRef="CustomActions.Comm" DllEntry="TaskSchedular_Create" />
+    <CustomAction Id="CAD_CreateTask_NVR" Property="ABS_TaskCreate_NVR" Value="taskSchedularName=VisionPro NVR's Systray;filePath=[#ABS.NVR.Systray.exe]" />
+    <CustomAction Id="ABS_StartSysTray_NVR" FileRef="ABS.NVR.Systray.exe" ExeCommand="" Execute="immediate" Return="asyncNoWait" />
     <CustomAction Id="CAD_DelDir_ABSln" Property="CustomActionData" Value="path=[APPDIR];onlyIfEmpty=true" />
     <CustomAction Id="CAD_SvcFail_NVR" Property="ABS_SetServiceFailure_NVR" Value="serviceName=ABS NVR" />
     <CustomAction Id="CAD_Kill_NVR_SysTray" Property="CustomActionData" Value="processName=ABS.NVR.Systray" />
     <CustomAction Id="CAD_StopSvc_WMP" Property="CustomActionData" Value="serviceName=WMPNetworkSvc" />
     <CustomAction Id="CAD_StopSvc_NVR" Property="CustomActionData" Value="serviceName=ABS NVR;processNameWaitForExit=ABS.NVR.Host" />
-    <CustomAction Id="CAD_DelTask_NVR" Property="CustomActionData" Value="taskSchedularName=VisionPro NVR's Systray" />
+    <CustomAction Id="CAD_DelTask_NVR" Property="ABS_TaskDelete_NVR" Value="taskSchedularName=VisionPro NVR's Systray" />
     <CustomAction Id="CAD_DelDir_NVR" Property="CustomActionData" Value="path=[APPDIR]NVR;recursive=true" />
     <CustomAction Id="CAD_DisableSvc_WMP" Property="CustomActionData" Value="serviceName=WMPNetworkSvc" />
     <CustomAction Id="CAD_PowerPlan" Property="CustomActionData" Value="path=[APPDIR];onlyIfEmpty=true" />
@@ -1080,16 +1082,19 @@
       <Custom Action="ABS_KillProcess_NVR_SysTray" After="CAD_Kill_NVR_SysTray" />
       <Custom Action="ABS_StopService_WMP" After="CAD_StopSvc_WMP" />
       <Custom Action="ABS_StopService_NVR" After="CAD_StopSvc_NVR" />
-      <Custom Action="ABS_TaskSchedular_Delete_NVR" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="CAD_DelTask_NVR" />
+      <Custom Action="ABS_TaskDelete_NVR" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="CAD_DelTask_NVR" />
       <Custom Action="CAD_DelDir_ABSln" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="ABS_ChangePowerPlan" />
       <Custom Action="CAD_SvcFail_NVR" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="PublishProduct" />
       <Custom Action="CAD_Kill_NVR_SysTray" After="MigrateFeatureStates" />
       <Custom Action="CAD_StopSvc_WMP" After="ABS_KillProcess_NVR_SysTray" />
       <Custom Action="CAD_StopSvc_NVR" After="ABS_SetServiceDisabled_WMP" />
-      <Custom Action="CAD_DelTask_NVR" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="InstallFinalize" />
-      <Custom Action="CAD_DelDir_NVR" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="ABS_TaskSchedular_Delete_NVR" />
+      <Custom Action="CAD_DelTask_NVR" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="InstallInitialize" />
+      <Custom Action="CAD_DelDir_NVR" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="InstallFinalize" />
       <Custom Action="CAD_DisableSvc_WMP" After="ABS_StopService_WMP" />
       <Custom Action="CAD_PowerPlan" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="ABS_DeleteDirectory_NVR" />
+      <Custom Action="CAD_CreateTask_NVR" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="InstallInitialize" />
+      <Custom Action="ABS_TaskCreate_NVR" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="CAD_CreateTask_NVR" />
+      <Custom Action="ABS_StartSysTray_NVR" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="InstallFinalize" />
     </InstallExecuteSequence>
   </Module>
 </Wix>

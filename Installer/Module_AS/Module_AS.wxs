@@ -16,7 +16,6 @@
           </Directory>
           <Component Id="ABS.AppServer.Systray.exe" Guid="{3DD7BE3D-241B-406C-A21C-97F903190953}" Bitness="always32">
             <Shortcut Id="ApplicationServerUtils" Directory="ABSln_Dir" Hotkey="0" IconIndex="0" WorkingDirectory="SysTrayApp_Dir" ShortName="APPLIC~1" Name="Application Server Utils" Show="normal" Target="[#ABS.AppServer.Systray.exe]" />
-            <Shortcut Id="ApplicationServerUtils_Startup" Directory="StartupFolder" Hotkey="0" IconIndex="0" WorkingDirectory="SysTrayApp_Dir" ShortName="APPLIC~1" Name="Application Server Utils" Show="normal" Target="[#ABS.AppServer.Systray.exe]" />
             <File Id="ABS.AppServer.Systray.exe" Vital="no" ShortName="ABSAPP~1.EXE" Name="ABS.AppServer.Systray.exe" Compressed="yes" KeyPath="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\SysTrayApp\ABS.AppServer.Systray.exe" />
             <File Id="ABS.AppServer.Systray.pdb" Vital="no" ShortName="ABSAPP~5.PDB" Name="ABS.AppServer.Systray.pdb" Compressed="yes" Source="$(var.AipDir)\..\VisionProAppServer\AppServer\bin\Release\SysTrayApp\ABS.AppServer.Systray.pdb" />
           </Component>
@@ -1617,10 +1616,13 @@
         </Component>
       </Directory>
     </StandardDirectory>
-    <StandardDirectory Id="StartupFolder" />
     <Binary Id="CustomActions.Comm" SourceFile="$(var.CustomActionsDll)" />
     <CustomAction Id="ABS_DeleteDirectory_AS" BinaryRef="CustomActions.Comm" DllEntry="DeleteDirectory" />
-    <CustomAction Id="ABS_TaskSchedular_Delete_AS" BinaryRef="CustomActions.Comm" DllEntry="TaskSchedular_Delete" />
+    <CustomAction Id="ABS_TaskDelete_AS" Execute="deferred" Impersonate="no" Return="ignore" BinaryRef="CustomActions.Comm" DllEntry="TaskSchedular_Delete" />
+    <!-- Tray icon: a logon task (any user, highest privileges) plus a start right after install. -->
+    <CustomAction Id="ABS_TaskCreate_AS" Execute="deferred" Impersonate="no" Return="ignore" BinaryRef="CustomActions.Comm" DllEntry="TaskSchedular_Create" />
+    <CustomAction Id="CAD_CreateTask_AS" Property="ABS_TaskCreate_AS" Value="taskSchedularName=VisionPro Application Server's Systray;filePath=[#ABS.AppServer.Systray.exe]" />
+    <CustomAction Id="ABS_StartSysTray_AS" FileRef="ABS.AppServer.Systray.exe" ExeCommand="" Execute="immediate" Return="asyncNoWait" />
     <CustomAction Id="ABS_DeleteDirectory_ABSln" BinaryRef="CustomActions.Comm" DllEntry="DeleteDirectory" />
     <CustomAction Id="CAD_SvcFail_AS" Property="ABS_SetServiceFailure_AS" Value="serviceName=ABS AppServer" />
     <CustomAction Id="ABS_SetServiceFailure_AS" Execute="commit" Return="ignore" BinaryRef="CustomActions.Comm" DllEntry="SetServiceFailure" />
@@ -1637,7 +1639,7 @@
     <CustomAction Id="CAD_DelDir_ABSln" Property="CustomActionData" Value="path=[APPDIR];onlyIfEmpty=true" />
     <CustomAction Id="CAD_RegLic" Property="ABS_RegisterLicence" Value="path=[APPDIR]" />
     <CustomAction Id="CAD_DelDir_Backup" Property="CustomActionData" Value="path=C:\ABS.AppServer\SystemBackup;recursive=true" />
-    <CustomAction Id="CAD_DelTask_AS" Property="CustomActionData" Value="taskSchedularName=VisionPro Application Server's Systray" />
+    <CustomAction Id="CAD_DelTask_AS" Property="ABS_TaskDelete_AS" Value="taskSchedularName=VisionPro Application Server's Systray" />
     <CustomAction Id="CAD_Kill_AS_SysTray" Property="CustomActionData" Value="processName=ABS.AppServer.Systray" />
     <SummaryInformation Description="Module_AS" Manufacturer="ABSln" Keywords="MergeModule, MSI, database" />
     <Property Id="AS_INSTALLED">
@@ -1645,7 +1647,7 @@
     </Property>
     <InstallExecuteSequence>
       <Custom Action="ABS_DeleteDirectory_AS" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="CAD_DelDir_AS" />
-      <Custom Action="ABS_TaskSchedular_Delete_AS" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="CAD_DelTask_AS" />
+      <Custom Action="ABS_TaskDelete_AS" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="CAD_DelTask_AS" />
       <Custom Action="ABS_DeleteDirectory_ABSln" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="CAD_DelDir_ABSln" />
       <Custom Action="CAD_SvcFail_AS" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="ABS_RegisterLicence" />
       <Custom Action="ABS_SetServiceFailure_AS" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="CAD_SvcFail_AS" />
@@ -1655,15 +1657,18 @@
       <Custom Action="ABS_RegisterLicence" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="CAD_RegLic" />
       <Custom Action="ABS_StopService_AS" After="CAD_StopSvc_AS" />
       <Custom Action="ABS_SetServiceFailure_RAS" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="CAD_SvcFail_RAS" />
-      <Custom Action="CAD_DelDir_AS" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="ABS_TaskSchedular_Delete_AS" />
+      <Custom Action="CAD_DelDir_AS" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="InstallFinalize" />
       <Custom Action="CAD_SvcFail_RAS" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="ABS_SetServiceFailure_AS" />
       <Custom Action="CAD_StopSvc_RAS" After="ABS_StopService_AS" />
       <Custom Action="CAD_StopSvc_AS" After="ABS_KillProcess_AS_SysTray" />
       <Custom Action="CAD_DelDir_ABSln" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="ABS_DeleteDirectory_Backup" />
       <Custom Action="CAD_RegLic" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="PublishProduct" />
       <Custom Action="CAD_DelDir_Backup" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="ABS_DeleteDirectory_AS" />
-      <Custom Action="CAD_DelTask_AS" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="InstallFinalize" />
+      <Custom Action="CAD_DelTask_AS" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="InstallInitialize" />
       <Custom Action="CAD_Kill_AS_SysTray" After="MigrateFeatureStates" />
+      <Custom Action="CAD_CreateTask_AS" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="InstallInitialize" />
+      <Custom Action="ABS_TaskCreate_AS" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="CAD_CreateTask_AS" />
+      <Custom Action="ABS_StartSysTray_AS" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="InstallFinalize" />
     </InstallExecuteSequence>
   </Module>
 </Wix>
