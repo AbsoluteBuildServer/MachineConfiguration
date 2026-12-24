@@ -1088,11 +1088,12 @@
       <Custom Action="CAD_Kill_NVR_SysTray" After="MigrateFeatureStates" />
       <Custom Action="CAD_StopSvc_WMP" After="ABS_KillProcess_NVR_SysTray" />
       <Custom Action="CAD_StopSvc_NVR" After="ABS_SetServiceDisabled_WMP" />
-      <Custom Action="CAD_DelTask_NVR" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="InstallInitialize" />
+      <Custom Action="CAD_DelTask_NVR" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="InstallFiles" />
       <Custom Action="CAD_DelDir_NVR" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="InstallFinalize" />
       <Custom Action="CAD_DisableSvc_WMP" After="ABS_StopService_WMP" />
       <Custom Action="CAD_PowerPlan" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="ABS_DeleteDirectory_NVR" />
-      <Custom Action="CAD_CreateTask_NVR" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="InstallInitialize" />
+      <!-- Tray logon task: after InstallFiles, so that the product can run RemoveExistingProducts right after InstallInitialize (ICE63). -->
+      <Custom Action="CAD_CreateTask_NVR" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="InstallFiles" />
       <Custom Action="ABS_TaskCreate_NVR" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="CAD_CreateTask_NVR" />
       <Custom Action="ABS_StartSysTray_NVR" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="InstallFinalize" />
     </InstallExecuteSequence>

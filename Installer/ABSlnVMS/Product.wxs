@@ -20,10 +20,12 @@
     <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
 
     <!-- ================= Upgrades ================= -->
-    <!-- Property names OLDPRODUCTS is read by the ABS_* custom action conditions below. -->
+    <!-- Property names OLDPRODUCTS is read by the ABS_* custom action conditions below.
+         IncludeMaximum: a rebuild with the same version (test builds, a pipeline build after a branch test) replaces
+         the installed one instead of installing next to it. -->
     <Upgrade Id="{D3C99DA9-E0EF-445D-B4B1-8B7BABDFD690}">
       <UpgradeVersion Property="OLDPRODUCTS" Minimum="0.0.1" IncludeMinimum="yes"
-                      Maximum="!(bind.FileVersion.VisionProVMSLauncher.exe)" IncludeMaximum="no" MigrateFeatures="yes" />
+                      Maximum="!(bind.FileVersion.VisionProVMSLauncher.exe)" IncludeMaximum="yes" MigrateFeatures="yes" />
       <UpgradeVersion Property="NEWERPRODUCTFOUND" Minimum="!(bind.FileVersion.VisionProVMSLauncher.exe)" IncludeMinimum="no" OnlyDetect="yes" />
     </Upgrade>
 
@@ -32,12 +34,19 @@
     <Launch Condition="Installed OR ((VersionNT64 &lt;&gt; 600) AND (VersionNT64 &lt;&gt; 601))"
             Message="[ProductName] cannot be installed on Windows Vista, Windows Server 2008, Windows 7 or Windows Server 2008 R2." />
     <Launch Condition="NOT NEWERPRODUCTFOUND" Message="A newer version of [ProductName] is already installed." />
+    <!-- The ABS_* custom actions (DTF) that run in the install session need an elevated user token: started without
+         elevation, they fail with "SFXCA: Failed to create temp directory. Error code 5". The setup EXE runs elevated. -->
+    <Launch Condition="MsiRunningElevated"
+            Message="Please install [ProductName] as administrator: right-click VisionPro_VMS_[ProductVersion].exe and choose Run as administrator, or run this MSI from a command prompt opened with Run as administrator." />
 
     <!-- ================= Properties ================= -->
     <Property Id="ARPCOMMENTS" Value="VisionPro Installer." />
     <Property Id="ARPNOREPAIR" Value="1" />
     <Property Id="ARPPRODUCTICON" Value="ProductIcon.ico" />
     <Property Id="REBOOT" Value="ReallySuppress" />
+    <!-- Every install, upgrade and uninstall writes a verbose log, %TEMP%\MSI*.LOG of the user who runs it,
+         also when the MSI is double-clicked (the .aip had the same). -->
+    <Property Id="MsiLogging" Value="voicewarmupx" />
     <Property Id="EXPORT_DATABASE" Value="no" Secure="yes" />
     <Property Id="EXPORT_DIRECTORY" Value="empty" Secure="yes" />
     <Property Id="INSTALL_SILENT" Value="no" Secure="yes" />
@@ -53,7 +62,9 @@
     <Icon Id="ProductIcon.ico" SourceFile="$(var.AipDir)\VisionPro.VMS.ServerSetup\VisionLogo.ico" />
 
     <!-- ================= Directories ================= -->
-    <StandardDirectory Id="ProgramFilesFolder">
+    <!-- 64-bit package, like the .aip build: a 32-bit package always redirects C:\Program Files to Program Files (x86),
+         which belongs to the 32-bit Player. -->
+    <StandardDirectory Id="ProgramFiles64Folder">
       <Directory Id="APPDIR" Name="ABSolutions">
         <Directory Id="Launcher_Dir" Name="Launcher" />
         <Directory Id="WebClient_Dir" Name="WebClient" ShortName="WEBCLI~1" />
@@ -70,7 +81,7 @@
 
     <!-- Desktop shortcut ABSLogo.lnk that opens the web client: "C:\Program Files\Internet Explorer\iexplore.exe" "http://localhost".
          Per-machine package, so DesktopFolder is the all-users (Public) desktop. Removed on uninstall.
-         ProgramFiles64Folder is C:\Program Files even in this 32-bit package (the package requires 64-bit Windows). -->
+         ProgramFiles64Folder is C:\Program Files. -->
     <StandardDirectory Id="DesktopFolder">
       <Component Id="DesktopShortcut" Guid="{E5E8244C-19D7-4B3B-83B8-6D6DA4851011}" Bitness="always64">
         <Shortcut Id="VisionProDesktopShortcut" Name="ABSLogo" Description="Open the VisionPro VMS web client"
@@ -86,8 +97,6 @@
       </Directory>
     </StandardDirectory>
 
-    <!-- Same as the .aip: install to "Program Files\ABSolutions" (64-bit folder) unless APPDIR is given. -->
-    <SetDirectory Id="APPDIR" Value="[ProgramFiles64Folder]ABSolutions" Condition="APPDIR=&quot;&quot;" />
     <SetProperty Id="ARPINSTALLLOCATION" Value="[APPDIR]" After="CostFinalize" Condition="(NOT Installed) OR REINSTALL" />
 
     <!-- ================= Components ================= -->
@@ -137,11 +146,15 @@
       </Component>
     </DirectoryRef>
 
-    <!-- IIS: app pool, the "VisionPro WebClient" site on port 80 and the HTMLDocs virtual directory. -->
+    <!-- IIS: app pool, the "VisionPro WebClient" site on port 80 and the HTMLDocs virtual directory.
+         The pool runs as LocalSystem, as in the .aip build (its web logs are owned by SYSTEM): the portal rewrites
+         app\modules\versionMap.module.js, clientConfig.module.js, permJson.js and the language modules at every
+         start and writes its logs under WebClient\logs, and ApplicationPoolIdentity has no write access to
+         Program Files (2026-12-24: "Access to the path ...\versionMap.module.js is denied"). -->
     <DirectoryRef Id="WebClient_Dir">
       <Component Id="WebClient" Guid="{3873035A-1F8E-4D64-9E24-B18B7A2CD815}" Bitness="always32" KeyPath="yes">
         <CreateFolder />
-        <iis:WebAppPool Id="VisionProAppPool" Name="VisionPro AppPool" ManagedRuntimeVersion="v4.0" ManagedPipelineMode="Integrated" Identity="applicationPoolIdentity" />
+        <iis:WebAppPool Id="VisionProAppPool" Name="VisionPro AppPool" ManagedRuntimeVersion="v4.0" ManagedPipelineMode="Integrated" Identity="localSystem" />
         <iis:WebSite Id="VisionProWebClient" Description="VisionPro WebClient" Directory="WebClient_Dir" ConfigureIfExists="yes" DirProperties="WebClientDirProperties">
           <iis:WebAddress Id="VisionProWebClientPort80" Port="80" />
           <iis:WebApplication Id="VisionProWebClientApp" Name="VisionPro WebClient" WebAppPool="VisionProAppPool" />
@@ -229,7 +242,10 @@
       <Custom Action="ABS_SetVersionBeforeUpgrade" Sequence="1401" Condition="NOT Installed AND OLDPRODUCTS" />
       <Custom Action="CAD_IIS_Backup" Sequence="1402" Condition="(NOT Installed AND OLDPRODUCTS) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
       <Custom Action="ABS_IIS_Backup" Sequence="1403" Condition="(NOT Installed AND OLDPRODUCTS) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
-      <RemoveExistingProducts Sequence="1406" />
+      <!-- Inside the install transaction: if the new version fails, Windows Installer also rolls back the removal
+           of the old one. (At 1406, before InstallInitialize, the old version was removed for good first, and a failed
+           upgrade on 2026-12-24 left the server with nothing installed.) -->
+      <RemoveExistingProducts After="InstallInitialize" />
 
       <Custom Action="CAD_CopyVmsSetupFile" Sequence="6601" Condition="(NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
       <Custom Action="ABS_CopyVmsSetupFile" Sequence="6602" Condition="(NOT Installed) OR (Installed AND REMOVE &lt;&gt; &quot;ALL&quot;)" />
@@ -268,9 +284,10 @@
     </InstallUISequence>
 
     <!-- ================= UI: Welcome + license, progress, finish (same flow as the .aip) ================= -->
-    <ui:WixUI Id="WixUI_Minimal" />
+    <!-- WixUI_Minimal with a wider license page (UI.wxs), so that the EULA heading lines fit. -->
+    <UIRef Id="ABS_WixUI_Minimal" />
     <WixVariable Id="WixUILicenseRtf" Value="$(var.AipDir)\Install files\EULA.rtf" />
-    <WixVariable Id="WixUIBannerBmp" Value="$(var.AipDir)\Install files\InstallBanner.jpg" />
-    <WixVariable Id="WixUIDialogBmp" Value="$(var.AipDir)\Install files\InstallDialog.jpg" />
+    <WixVariable Id="WixUIBannerBmp" Value="$(var.AipDir)\Install files\WixUIBanner.bmp" />
+    <WixVariable Id="WixUIDialogBmp" Value="$(var.AipDir)\Install files\WixUIDialog.bmp" />
   </Package>
 </Wix>

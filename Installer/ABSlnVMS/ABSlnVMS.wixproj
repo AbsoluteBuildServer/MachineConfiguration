@@ -2,13 +2,14 @@
   <PropertyGroup>
     <OutputType>Package</OutputType>
     <OutputName>VisionPro_VMS</OutputName>
-    <Platform>x86</Platform>
+    <!-- x64 like the .aip build, so that APPDIR can be C:\Program Files\ABSolutions. The merge modules stay 32-bit. -->
+    <Platform>x64</Platform>
     <!-- 1044: 8.3 short names kept identical to the Advanced Installer build. -->
     <SuppressSpecificWarnings>1044</SuppressSpecificWarnings>
     <!-- Same package layout as the Advanced Installer build, which skipped these checks:
          ICE38/43/57: Start-menu shortcut/folder in a per-machine component with a file key path.
          ICE99: the WindowsVolume directory takes its path from the WindowsVolume property on purpose.
-         ICE80: 32-bit package (Template ";1033", as before) containing 64-bit components from the modules. -->
+         ICE80: 32-bit components (the merge modules) in 64-bit directories of this 64-bit package. -->
     <SuppressIces>ICE38;ICE43;ICE57;ICE80;ICE99</SuppressIces>
     <AipDir>$(MSBuildThisFileDirectory)..\..</AipDir>
     <DefineConstants>

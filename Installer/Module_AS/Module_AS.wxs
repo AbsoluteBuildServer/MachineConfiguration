@@ -1702,9 +1702,10 @@
       <Custom Action="CAD_DelDir_ABSln" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="ABS_DeleteDirectory_Backup" />
       <Custom Action="CAD_RegLic" Condition="( ( NOT Installed ) OR ( Installed AND REMOVE &lt;&gt; &quot;ALL&quot; AND AI_INSTALL_MODE &lt;&gt; &quot;Remove&quot; ) )" After="PublishProduct" />
       <Custom Action="CAD_DelDir_Backup" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="ABS_DeleteDirectory_AS" />
-      <Custom Action="CAD_DelTask_AS" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="InstallInitialize" />
+      <Custom Action="CAD_DelTask_AS" Condition="( Installed AND ( REMOVE = &quot;ALL&quot; OR AI_INSTALL_MODE = &quot;Remove&quot; ) AND NOT UPGRADINGPRODUCTCODE )" After="InstallFiles" />
       <Custom Action="CAD_Kill_AS_SysTray" After="MigrateFeatureStates" />
-      <Custom Action="CAD_CreateTask_AS" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="InstallInitialize" />
+      <!-- Tray logon task: after InstallFiles, so that the product can run RemoveExistingProducts right after InstallInitialize (ICE63). -->
+      <Custom Action="CAD_CreateTask_AS" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="InstallFiles" />
       <Custom Action="ABS_TaskCreate_AS" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="CAD_CreateTask_AS" />
       <Custom Action="ABS_StartSysTray_AS" Condition="NOT (REMOVE~=&quot;ALL&quot;)" After="InstallFinalize" />
     </InstallExecuteSequence>
