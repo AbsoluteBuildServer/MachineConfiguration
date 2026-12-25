@@ -19,4 +19,9 @@
     <ProjectReference Include="..\VisionPro.VMS.ServerSetup\VisionPro.VMS.ServerSetup.csproj" AdditionalProperties="TargetFrameworkVersion=v4.8" />
   </ItemGroup>
 
+  <ItemGroup>
+    <!-- Read as text by the tests -->
+    <None Include="..\VisionPro.VMS.ServerSetup\ServerConfig.cs" Link="ServerConfig.cs.txt" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
 </Project>
