@@ -56,13 +56,16 @@ namespace VisionPro.VMS.ServerSetup
             var serviceName_AS = "ABS AppServer";
             var serviceName_RAS = "ABS RAS";
             var serviceName_NVR = "ABS NVR";
+            var serviceName_Analytics = "ABS Analytics";
 
             var taskSchedularName_AS = "VisionPro Application Server's Systray";
             var taskSchedularName_NVR = "VisionPro NVR's Systray";
+            var taskSchedularName_Analytics = "VisionPro Analytics Server's Systray";
 
 
             var systrayFilePath_AS = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"ABSolutions\AppServer\SysTrayApp\ABS.AppServer.Systray.exe");
             var systrayFilePath_NVR = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"ABSolutions\NVR\SysTrayApp\ABS.NVR.Systray.exe");
+            var systrayFilePath_Analytics = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"ABSolutions\Analytics\SysTrayApp\ABS.Analytics.Systray.exe");
 
             var redundancyFilePath_NVR = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"ABSolutions\NVR\Data\redundancy.xml");
 
@@ -114,7 +117,9 @@ namespace VisionPro.VMS.ServerSetup
                         RunAndCatchException(exceptions, () => { Shortcut.Delete(); });
                         RunAndCatchException(exceptions, () => { TaskSchedular.Create(taskSchedularName_AS, systrayFilePath_AS); });
                         RunAndCatchException(exceptions, () => { TaskSchedular.Create(taskSchedularName_NVR, systrayFilePath_NVR); });
+                        RunAndCatchException(exceptions, () => { TaskSchedular.Create(taskSchedularName_Analytics, systrayFilePath_Analytics); });
                         RunAndCatchException(exceptions, () => { Service.SetAutomatic(serviceName_NVR); });
+                        RunAndCatchException(exceptions, () => { Service.SetAutomatic(serviceName_Analytics); });
                         if (!executePreviousOption)
                         {
                             RunAndCatchException(exceptions, () => { Service.SetAutomatic(serviceName_AS); });
@@ -129,8 +134,10 @@ namespace VisionPro.VMS.ServerSetup
                             RunAndCatchException(exceptions, () => { Service.Start(serviceName_AS); });
                             RunAndCatchException(exceptions, () => { Service.Start(serviceName_RAS); });
                             RunAndCatchException(exceptions, () => { Service.Start(serviceName_NVR); });
+                            RunAndCatchException(exceptions, () => { Service.Start(serviceName_Analytics); });
                             RunAndCatchException(exceptions, () => { ProcessUtil.Start(systrayFilePath_AS); });
                             RunAndCatchException(exceptions, () => { ProcessUtil.Start(systrayFilePath_NVR); });
+                            RunAndCatchException(exceptions, () => { ProcessUtil.Start(systrayFilePath_Analytics); });
                         }
                         break;
 
@@ -141,6 +148,8 @@ namespace VisionPro.VMS.ServerSetup
                         RunAndCatchException(exceptions, () => { TaskSchedular.Create(taskSchedularName_AS, systrayFilePath_AS); });
                         RunAndCatchException(exceptions, () => { Service.Stop(serviceName_NVR); });
                         RunAndCatchException(exceptions, () => { Service.Disable(serviceName_NVR); });
+                        RunAndCatchException(exceptions, () => { Service.Stop(serviceName_Analytics); });
+                        RunAndCatchException(exceptions, () => { Service.Disable(serviceName_Analytics); });
                         if (!executePreviousOption)
                         {
                             RunAndCatchException(exceptions, () => { Service.SetAutomatic(serviceName_AS); });
@@ -167,6 +176,8 @@ namespace VisionPro.VMS.ServerSetup
                         RunAndCatchException(exceptions, () => { Service.Stop(serviceName_RAS); });
                         RunAndCatchException(exceptions, () => { Service.Disable(serviceName_AS); });
                         RunAndCatchException(exceptions, () => { Service.Disable(serviceName_RAS); });
+                        RunAndCatchException(exceptions, () => { Service.Stop(serviceName_Analytics); });
+                        RunAndCatchException(exceptions, () => { Service.Disable(serviceName_Analytics); });
                         RunAndCatchException(exceptions, () => { Service.SetAutomatic(serviceName_NVR); });
                         if (!restartWhenDone)
                         {
@@ -174,12 +185,27 @@ namespace VisionPro.VMS.ServerSetup
                             RunAndCatchException(exceptions, () => { ProcessUtil.Start(systrayFilePath_NVR); });
                         }
                         break;
-                case Options.Analytics:
-                    LogFile.Info("Analytics Server is a placeholder. Nothing was configured.");
-                    break;
+
+                    case Options.Analytics:
+                        RunAndCatchException(exceptions, () => { WebSite.Stop(); });
+                        RunAndCatchException(exceptions, () => { Shortcut.Delete(); });
+                        RunAndCatchException(exceptions, () => { TaskSchedular.Create(taskSchedularName_Analytics, systrayFilePath_Analytics); });
+                        RunAndCatchException(exceptions, () => { Service.Stop(serviceName_NVR); });
+                        RunAndCatchException(exceptions, () => { Service.Stop(serviceName_AS); });
+                        RunAndCatchException(exceptions, () => { Service.Stop(serviceName_RAS); });
+                        RunAndCatchException(exceptions, () => { Service.Disable(serviceName_NVR); });
+                        RunAndCatchException(exceptions, () => { Service.Disable(serviceName_AS); });
+                        RunAndCatchException(exceptions, () => { Service.Disable(serviceName_RAS); });
+                        RunAndCatchException(exceptions, () => { Service.SetAutomatic(serviceName_Analytics); });
+                        if (!restartWhenDone)
+                        {
+                            RunAndCatchException(exceptions, () => { Service.Start(serviceName_Analytics); });
+                            RunAndCatchException(exceptions, () => { ProcessUtil.Start(systrayFilePath_Analytics); });
+                        }
+                        break;
                 }
 
-                if (markComplete && saved.Option != Options.Analytics)
+                if (markComplete)
                 {
                     MarkComplete(saved);
                 }

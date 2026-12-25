@@ -1,7 +1,7 @@
 <#
 .SYNOPSIS
   Build server pipeline: pull AppServer, WebClient and MachineConfiguration, build the binaries,
-  then build the merge modules (AS, NVR, SNMP, WEB) and the VisionPro VMS setup exe.
+  then build the merge modules (AS, NVR, SNMP, Analytics, WEB) and the VisionPro VMS setup exe.
 
 .DESCRIPTION
   Runs in its own build folder (-BuildRoot), never in a developer's working copy: the clones there are
@@ -41,13 +41,14 @@ $repos = @(
     @{ Dir = 'WebClientRepo';             Url = $(if ($env:ABS_REPO_WEBCLIENT) { $env:ABS_REPO_WEBCLIENT } else { 'git@github-webclient:ABSWebClient/WebClientRepo.git' });         Branch = 'master' },
     @{ Dir = 'MachineConfiguration-main'; Url = $(if ($env:ABS_REPO_SETUP)     { $env:ABS_REPO_SETUP }     else { 'git@github.com:AbsoluteBuildServer/MachineConfiguration.git' });  Branch = 'main' }
 )
-$modules = 'Module_AS', 'Module_NVR', 'Module_SNMP', 'Module_WEB'
+$modules = 'Module_AS', 'Module_NVR', 'Module_SNMP', 'Module_Analytics', 'Module_WEB'
 
 # Build outputs that the installers read and that a fresh clone does not have (ignored by git).
 $seedFolders = @(
     'VisionProAppServer\AppServer\bin',
     'VisionProAppServer\NVR\Bin',
     'VisionProAppServer\SNMPServer\ABS.SNMPServer.Host\bin',
+    'VisionProAppServer\Analytics\bin',
     'VisionProAppServer\Gateways\NVR\ABS.Provider.ONVIF\bin',
     'Binaries\Release\WebClient',
     'MachineConfiguration-main\CustomActions.Common\bin',
@@ -225,7 +226,7 @@ try {
 
     # ------------------------------------------------------------ 2. server binaries
     $as = Join-Path $BuildRoot 'VisionProAppServer'
-    $solutions = if ($SkipServerBuild) { @() } else { 'ABS.AppServer.sln', 'ABS.NVR.sln', 'ABS.SNMPServer.sln' }
+    $solutions = if ($SkipServerBuild) { @() } else { 'ABS.AppServer.sln', 'ABS.NVR.sln', 'ABS.SNMPServer.sln', 'ABS.Analytics.sln' }
     foreach ($sln in $solutions) {
         Write-Step "Build $sln"
         $n = [IO.Path]::GetFileNameWithoutExtension($sln)
