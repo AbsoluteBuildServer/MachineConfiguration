@@ -73,6 +73,7 @@
         <Merge Id="Module_AS" SourceFile="$(var.Module_AS.TargetPath)" DiskId="1" Language="1033" />
         <Merge Id="Module_WEB" SourceFile="$(var.Module_WEB.TargetPath)" DiskId="1" Language="1033" />
         <Merge Id="Module_SNMP" SourceFile="$(var.Module_SNMP.TargetPath)" DiskId="1" Language="1033" />
+        <Merge Id="Module_Analytics" SourceFile="$(var.Module_Analytics.TargetPath)" DiskId="1" Language="1033" />
       </Directory>
     </StandardDirectory>
     <StandardDirectory Id="ProgramMenuFolder">
@@ -183,6 +184,9 @@
     </Feature>
     <Feature Id="FeatureSNMP" Title="FeatureSNMP" Level="1" Display="7" ConfigurableDirectory="APPDIR">
       <MergeRef Id="Module_SNMP" />
+    </Feature>
+    <Feature Id="FeatureAnalytics" Title="FeatureAnalytics" Level="1" Display="19" ConfigurableDirectory="APPDIR">
+      <MergeRef Id="Module_Analytics" />
     </Feature>
     <Feature Id="FeatureLauncher" Title="FeatureLauncher" Description="Description" Level="1" Display="17" ConfigurableDirectory="APPDIR">
       <ComponentRef Id="APPDIR" />

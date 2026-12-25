@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:fw="http://wixtoolset.org/schemas/v4/wxs/firewall" xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <?define Bin = "$(var.AipDir)\..\VisionProAppServer\Analytics\bin\Release" ?>
+  <Module Codepage="1252" Guid="{5D0F0C7E-3C55-4F0B-A7C2-8E1B6A2F4441}" Id="Analytics_MergeModule" Language="1033" Version="$(var.ModuleVersion)" InstallerVersion="200">
+    <Directory Id="APPDIR">
+      <Directory Id="Analytics_Dir" Name="Analytics">
+        <Component Id="ABS.Analytics.Server.exe" Guid="{0E6E2B0D-0B0C-4F0B-8E7B-5E0C7C2A4401}" Bitness="always32">
+          <File Id="ABS.Analytics.Server.exe" Name="ABS.Analytics.Server.exe" KeyPath="yes" Source="$(var.Bin)\ABS.Analytics.Server.exe" />
+          <File Id="ABS.Analytics.Server.pdb" Name="ABS.Analytics.Server.pdb" Source="$(var.Bin)\ABS.Analytics.Server.pdb" />
+          <File Id="ABS.Analytics.Server.exe.config" Name="ABS.Analytics.Server.exe.config" Source="$(var.Bin)\ABS.Analytics.Server.exe.config" />
+          <!-- Not started here: Server Setup, which runs right after the install, starts it for All-In-One and Analytics Server. -->
+          <ServiceControl Id="ABSAnalytics" Name="ABS Analytics" Stop="both" Remove="uninstall" Wait="yes" />
+          <ServiceInstall Id="ABSAnalytics" Name="ABS Analytics" DisplayName="ABS Analytics" Description="VisionPro Analytics Server" Type="ownProcess" Start="demand" ErrorControl="ignore">
+            <util:ServiceConfig FirstFailureActionType="restart" SecondFailureActionType="restart" ThirdFailureActionType="restart" ResetPeriodInDays="1" RestartServiceDelayInSeconds="10" />
+          </ServiceInstall>
+          <fw:FirewallException Id="ABSAnalyticsHTTPS" Name="ABS Analytics HTTPS" Port="4441" Protocol="tcp" Scope="any" Profile="all" />
+        </Component>
+        <Component Id="Analytics_Newtonsoft.Json.dll" Guid="{0E6E2B0D-0B0C-4F0B-8E7B-5E0C7C2A4402}" Bitness="always32">
+          <File Id="Analytics_Newtonsoft.Json.dll" Name="Newtonsoft.Json.dll" KeyPath="yes" Source="$(var.Bin)\Newtonsoft.Json.dll" />
+        </Component>
+        <Component Id="Analytics_Partner.Models.dll" Guid="{0E6E2B0D-0B0C-4F0B-8E7B-5E0C7C2A4403}" Bitness="always32">
+          <File Id="Analytics_Partner.Models.dll" Name="Partner.Models.dll" KeyPath="yes" Source="$(var.Bin)\Partner.Models.dll" />
+        </Component>
+        <Directory Id="Analytics_SysTrayApp_Dir" Name="SysTrayApp">
+          <Component Id="ABS.Analytics.Systray.exe" Guid="{0E6E2B0D-0B0C-4F0B-8E7B-5E0C7C2A4404}" Bitness="always32">
+            <File Id="ABS.Analytics.Systray.exe" Name="ABS.Analytics.Systray.exe" KeyPath="yes" Source="$(var.Bin)\SysTrayApp\ABS.Analytics.Systray.exe" />
+            <File Id="ABS.Analytics.Systray.pdb" Name="ABS.Analytics.Systray.pdb" Source="$(var.Bin)\SysTrayApp\ABS.Analytics.Systray.pdb" />
+            <File Id="ABS.Analytics.Systray.exe.config" Name="ABS.Analytics.Systray.exe.config" Source="$(var.Bin)\SysTrayApp\ABS.Analytics.Systray.exe.config" />
+          </Component>
+          <Component Id="AnalyticsTray_Newtonsoft.Json.dll" Guid="{0E6E2B0D-0B0C-4F0B-8E7B-5E0C7C2A4405}" Bitness="always32">
+            <File Id="AnalyticsTray_Newtonsoft.Json.dll" Name="Newtonsoft.Json.dll" KeyPath="yes" Source="$(var.Bin)\SysTrayApp\Newtonsoft.Json.dll" />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+
+    <Binary Id="CustomActions.Comm" SourceFile="$(var.CustomActionsDll)" />
+    <CustomAction Id="CAD_Kill_AN_SysTray" Property="CustomActionData" Value="processName=ABS.Analytics.Systray" />
+    <CustomAction Id="ABS_KillProcess_AN_SysTray" BinaryRef="CustomActions.Comm" DllEntry="KillProcess" />
+    <CustomAction Id="CAD_StopSvc_AN" Property="CustomActionData" Value="serviceName=ABS Analytics;processNameWaitForExit=ABS.Analytics.Server" />
+    <CustomAction Id="ABS_StopService_AN" BinaryRef="CustomActions.Comm" DllEntry="StopService" />
+    <!-- Only a real uninstall removes the icon's logon task and the data; an upgrade keeps both. -->
+    <CustomAction Id="CAD_DelTask_AN" Property="ABS_TaskDelete_AN" Value="taskSchedularName=VisionPro Analytics Server's Systray" />
+    <CustomAction Id="ABS_TaskDelete_AN" Execute="deferred" Impersonate="no" Return="ignore" BinaryRef="CustomActions.Comm" DllEntry="TaskSchedular_Delete" />
+    <CustomAction Id="CAD_DelDir_AN" Property="CustomActionData" Value="path=[APPDIR]Analytics;recursive=true" />
+    <CustomAction Id="ABS_DeleteDirectory_AN" BinaryRef="CustomActions.Comm" DllEntry="DeleteDirectory" />
+    <SummaryInformation Description="Module_Analytics" Manufacturer="ABSln" Keywords="MergeModule, MSI, database" />
+
+    <InstallExecuteSequence>
+      <Custom Action="CAD_Kill_AN_SysTray" After="MigrateFeatureStates" />
+      <Custom Action="ABS_KillProcess_AN_SysTray" After="CAD_Kill_AN_SysTray" />
+      <Custom Action="CAD_StopSvc_AN" After="ABS_KillProcess_AN_SysTray" />
+      <Custom Action="ABS_StopService_AN" After="CAD_StopSvc_AN" />
+      <Custom Action="CAD_DelTask_AN" Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" After="InstallFiles" />
+      <Custom Action="ABS_TaskDelete_AN" Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" After="CAD_DelTask_AN" />
+      <Custom Action="CAD_DelDir_AN" Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" After="InstallFinalize" />
+      <Custom Action="ABS_DeleteDirectory_AN" Condition="REMOVE=&quot;ALL&quot; AND NOT UPGRADINGPRODUCTCODE" After="CAD_DelDir_AN" />
+    </InstallExecuteSequence>
+  </Module>
+</Wix>

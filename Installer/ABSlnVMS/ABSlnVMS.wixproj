@@ -30,6 +30,7 @@
     <ProjectReference Include="..\Module_AS\Module_AS.wixproj" />
     <ProjectReference Include="..\Module_NVR\Module_NVR.wixproj" />
     <ProjectReference Include="..\Module_SNMP\Module_SNMP.wixproj" />
+    <ProjectReference Include="..\Module_Analytics\Module_Analytics.wixproj" />
     <ProjectReference Include="..\Module_WEB\Module_WEB.wixproj" />
   </ItemGroup>
 </Project>

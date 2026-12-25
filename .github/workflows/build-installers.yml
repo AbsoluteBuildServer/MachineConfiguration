@@ -1,7 +1,7 @@
 name: Build installers
 
 # Builds AppServer, NVR, SNMP and the web client from their repos, then the merge modules
-# (Module_AS, Module_NVR, Module_SNMP, Module_WEB) and the VisionPro VMS setup exe,
+# (Module_AS, Module_NVR, Module_SNMP, Module_Analytics, Module_WEB) and the VisionPro VMS setup exe,
 # and publishes them as a GitHub release of this repo.
 #
 # Runs on the self-hosted build server (label abs-build), which has Visual Studio, the .NET SDK

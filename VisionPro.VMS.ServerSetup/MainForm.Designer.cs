@@ -149,8 +149,8 @@ namespace VisionPro.VMS.ServerSetup
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(680, 40);
             this.label2.TabIndex = 6;
-            this.label2.Text = "Choose this option if this is a single server system or runs both application and" +
-    " recording server for the system.";
+            this.label2.Text = "Choose this option if this is a single server system or runs the application, " +
+    "recording and analytics servers for the system.";
             //
             // ckbFailoverNVR1
             //
@@ -327,7 +327,7 @@ namespace VisionPro.VMS.ServerSetup
             this.lblAnalyticsDesc.Name = "lblAnalyticsDesc";
             this.lblAnalyticsDesc.Size = new System.Drawing.Size(680, 24);
             this.lblAnalyticsDesc.TabIndex = 20;
-            this.lblAnalyticsDesc.Text = "Analytics setup is planned for a future release.";
+            this.lblAnalyticsDesc.Text = "Choose this option if this server is a dedicated analytics server.";
             //
             // lblMessage
             //

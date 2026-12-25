@@ -231,13 +231,6 @@ namespace VisionPro.VMS.ServerSetup
         {
             try
             {
-                if (saved.Option == Options.Analytics)
-                {
-                    lblMessage.ForeColor = Color.FromArgb(180, 83, 9);
-                    lblMessage.Text = "Analytics Server setup is a placeholder and is not available yet.";
-                    return;
-                }
-
                 if (saved.Option == Options.Unknown)
                 {
                     lblMessage.ForeColor = Color.FromArgb(180, 83, 9);
