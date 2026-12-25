@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
+    <PackageReference Include="xunit" Version="2.5.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.5.3" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- v4.8 as in Pipeline\Build-Installers.ps1: build machines rarely have the 4.6 targeting pack. -->
+    <ProjectReference Include="..\VisionPro.VMS.ServerSetup\VisionPro.VMS.ServerSetup.csproj" AdditionalProperties="TargetFrameworkVersion=v4.8" />
+  </ItemGroup>
+
+</Project>

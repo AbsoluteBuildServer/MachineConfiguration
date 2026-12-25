@@ -14,8 +14,9 @@ namespace VisionPro.VMS.ServerSetup
     public partial class MainForm : Form
     {
         private bool saving;
-        private bool savedFileCreated;
+        private bool optionExecuted;
         private Arguments arguments;
+        private readonly ISetupActions setupActions = new SetupActions();
 
         private Color ButtonColor = Color.FromArgb(41, 82, 135);
 
@@ -105,8 +106,14 @@ namespace VisionPro.VMS.ServerSetup
             lblFailoverNVR2.ForeColor = Color.FromArgb(152, 162, 179);
         }
 
-        public MainForm(Arguments arguments) : this()
+        public MainForm(Arguments arguments) : this(arguments, new SetupActions())
         {
+        }
+
+        internal MainForm(Arguments arguments, ISetupActions setupActions) : this()
+        {
+            this.setupActions = setupActions;
+
             if (arguments == null)
             {
                 return;
@@ -213,7 +220,7 @@ namespace VisionPro.VMS.ServerSetup
 
         public void ExecutePreviousOption()
         {
-            var saved = ServerConfig.ReadSavedFile();
+            var saved = setupActions.ReadSavedFile();
             if (saved.Option != Options.Unknown)
             {
                 ExecuteUserSelection(saved);
@@ -250,7 +257,7 @@ namespace VisionPro.VMS.ServerSetup
 
                 await Task.Run((Action)(() =>
                 {
-                    ServerConfig.ExecuteUserSelection(saved, true, false, false);
+                    setupActions.ExecuteUserSelection(saved, true, false, false);
                 }));
 
                 Invoke(new MethodInvoker(() =>
@@ -274,7 +281,7 @@ namespace VisionPro.VMS.ServerSetup
             }
 
             saving = false;
-            this.savedFileCreated = true;
+            this.optionExecuted = true;
 
             Invoke(new MethodInvoker(() =>
             {
@@ -349,19 +356,13 @@ namespace VisionPro.VMS.ServerSetup
             }
 
             //
-            // If the launcher is running from the setup and the user did not
-            // select a thing, run the NVR.
+            // Closing without a choice must not configure anything. Windows also closes this
+            // window when it restarts, so closing it doesn't mean that the user chose something.
+            // The launcher runs again at the next log-on until an option is configured.
             //
-            if (!savedFileCreated &&
-                arguments != null &&
-                arguments.Origin == Arguments.ORIGIN_SETUP)
+            if (!optionExecuted)
             {
-                Hide();
-                try
-                {
-                    ServerConfig.ExecuteUserSelection(new Saved { Option = Options.NVR }, false, false, false);
-                }
-                catch { }
+                LogFile.Info($"Closing without configuring anything. reason={e.CloseReason}.");
             }
         }
 
