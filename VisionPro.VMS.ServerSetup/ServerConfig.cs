@@ -60,8 +60,6 @@ namespace VisionPro.VMS.ServerSetup
             var taskSchedularName_AS = "VisionPro Application Server's Systray";
             var taskSchedularName_NVR = "VisionPro NVR's Systray";
 
-            var systrayName_AS = "ABS.AppServer.Systray";
-            var systrayName_NVR = "ABS.NVR.Systray";
 
             var systrayFilePath_AS = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"ABSolutions\AppServer\SysTrayApp\ABS.AppServer.Systray.exe");
             var systrayFilePath_NVR = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), @"ABSolutions\NVR\SysTrayApp\ABS.NVR.Systray.exe");
@@ -105,6 +103,7 @@ namespace VisionPro.VMS.ServerSetup
 
                 //
                 // Determine which services to start.
+                // Tray icons are only ever added here: the uninstaller alone removes them.
                 //
                 switch (saved.Option)
                 {
@@ -140,7 +139,6 @@ namespace VisionPro.VMS.ServerSetup
                         // See AllInOne: the installer owns the desktop shortcut now.
                         RunAndCatchException(exceptions, () => { Shortcut.Delete(); });
                         RunAndCatchException(exceptions, () => { TaskSchedular.Create(taskSchedularName_AS, systrayFilePath_AS); });
-                        RunAndCatchException(exceptions, () => { TaskSchedular.Delete(taskSchedularName_NVR); });
                         RunAndCatchException(exceptions, () => { Service.Stop(serviceName_NVR); });
                         RunAndCatchException(exceptions, () => { Service.Disable(serviceName_NVR); });
                         if (!executePreviousOption)
@@ -157,7 +155,6 @@ namespace VisionPro.VMS.ServerSetup
                             //
                             RunAndCatchException(exceptions, () => { Service.Start(serviceName_AS); });
                             RunAndCatchException(exceptions, () => { Service.Start(serviceName_RAS); });
-                            RunAndCatchException(exceptions, () => { ProcessUtil.Kill(systrayName_NVR); });
                             RunAndCatchException(exceptions, () => { ProcessUtil.Start(systrayFilePath_AS); });
                         }
                         break;
@@ -165,7 +162,6 @@ namespace VisionPro.VMS.ServerSetup
                     case Options.NVR:
                         RunAndCatchException(exceptions, () => { WebSite.Stop(); });
                         RunAndCatchException(exceptions, () => { Shortcut.Delete(); });
-                        RunAndCatchException(exceptions, () => { TaskSchedular.Delete(taskSchedularName_AS); });
                         RunAndCatchException(exceptions, () => { TaskSchedular.Create(taskSchedularName_NVR, systrayFilePath_NVR); });
                         RunAndCatchException(exceptions, () => { Service.Stop(serviceName_AS); });
                         RunAndCatchException(exceptions, () => { Service.Stop(serviceName_RAS); });
@@ -175,7 +171,6 @@ namespace VisionPro.VMS.ServerSetup
                         if (!restartWhenDone)
                         {
                             RunAndCatchException(exceptions, () => { Service.Start(serviceName_NVR); });
-                            RunAndCatchException(exceptions, () => { ProcessUtil.Kill(systrayName_AS); });
                             RunAndCatchException(exceptions, () => { ProcessUtil.Start(systrayFilePath_NVR); });
                         }
                         break;
